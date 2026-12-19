@@ -1,0 +1,344 @@
+wait 400
+projnew
+tap SEQ
+wait 400
+shot start.png
+tapkey b0
+tapkey w0
+tapkey w4
+tapkey w8
+tapkey w12
+tapkey b1
+tapkey w4
+tapkey w12
+tapkey b2
+tapkey w2
+tapkey w6
+tapkey w10
+tapkey w14
+wait 500
+tap SEQ
+tap SEQ
+wait 1200
+shot pads.png
+tap SEQ
+wait 1200
+shot beat.png
+turn ALGO 1
+wait 1350
+shot t2.png
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w2
+wait 1200
+shot choose.png
+tap SEQ
+tap SEQ
+wait 550
+expect gridplay 0
+expect seqlive 0
+wait 1200
+shot place.png
+tapkey w2
+tapkey w6
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w6
+wait 1200
+shot keys.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w5
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w1
+wait 1200
+shot keys.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w10
+tapkey w14
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w5
+wait 1200
+shot keys.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w13
+wait 300
+press SEQ
+tap OCT-
+release SEQ
+wait 1400
+shot bass.png
+turn ALGO 1
+wait 350
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+turn K4 -1
+turn K4 1
+tapkey w2
+tapkey w4
+tapkey w6
+wait 1200
+shot amin.png
+tap SEQ
+tap SEQ
+wait 550
+expect gridplay 0
+expect seqlive 0
+wait 500
+tapkey w0
+key w0 down
+wait 300
+tapkey w7
+key w0 up
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+turn K4 -1
+turn K4 1
+tapkey w1
+tapkey w3
+tapkey w5
+wait 1200
+shot latch.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w8
+key w8 down
+wait 300
+tapkey w15
+key w8 up
+wait 1400
+shot t3.png
+tap ARP
+turn K1 1
+wait 1400
+shot arp.png
+tap SEQ
+wait 500
+turn ALGO 1
+wait 350
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+turn K4 -1
+turn K4 1
+tapkey w2
+tapkey w4
+tapkey w6
+wait 1200
+shot latch.png
+tap SEQ
+tap SEQ
+wait 550
+expect gridplay 0
+expect seqlive 0
+wait 500
+tapkey w0
+key w0 down
+wait 300
+tapkey w7
+key w0 up
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+turn K4 -1
+turn K4 1
+tapkey w1
+tapkey w3
+tapkey w5
+wait 1200
+shot latch.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w8
+key w8 down
+wait 300
+tapkey w15
+key w8 up
+wait 1400
+shot t4.png
+turn ALGO 1
+wait 350
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w6
+wait 1200
+shot keys.png
+tap SEQ
+tap SEQ
+wait 550
+expect gridplay 0
+expect seqlive 0
+wait 500
+tapkey w0
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w8
+wait 1200
+shot keys.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w3
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w9
+wait 1200
+shot keys.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w6
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w7
+wait 1200
+shot keys.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w9
+wait 450
+tap SEQ
+tap SEQ
+expect keysmode 1
+tapkey w5
+wait 1200
+shot keys.png
+tap SEQ
+expect seqlive 0
+wait 500
+tapkey w12
+wait 400
+shot lead.png
+tap GLO
+turn ALGO -1
+turn K4 -35
+wait 700
+shot mixpad.png
+tap HOME
+expect page Arrange
+tapkey b0
+tapkey b1
+tapkey b2
+tapkey b4
+wait 1300
+expect scene 1
+expect mute 23
+shot scene1.png
+tapkey w1
+tapkey b0
+wait 1300
+expect scene 2
+expect mute 22
+shot scene2.png
+tapkey w2
+tapkey b2
+wait 1300
+expect scene 3
+expect mute 18
+shot scene3.png
+tapkey w3
+tapkey b1
+wait 1300
+expect scene 4
+expect mute 16
+shot scene4.png
+tapkey w4
+tapkey b0
+tapkey b1
+tapkey b2
+tapkey b4
+wait 1300
+expect scene 5
+expect mute 7
+shot scene5.png
+tapkey w5
+tapkey b0
+tapkey b1
+tapkey b2
+wait 1300
+expect scene 6
+expect mute 0
+shot scene6.png
+tapkey w0
+wait 400
+wav song.wav
+tap PLAY
+wait 7360
+tapkey w1
+wait 585
+expect scene 2
+wait 7360
+tapkey w2
+wait 585
+expect scene 3
+wait 7360
+tapkey w3
+wait 585
+expect scene 4
+wait 15360
+tapkey w4
+wait 585
+expect scene 5
+wait 7360
+tapkey w5
+wait 585
+expect scene 6
+wait 15360
+tapkey w0
+wait 585
+expect scene 1
+wait 3990
+tap PLAY
+wait 1800
+wavstop
+tapkey w2
+tap PLAY
+tap FX
+turn SELECT 3
+expect page Throws
+turn PRESET 3
+wait 500
+shot target.png
+turn K1 40
+key w4 down
+wait 90
+expect punch_drum 16
+tapkey w15
+wait 100
+shot dropping.png
+wait 2100
+key w4 up
+expect scene 4
+tap PLAY

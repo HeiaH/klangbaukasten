@@ -1,0 +1,39 @@
+wait 380
+storeload old43.bin
+projload 1
+wait 400
+expect note 3 1 1 62
+expect noteat 3 1 9 2 64
+expect hbtrack 2
+expect grip 0
+wav scene.wav
+tap PLAY
+wait 2250
+tap PLAY
+wait 300
+wavstop
+projsave 1 Scene
+projload 2
+wait 400
+expect hslots 2
+expect grip 0
+wav chain.wav
+tap PLAY
+wait 2250
+tap PLAY
+wait 300
+wavstop
+projsave 2 Chain
+projload 3
+wait 400
+expect grip 0
+expect par2.player 1
+expect par3.player 2
+wav players.wav
+tap PLAY
+wait 2250
+tap PLAY
+wait 300
+wavstop
+projsave 3 Players
+storesave resaved.bin

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de" data-theme="Spore">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>SHROOM · Performance Lab 04</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101311;--sheet:#1b201d;--case:#303832;--well:#141916;--ink:#f3f5e8;--mid:#adb8ab;--line:#374239;--a:#c4fb72;--b:#ffa16e;--r:24px}
+[data-theme=Lagune]{--bg:#08141e;--sheet:#112432;--case:#233e51;--well:#091a28;--mid:#a7bfcd;--line:#305069;--a:#5effdb;--b:#f9afdc;--r:9px}
+[data-theme=Glut]{--bg:#1e1015;--sheet:#2e1b24;--case:#4c3038;--well:#22141e;--mid:#d3acb0;--line:#61424d;--a:#ffaa64;--b:#f2d78a;--r:3px}
+body{margin:0 auto;width:min(1440px,94%);background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit;accent-color:var(--a)}
+button,select{cursor:pointer;background:var(--sheet);border:1px solid var(--line);border-radius:calc(var(--r)*.55);padding:10px 15px}
+button:hover,select:hover{border-color:var(--a)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--b)}
+h1,h2,p{margin:0} header,.group,.line,.actions{display:flex;align-items:center;gap:12px}
+header,.line{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,3vw,34px);letter-spacing:-.06em;line-height:1;font-weight:900}
+.small,.label,kbd,output{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em}
+.label,.small,footer,small{color:var(--mid)}.label{text-transform:uppercase}
+#mark{width:50px;color:var(--a)}.accent,output{color:var(--a)}
+main{display:grid;grid-template-columns: minmax(0,2.1fr) minmax(338px,1fr);gap:26px;margin:26px 0;align-items:start}
+#deck{position:relative;--panel-lit:var(--a);--panel-lit-white:var(--a);--panel-lit-black:var(--b);user-select:none;isolation:isolate}
+#panel{display:block;width:100%;filter:drop-shadow(0 14px 14px #0003)}
+#panel>rect:first-of-type{fill:var(--case);stroke:var(--line);stroke-width:3}
+#panel>rect:not(:first-of-type){fill:var(--well)}
+#panel .cold{opacity:.42}
+#panel .live{cursor:pointer;touch-action:none}
+#panel .live:hover .btnface,#panel .live:hover .keyface,#panel .live:hover .knobface{stroke:var(--a);stroke-width:3}
+#panel .knobface{fill:var(--well);stroke:var(--line)}
+#panel .knob line{stroke:var(--a);stroke-width:5}
+#panel .white{fill:#e2e5dc}#panel .black{fill:#69766f}
+#panel .lit .keyface{fill:var(--a)}#panel .lit .btnface{fill:var(--a)}
+#panel .command .keyface{fill:var(--b)}
+#panel .drop .keyface{fill:var(--a)}
+#panel .command.lit .keyface{fill:white}
+#panel .keytag{pointer-events:none;fill:#16221c;font:800 13px system-ui}
+#panel .blacktag{fill:white}#panel .lit .blacktag{fill:black}
+#display{position:absolute;left:31.1%;top:8.6%;width:21.4%;aspect-ratio:1;border-radius:6%;pointer-events:none}
+aside{background:var(--sheet);border:1px solid var(--line);padding:clamp(15px,1.8vw,26px);border-radius:var(--r)}
+#go{background:var(--a);color:#152013;font-weight:800;min-width:118px}
+h2{font-size:21px;letter-spacing:-.04em}
+#scene{display:flex;align-items:center;gap:8px;margin:16px 0 8px}#scene>*{flex:1}
+#target{min-width:0;background:var(--well);padding:9px}
+#progress{display:flex;gap:4px;margin:12px 0 8px}
+#progress i{height:8px;flex:1;background:var(--line);border-radius:2px}
+#progress i:nth-child(4n+1){margin-left:4px}#progress i:first-child{margin-left:0}
+#progress .past{background:var(--mid)}#progress .now{background:var(--a)}
+#hint{font-weight:600;min-height:24px;color:var(--a)}
+#macros{margin:16px 0;border-block:1px solid var(--line);padding:8px 0}
+#macros label{display:grid;grid-template-columns:68px 1fr 40px;align-items:center;gap:10px;min-height:44px;font-weight:700}
+input[type=range]{width:100%;margin:0;cursor:ew-resize}
+output{text-align:right}
+.actions button{flex:1;padding:13px 5px;font-weight:750}
+#drop{background:var(--a);color:#182611;flex:1.55}
+.guide{margin:20px 6px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide p{font-size:14px;color:var(--mid)}strong{color:var(--ink)}
+kbd{padding:2px 6px;border:1px solid var(--line);border-radius:5px;color:var(--ink)}
+details{border-block:1px solid var(--line);padding:17px 0}
+summary{cursor:pointer;font-size:18px;font-weight:750}
+summary small{font-weight:400;margin-left:10px}
+#routes{display:grid;gap:7px;margin:18px 0}
+.route{display:grid;grid-template-columns:1fr 1.2fr 1.1fr .65fr .8fr auto;gap:7px}
+.route>*{min-width:0;padding:8px;border:1px solid var(--line);background:var(--sheet);border-radius:6px}
+footer{padding:18px 0 32px;font-size:12px}
+a{color:var(--a)}
+@media(max-width:940px){main{grid-template-columns:1fr;gap:16px;margin:16px 0}main section{display:contents}.guide{order:3}header{padding:14px 0}.hide{display:none}.route{grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:10px 0}}
+@media(max-width:540px){.guide{grid-template-columns:1fr}#mark{width:32px}header,.group{gap:7px}button,select{padding:8px}#go{min-width:80px}summary small{display:block;margin:4px 0}}
+</style>
+<header>
+<div class="group"><svg id="mark" viewBox="0 0 60 52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 29C6 16 17 5 30 5S54 16 55 29C49 35 11 35 5 29ZM10 24Q30 11 50 24M23 33L20 46Q30 50 40 46L37 33M30 33V43"/></svg>
+<h1>SHROOM</h1><span class="label hide">/ Performance Lab &nbsp; 04</span></div>
+<div class="group"><label for="theme" class="label hide">Theme</label><select aria-label="Theme" id="theme"><option>Spore</option><option>Lagune</option><option>Glut</option></select><button id="go">Start</button></div>
+</header>
+<main><section>
+<div id="deck"><svg id="panel" viewBox="0 0 1000 640" aria-label="FM-1 Bedienfeld"></svg><canvas id="display" width="240" height="240"></canvas></div>
+<div class="guide">
+<p><strong>01 · Aufbau</strong><br>Regler ziehen oder scrollen. Halte BUILD im Drum-Bereich und drehe FILL für mehr Hall.</p>
+<p><strong>02 · Übergang</strong><br>PRESETS wählt das Ziel. DROP wechselt auf die nächste Eins. CANCEL behält den Aufbau, BACK nimmt ihn zurück.</p>
+<p><strong>Throws halten</strong><br><kbd>Q–U</kbd> Drums &nbsp; <kbd>A–J</kbd> Melodie<br>Ziffern 1–0 für die kurzen Tasten.</p>
+<p><strong>Transport</strong><br><kbd>Leertaste</kbd> Play / Stop &nbsp; <kbd>Esc</kbd> Panic<br><kbd>←</kbd> Back &nbsp; <kbd>↓</kbd> Cancel &nbsp; <kbd>→</kbd> Drop</p>
+</div></section>
+<aside>
+<div class="line"><h2>Performance</h2><span class="small">128 BPM · 4/4</span></div>
+<div id="scene"><div><div class="label">Aktuell</div><b id="current">01 Groove</b></div><div><label class="label" for="target">Zielszene</label><select style="width:100%" id="target"></select></div></div>
+<div id="progress"></div><p id="hint" role="status">Bereit zum Start</p>
+<div id="macros"></div>
+<div class="actions"><button id="back">Back</button><button id="cancel">Cancel</button><button id="drop">Drop</button></div>
+<p class="small" style="margin-top:16px" id="active">24 Throws · 2 Gruppen</p>
+</aside></main>
+<details id="matrix"><summary>Performance-Matrix <small>Quellen, Ziele und Stärke bearbeiten</small></summary>
+<p style="margin:14px 0">Quelle → zusätzliche Taste → Ziel → Stärke → Verlauf. Bei „Spät“ beginnt die Wirkung ab 50 %. Änderungen gelten nur bis zum Neuladen.</p>
+<div id="routes"></div>
+<div class="group"><button id="add">+ Verbindung</button><button id="reset">Werkseinstellung</button></div>
+</details>
+<footer>SHROOM 0.4 · Browser-Prototyp für den FM-1 · Drei Demo-Szenen · Gedimmte Bedienelemente sind in diesem Versuch inaktiv.<br>Audio und Sequencer auf Basis von <a href="https://github.com/charlesvestal/fm1-loom/tree/v0.36">LOOM-8</a> · Panel von fm1-base · GPL-3.0-only</footer>
+<script type="module">
+/*PANEL*/
+/*DATA*/
+/*CONTROLS*/
+</script></html>

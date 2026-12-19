@@ -1,0 +1,35 @@
+wait 350
+projnew
+turn ALGO 2
+expect dimleds 95247061
+press HOME
+wait 950
+press FX
+release HOME
+release FX
+expect page Throws
+press HOME
+tap SEQ
+release HOME
+expect page Feel
+turn SELECT -1
+expect page Steps
+press HOME
+tap SEL
+release HOME
+tapkey 16
+wait 80
+expect braindegree 5
+press HOME
+tap SEL
+release HOME
+expect trk 3
+expect page Steps
+press HOME
+tap SAVE
+release HOME
+tap SEL
+press HOME
+tap REC
+release HOME
+expect page Steps

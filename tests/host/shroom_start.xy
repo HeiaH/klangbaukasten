@@ -1,0 +1,216 @@
+# A preview plays without writing. Once HOME is armed only the target navigates.
+wait 340
+expect startguide 1
+expect dirty 0
+shot menu.png
+turn K2 1
+expect startguide 3
+expect starttrack 2
+peakreset
+key w0 down
+wait 160
+expect peak_db_min -52
+expect startpcs 32
+key w0 up
+wait 160
+expect keysheld 0
+expect dirty 0
+expect tkmiss 0
+expect drumhits 0
+shot bass.png
+tap HOME
+expect startarmed 1
+tapkey b0
+expect startguide 3
+expect mute 0
+wait 350
+shot ready.png
+tapkey b1
+wait 100
+expect startguide 0
+expect trk 2
+expect gridplay 1
+expect page Steps
+expect dirty 0
+expect mute 0
+expect tkmiss 0
+press HOME
+tapkey w0
+release HOME
+expect trk 1
+# The same HOME shortcut works outside the guide. HOME up first.
+press HOME
+key b4 down
+release HOME
+key b4 up
+wait 250
+expect trk 5
+expect gridplay 1
+expect mute 0
+expect tkmiss 0
+expect dirty 0
+reboot
+wait 340
+turn K3 -1
+press HOME
+key b4 down
+release HOME
+key b4 up
+wait 80
+expect trk 5
+expect gridplay 1
+expect startguide 0
+expect tkmiss 0
+reboot
+wait 340
+turn K4 1
+press HOME
+tapkey w1
+release HOME
+expect startguide 0
+expect page Harmony
+expect dirty 0
+expect playing 0
+reboot
+wait 340
+turn K1 1
+tap HOME
+tapkey b0
+expect startguide 0
+expect trk 1
+expect page Steps
+expect drumhits 0
+expect dirty 0
+reboot
+wait 340
+turn K4 1
+tap SEQ
+expect startguide 1
+tap SEQ
+expect startguide 0
+expect page Steps
+expect dirty 0
+reboot
+wait 340
+tap PLAY
+expect playing 1
+expect startguide 0
+tap PLAY
+expect playing 0
+
+# A key alone at the initial menu closes it and sounds the instrument.
+reboot
+wait 350
+peakreset
+key w0 down
+wait 170
+expect startguide 0
+expect peak_db_min -52
+expect drumhits 1
+key w0 up
+wait 280
+expect keysheld 0
+expect dirty 0
+
+# BEAT stays in the guide. Both copies of the kick share a single note.
+reboot
+wait 350
+turn K1 1
+expect starttrack 1
+# Host hit count spans simulated reboots.
+expect drumhits 1
+peakreset
+key b0 down
+wait 120
+expect peak_db_min -52
+expect drumhits 2
+key w0 down
+key b0 up
+expect drumhits 2
+key w0 up
+tapkey b1
+wait 200
+expect drumhits 3
+expect keysheld 0
+expect startguide 2
+expect dirty 0
+
+# F and F# snap to the same F in C major. Release either first.
+turn K2 1
+key w0 down
+key b0 down
+wait 120
+expect startpcs 32
+expect noteleds 3
+key w0 up
+wait 70
+expect noteleds 2
+expect startpcs 32
+shot bass-play.png
+press HOME
+wait 100
+expect startpcs 0
+expect startarmed 1
+key b1 down
+wait 70
+expect startguide 0
+expect trk 2
+key b1 up
+release HOME
+key b0 up
+wait 350
+expect keysheld 0
+expect tkmiss 0
+expect dirty 0
+
+# A role change releases notes, and does not replay a held key on the new track.
+reboot
+wait 350
+turn K3 1
+expect starttrack 5
+peakreset
+key b2 down
+wait 220
+expect peak_db_min -52
+expect startpcs 512
+turn K2 1
+wait 350
+expect startpcs 0
+key b2 up
+wait 150
+expect keysheld 0
+expect dirty 0
+
+# C major, white keys W2, W5, W1. D F A, G B D, C E G.
+turn K4 1
+expect starttrack 4
+peakreset
+key w1 down
+wait 240
+expect peak_db_min -52
+expect startpcs 548
+expect noteleds 4
+shot chords.png
+key w4 down
+wait 150
+key w1 up
+wait 50
+expect noteleds 128
+expect startpcs 2180
+key w0 down
+key w4 up
+wait 100
+expect startpcs 145
+key w0 up
+wait 350
+expect keysheld 0
+expect hslots 0
+expect dirty 0
+press HOME
+tapkey w1
+release HOME
+wait 340
+expect page Harmony
+expect dirty 0
+expect playing 0
+expect keysheld 0

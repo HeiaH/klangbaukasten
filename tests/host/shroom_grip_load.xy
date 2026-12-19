@@ -1,0 +1,197 @@
+# A song on T3 with no learned grip. Its tempo identifies the loaded slot.
+wait 380
+projnew
+turn ALGO 2
+preset 3 dusty_pad knit
+knob 3 vmode poly
+bpm 111
+wait 100
+projsave 1 Neutral
+projnew
+turn ALGO 2
+expect trk 3
+bpm 122
+wait 100
+projsave 2 Other
+press SEQ
+tap ARP
+release SEQ
+tapkey 7
+tapkey 11
+tapkey 14
+turn K1 1
+wait 200
+expect grip 1
+expect tempo 122
+expect dirty 1
+projsave 2 Other
+expect dirty 0
+# Same handler as choosing a saved slot in GLO. A single key must play one note.
+projpick 1
+wait 380
+expect ask 0
+expect tempo 111
+expect trk 3
+expect grip 0
+key 9 down
+wait 160
+expect held3 1
+key 9 up
+wait 400
+expect keysheld 0
+# K3 cannot recall the old shape after loading another project.
+press SEQ
+tap ARP
+release SEQ
+expect learning 3
+turn K3 1
+expect grip 0
+expect learning 3
+turn K4 1
+expect learning 0
+
+# Learn a new shape rooted at D4. Saving and changing track do not end a session.
+press SEQ
+tap ARP
+release SEQ
+tapkey 9
+tapkey 12
+tapkey 16
+turn K2 1
+turn K1 1
+expect grip 2
+projsave 1 Neutral
+expect grip 2
+turn ALGO 1
+expect trk 4
+turn ALGO -1
+expect trk 3
+expect grip 2
+press SEQ
+tap ARP
+release SEQ
+turn K3 -1
+expect grip 0
+turn ALGO 1
+expect trk 4
+# A new project clears even the disabled shape on another track.
+projnew
+wait 380
+turn ALGO 2
+expect trk 3
+expect grip 0
+press SEQ
+tap ARP
+release SEQ
+expect learning 3
+turn K3 1
+expect grip 0
+expect learning 3
+turn K4 1
+expect learning 0
+expect keysheld 0
+# The next step uses the neutral note as at boot, not the previous grip's root.
+tap SEQ
+wait 550
+expect gridplay 0
+tapkey w0
+expect note 3 1 1 60
+
+# T3 plays a D trigger on step 1 and an explicit C major triad on step 9.
+projnew
+wait 380
+turn ALGO 2
+expect trk 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+bpm 111
+notes 3 1 1 2 110 D4
+notes 3 1 9 2 110 C4 E4 G4
+press SEQ
+tap ARP
+release SEQ
+tapkey 7
+tapkey 11
+tapkey 14
+turn K1 1
+expect grip 1
+projsave 1 Session
+expect grip 1
+expect dirty 0
+press PLAY
+wait 45
+expect held3 3
+release PLAY
+tap PLAY
+wait 400
+expect keysheld 0
+# Reload the very same slot. A trigger keeps its grip, an explicit triad stays.
+projload 1
+wait 400
+expect tempo 111
+expect trk 3
+expect grip 1
+expect note 3 1 1 62
+expect noteat 3 1 1 2 0
+expect noteat 3 1 9 1 60
+expect noteat 3 1 9 2 64
+expect noteat 3 1 9 3 67
+press PLAY
+wait 45
+expect held3 3
+release PLAY
+tap PLAY
+wait 450
+press SEQ
+tap ARP
+release SEQ
+tapkey 7
+tapkey 11
+tapkey 14
+turn K2 1
+turn K1 1
+expect grip 2
+projsave 1 Session
+expect grip 2
+wait 450
+# The chromatic version survives a cold start too.
+reboot
+wait 550
+expect tempo 111
+expect trk 3
+expect grip 2
+expect note 3 1 1 62
+expect noteat 3 1 1 2 0
+expect noteat 3 1 9 1 60
+expect noteat 3 1 9 2 64
+expect noteat 3 1 9 3 67
+press PLAY
+wait 45
+expect held3 3
+release PLAY
+tap PLAY
+wait 450
+key 9 down
+wait 140
+expect gripkeys 74240
+key 9 up
+wait 400
+expect keysheld 0
+press SEQ
+tap ARP
+release SEQ
+turn K3 -1
+expect grip 0
+projsave 1 Session
+projload 1
+wait 400
+expect grip 0
+press SEQ
+tap ARP
+release SEQ
+turn K3 1
+expect grip 2
+undo
+expect grip 0
+redo
+expect grip 2

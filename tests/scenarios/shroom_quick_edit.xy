@@ -1,0 +1,265 @@
+# The three upper keys at the right and W5 belong to HOME, never to the grid.
+wait 350
+projnew
+track 2
+pat 2 1 32
+step 2 1 1 60 100
+step 2 1 17 67 95
+lock 2 1 1 cut 30
+lock 2 1 17 cut 90
+press HOME
+wait 780
+release HOME
+wait 100
+shot map.png
+tapkey b8
+expect homemap 0
+expect ask 0
+wait 130
+shot copy.png
+step 2 1 1 64 100
+press HOME
+tapkey b10
+release HOME
+wait 80
+expect ask 1
+expect note 2 1 17 67
+shot dup.png
+tap HOME
+expect ask 0
+expect note 2 1 17 67
+tap SEQ
+wait 550
+expect gridplay 0
+tap OCT+
+expect bar 2
+press HOME
+tapkey b9
+release HOME
+expect ask 1
+wait 100
+shot paste.png
+tap SEL
+expect ask 0
+expect note 2 1 17 60
+expect lock 2 1 17 cut 90
+press HOME
+tap REC
+release HOME
+expect note 2 1 17 67
+press HOME
+tap PLAY
+release HOME
+expect note 2 1 17 60
+expect playing 0
+# Step precedence, both release orders. An unconfirmed step never toggles.
+key w0 down
+press HOME
+tapkey b8
+release HOME
+key w0 up
+expect note 2 1 17 60
+key w3 down
+press HOME
+key b9 down
+release HOME
+key b9 up
+key w3 up
+expect ask 1
+expect note 2 1 20 0
+tap SEL
+expect note 2 1 20 60
+key w3 down
+press HOME
+tapkey b10
+key w3 up
+release HOME
+expect ask 1
+tap SEL
+expect note 2 1 21 60
+expect tkmiss 0
+
+# Only the selected drum row in this grid. Other rows and grids survive.
+projnew
+pat 1 1 32
+tapkey b0
+tapkey w0
+tapkey b2
+tapkey w0
+tapkey w2
+expect smask 1 1 5
+expect smask 1 3 4
+press HOME
+tapkey b10
+release HOME
+expect ask 1
+wait 140
+shot hats.png
+tap SEL
+expect smask 1 17 4
+expect smask 1 19 4
+tapkey b0
+tapkey w0
+tapkey b2
+expect smask 1 17 5
+press HOME
+tapkey w4
+release HOME
+expect ask 1
+wait 100
+shot clear.png
+tap SEL
+expect smask 1 17 1
+expect smask 1 19 0
+expect smask 1 1 5
+press HOME
+tap REC
+release HOME
+expect smask 1 17 5
+expect smask 1 19 4
+
+# Scene copy and duplicate only copy the scene settings and pattern links.
+projnew
+scenedef 2 1 2
+tap HOME
+expect page Arrange
+press HOME
+tapkey b8
+release HOME
+tapkey w1
+wait 60
+expect scene 2
+expect pat2 2
+press HOME
+tapkey b9
+release HOME
+expect ask 1
+wait 120
+shot scene.png
+tap SEL
+wait 80
+expect pat2 1
+press HOME
+tap REC
+release HOME
+wait 80
+expect pat2 2
+press HOME
+tapkey b10
+release HOME
+expect ask 1
+tap SEL
+expect used 7
+expect scene 2
+press HOME
+tap REC
+release HOME
+expect used 3
+expect scene 2
+expect rec 0
+
+# A pending action must not move to a new scene or write into a missing pattern.
+projnew
+track 2
+step 2 1 1 62 100
+scenedef 2 2 - 1 1 1 1 1 1
+expect page Arrange
+tap PLAY
+tapkey w1
+press HOME
+tapkey b10
+release HOME
+expect ask 1
+bars 1.25
+expect scene 2
+tap SEL
+expect ask 0
+expect used 3
+tap PLAY
+press HOME
+tapkey b1
+release HOME
+expect page Steps
+press HOME
+tapkey b10
+release HOME
+expect ask 0
+expect note 2 1 1 62
+expect note 2 1 17 0
+expect rec 0
+
+# No paste across scopes. Reset invalidates the snapshot.
+projnew
+track 2
+press HOME
+tapkey b8
+release HOME
+press HOME
+tapkey b0
+release HOME
+press HOME
+tapkey b9
+release HOME
+expect ask 0
+projnew
+track 2
+press HOME
+tapkey b9
+release HOME
+expect ask 0
+expect tkmiss 0
+
+# 12 steps in the last block. Never reveal or erase its hidden tail.
+projnew
+track 2
+pat 2 1 12
+step 2 1 1 60 100
+press HOME
+tapkey b10
+release HOME
+expect ask 0
+expect plen2 12
+expect note 2 1 1 60
+pat 2 1 16
+press HOME
+tapkey b10
+release HOME
+expect ask 1
+tap OCT+
+tap REC
+expect rec 0
+expect ask 1
+tap SEL
+expect plen2 32
+expect note 2 1 17 60
+expect bar 2
+press HOME
+tapkey w4
+release HOME
+expect ask 1
+tap HOME
+expect note 2 1 17 60
+expect ask 0
+# A rhythm copied between kit rows leaves simultaneous kicks untouched.
+projnew
+track 1
+tapkey b2
+tapkey w2
+press HOME
+tapkey b8
+release HOME
+tapkey w2
+tapkey b0
+tapkey w2
+tapkey b1
+press HOME
+tapkey b9
+release HOME
+expect ask 1
+tap SEL
+expect smask 1 3 3
+press HOME
+tap REC
+release HOME
+expect smask 1 3 1
+expect rec 0

@@ -1,0 +1,83 @@
+wait 350
+projnew
+turn ALGO 2
+expect trk 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+press SEQ
+tap ARP
+release SEQ
+wait 100
+tapkey 7
+tapkey 11
+tapkey 14
+wait 300
+shot learn.png
+expect noteleds 18560
+turn K1 1
+wait 900
+shot applied.png
+key 9 down
+wait 160
+expect held3 3
+expect gripkeys 70144
+key 9 up
+wait 300
+expect midinote 0
+expect keysheld 0
+expect grip 1
+tap SEQ
+tap SEQ
+expect keysmode 1
+key 9 down
+wait 180
+shot diat.png
+key 9 up
+wait 200
+shot clear.png
+press SEQ
+tap ARP
+release SEQ
+expect learning 3
+turn K2 1
+turn K3 1
+expect grip 2
+expect keysmode 1
+key 9 down
+wait 100
+expect gripkeys 74240
+key 9 up
+wait 200
+expect keysheld 0
+tap SEQ
+tap SEQ
+wait 550
+expect gridplay 0
+press SEQ
+tap ARP
+release SEQ
+expect learning 3
+tapkey 0
+tapkey 1
+tapkey 1
+turn K4 1
+expect grip 2
+expect learning 0
+expect keysheld 0
+tapkey w0
+expect note 3 1 1 62
+press PLAY
+wait 45
+expect held3 3
+release PLAY
+tap PLAY
+wait 400
+expect keysheld 0
+press SEQ
+tap ARP
+release SEQ
+turn K3 -1
+expect grip 0
+expect note 3 1 1 62
+turn ALGO 1
+expect grip 0

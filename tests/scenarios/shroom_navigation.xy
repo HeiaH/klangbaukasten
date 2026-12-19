@@ -1,0 +1,49 @@
+wait 400
+projnew
+tap GLO
+expect page Mix
+turn ALGO 1
+expect trk 2
+turn PRESET 1
+expect page Master_EQ
+expect trk 2
+turn PRESET 1
+expect page Master_filter
+turn PRESET 1
+expect page Master_out
+turn PRESET 1
+expect page Mix
+turn SELECT 1
+expect page FX_I
+tap HOME
+tapkey w1
+tapkey b0
+tapkey w0
+bpm 60
+press PLAY
+wait 370
+expect playpulse 1
+release PLAY
+tapkey w1
+wait 930
+expect playpulse 0
+expect scene 1
+shot queued.png
+wait 2700
+expect scene 2
+tap PLAY
+projsave 1
+projsave 2
+press SAVE
+tapkey w0
+release SAVE
+wait 500
+expect ask 1
+shot confirm.png
+tap HOME
+expect ask 0
+press SAVE
+tapkey w0
+release SAVE
+tap SEL
+expect ask 0

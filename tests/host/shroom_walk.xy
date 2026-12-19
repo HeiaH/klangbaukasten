@@ -1,0 +1,207 @@
+# Physical W1/B1 are w0/b0 here. Run with SHROOM_START=1.
+wait 400
+expect startguide 1
+shot menu.png
+turn K1 1
+expect starttrack 1
+wait 100
+shot beat.png
+wav beat.wav
+key b0 down
+wait 550
+shot beat_key.png
+key b0 up
+wait 480
+wavstop
+expect dirty 0
+tap HOME
+wait 140
+expect startarmed 1
+shot beat_go.png
+tapkey b0
+wait 1300
+expect startguide 0
+expect dirty 0
+shot beat_in.png
+reboot
+wait 400
+turn K2 1
+expect starttrack 2
+wait 100
+shot bass.png
+wav bass.wav
+key w2 down
+wait 550
+shot bass_key.png
+key w2 up
+wait 480
+wavstop
+expect dirty 0
+tap HOME
+wait 140
+expect startarmed 1
+shot bass_go.png
+tapkey b1
+wait 1300
+expect startguide 0
+expect dirty 0
+shot bass_in.png
+reboot
+wait 400
+turn K3 1
+expect starttrack 5
+wait 100
+shot melody.png
+wav melody.wav
+key w6 down
+wait 550
+shot melody_key.png
+key w6 up
+wait 480
+wavstop
+expect dirty 0
+tap HOME
+wait 140
+expect startarmed 1
+shot melody_go.png
+tapkey b4
+wait 1300
+expect startguide 0
+expect dirty 0
+shot melody_in.png
+reboot
+wait 400
+turn K4 1
+expect starttrack 4
+wait 100
+shot harmony.png
+wav harmony.wav
+key w1 down
+wait 550
+shot harmony_key.png
+key w1 up
+wait 480
+wavstop
+expect dirty 0
+tap HOME
+wait 140
+expect startarmed 1
+shot harmony_go.png
+tapkey w1
+wait 1300
+expect startguide 0
+expect dirty 0
+shot harmony_in.png
+expect hbuild 1
+expect hdraft 0
+key w1 down
+wait 140
+expect hheard 1
+expect dirty 0
+shot hear.png
+tapkey w8
+key w1 up
+wait 320
+expect hdraft 2
+expect saveled 1
+shot dm.png
+key w4 down
+tapkey w9
+key w4 up
+wait 320
+expect hdraft 82
+shot g.png
+key w0 down
+tapkey w10
+key w0 up
+wait 320
+expect hdraft 338
+expect hslots 0
+shot c.png
+wav cadence.wav
+tap PLAY
+wait 200
+expect hroot 2
+shot run.png
+wait 2000
+expect hroot 7
+shot second.png
+wait 2000
+expect hroot 0
+shot third.png
+wait 1730
+tap PLAY
+wait 300
+wavstop
+expect playing 0
+tapkey w9
+wait 130
+shot slot.png
+press HOME
+tapkey w4
+release HOME
+wait 320
+expect hdraft 258
+shot hole.png
+press HOME
+tap REC
+release HOME
+wait 320
+expect hdraft 338
+shot undo.png
+# Undo restored G. Remove the middle slot again and fill it using SEL.
+tapkey w9
+press HOME
+tapkey w4
+release HOME
+expect hdraft 258
+tapkey w4
+tap SEL
+wait 420
+expect hdraft 338
+shot add.png
+tap PLAY
+wait 150
+expect hroot 2
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+turn SELECT -1
+wait 230
+shot cond.png
+tap PLAY
+wait 150
+tap HOME
+expect page Arrange
+tapkey w1
+wait 400
+expect scene 2
+press HOME
+tapkey w1
+release HOME
+wait 420
+expect hdraft 338
+shot s2.png
+key w5 down
+tapkey w8
+key w5 up
+wait 300
+expect hdraft 342
+shot am.png
+tap PLAY
+wait 180
+expect hroot 9
+tap PLAY
+tap HOME
+tapkey w0
+wait 400
+press HOME
+tapkey w1
+release HOME
+wait 400
+expect hdraft 338
+shot s1.png
+tap EDIT
+wait 350
+expect hbuild 0
+shot library.png

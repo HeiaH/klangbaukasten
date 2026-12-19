@@ -1,0 +1,72 @@
+# Review cases from docs/ux/SHROOM-UX-0437.md that the other HOME tests leave open.
+# P3: a held key and a HOME track jump. Track jumps stay locked while a key sounds
+# (shroom_nav.c: HOME LOCKED). The note ends on T2, nothing lands on T5.
+wait 350
+projnew
+track 2
+tap PLAY
+key w4 down
+wait 80
+expect held2 1
+expect wireon 1
+press HOME
+tapkey b4
+release HOME
+expect trk 2
+expect held2 1
+key w4 up
+wait 100
+expect held2 0
+expect held5 0
+expect wireon 0
+press HOME
+tapkey b4
+release HOME
+expect trk 5
+expect nsteps 5 0
+expect tkmiss 0
+tap PLAY
+
+# P13: duplicate on the last bar of a full 256-step pattern. Nothing happens, B11 stays dark.
+projnew
+track 2
+pat 2 1 256
+step 2 1 241 60 100
+tap SEQ
+wait 550
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+expect bar 16
+press HOME
+tapkey b10
+release HOME
+expect ask 0
+expect plen2 256
+expect note 2 1 241 60
+expect note 2 1 225 0
+# Copy works on the same bar. Paste onto itself asks, and SEL keeps the note.
+press HOME
+tapkey b8
+release HOME
+press HOME
+tapkey b9
+release HOME
+expect ask 1
+tap SEL
+expect ask 0
+expect note 2 1 241 60
+expect plen2 256
+expect tkmiss 0

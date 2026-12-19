@@ -1,0 +1,25 @@
+wait 380
+projnew
+bpm 120
+preset 2 acid_line
+pat 2 1 32
+notes 2 1 1 2.5 118 C2
+notes 2 1 4 0.75 92 C2
+notes 2 1 7 1.5 104 G2
+notes 2 1 10 0.75 82 Bb1
+notes 2 1 11 2.25 117 C2
+notes 2 1 13 1.25 91 Eb2
+notes 2 1 15 1 87 G1
+notes 2 1 17 2.5 118 C2
+notes 2 1 20 0.75 92 C2
+notes 2 1 23 1.5 104 G2
+notes 2 1 25 1.25 117 Bb2
+notes 2 1 26 1 96 C3
+notes 2 1 28 0.75 86 G2
+notes 2 1 29 1 109 Eb2
+notes 2 1 31 0.75 101 Bb1
+wait 500
+wav bass.wav
+tap PLAY
+wait 4200
+wavstop

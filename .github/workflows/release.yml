@@ -1,0 +1,268 @@
+# SPDX-License-Identifier: MPL-2.0
+# LOOM-8's release: built from source on GitHub by the shared FM-1 builder, its packages signed with build
+# provenance (BUILDING.md, Publishing a release). After X0X's (charlesvestal/fm1-x0x#25, by Kerem Kilic) and
+# Melodee's (keremimo/melodee 4f5fb6d).
+name: Build and attest firmware
+
+on:
+  push:
+    tags: ['v[0-9]*']
+    branches: ['shroom-next']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: loom-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    # A guide-only push reuses the public site. Tags and dispatches always build.
+    if: github.event_name != 'push' || github.ref != 'refs/heads/shroom-next' || !startsWith(github.event.head_commit.message, '[guide only]')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          persist-credentials: false
+      - name: Prepare a draft without replacing a public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/tags/* ]]; then exit 0; fi
+          version=${GITHUB_REF_NAME#v}
+          python3 tools/shroom_version.py check
+          test "$version" = "$(python3 tools/shroom_version.py)"
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
+            [[ "$draft" == true ]] || { echo 'Refusing to rebuild a public release'; exit 1; }
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+              --title "SHROOM Next $version" --generate-notes --prerelease=false
+          fi
+
+  firmware:
+    needs: prepare
+    # The Firmware Hub recognises attestations from this reviewed builder tag.
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      sdk: true
+      tests-block: true
+      build: |
+        set -euo pipefail
+        # the builder checks out without submodules: fm1-base (base/) and its felucca-bsp (base/bsp/), at the
+        # commits this one links
+        git submodule update --init --recursive
+        # the fonts' OpenType features (base/tools/gen_font.py): Pillow's raqm, which loads the system's FriBiDi
+        sudo apt-get install -y -qq libfribidi0
+        python3 -c "from PIL import features; assert features.check('raqm'), 'Pillow without raqm'"
+        test "$(git -C "$AC79_SDK" rev-parse HEAD)" = d179b4484759423312073f5fbb232501aa491047
+        # the open pi32v2 LLVM (app/fm1.toml toolchain = "open": the builder brings JieLi's only), a fixed release,
+        # its archive checked against the sum its release publishes
+        TC_VER=23.1.8-1
+        TC_TAR=pi32v2-llvm-$TC_VER-linux-x64.tar.xz
+        curl -fsSL --retry 3 -o "$RUNNER_TEMP/$TC_TAR" \
+          "https://github.com/jvitkauskas/pi32v2-llvm/releases/download/pi32v2-$TC_VER/$TC_TAR"
+        echo "8d013f7bd8491f7328cb08789554fac22fdd7e6a43b58513aa7281c6c7c9e198  $RUNNER_TEMP/$TC_TAR" | sha256sum -c -
+        mkdir -p "$HOME/.pi32v2-llvm"
+        tar -xJf "$RUNNER_TEMP/$TC_TAR" -C "$HOME/.pi32v2-llvm"
+        ln -sfn "pi32v2-llvm-$TC_VER-linux-x64" "$HOME/.pi32v2-llvm/current"
+        "$HOME/.pi32v2-llvm/current/bin/clang" --version | head -1
+        sh tools/install_upkr.sh "$RUNNER_TEMP/upkr"
+        export UPKR="$RUNNER_TEMP/upkr/bin/upkr"
+        # Emscripten for the .rfm1 (host apps: RemoteFM1), a fixed version from emsdk at a fixed commit
+        git clone -q https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+        git -C "$RUNNER_TEMP/emsdk" checkout -q a2b92777574c2feda07994cd4f1079a3dfc151f8   # emsdk 6.0.10
+        "$RUNNER_TEMP/emsdk/emsdk" install 6.0.10
+        "$RUNNER_TEMP/emsdk/emsdk" activate 6.0.10
+        set +u; source "$RUNNER_TEMP/emsdk/emsdk_env.sh"; set -u
+        emcc --version
+        mkdir -p build/release-assets
+        # the version (SHROOM_VERSION, docs/SHROOM-BUILDS.md): a tag must name it; a branch build's identity is unused
+        python3 tools/shroom_version.py check
+        NEXT="$(python3 tools/shroom_version.py)-next"
+        if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+          test "${GITHUB_REF_NAME#v}" = "$(python3 tools/shroom_version.py)" || \
+            { echo "tag $GITHUB_REF_NAME is not SHROOM_VERSION $(python3 tools/shroom_version.py)"; exit 1; }
+        fi
+        if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+          version=${GITHUB_REF_NAME#v}
+          # the card build first (an FM-1 with an m-card: docs/card/STREAMING.md); it leaves firmware.json as it was
+          ./build.sh --card --release "$version"
+          sh base/tests/boot_pack_test.sh "$PWD/app/build"
+          cp "app/build/loom-card-$version.fwsc" "app/build/loom-card-$version-res.bin" build/release-assets/
+          cp app/build/loom-card.bin "build/release-assets/loom-card-$version-app.bin"
+          ./build.sh --release "$version"
+          sh base/tests/boot_pack_test.sh "$PWD/app/build"
+          cp "app/build/loom-$version.fwsc" build/release-assets/
+          cp "app/build/loom-$version-res.bin" build/release-assets/   # (the 909 cymbals: the installer writes them)
+          cp app/build/loom.bin "build/release-assets/loom-$version-app.bin"
+          # the app for host apps (base/README.md, .rfm1)
+          ./build.sh --rfm1 --release "$version"
+          cp "app/build/loom-$version.rfm1" build/release-assets/
+        else
+          ./build.sh --card --release "$NEXT"
+          sh base/tests/boot_pack_test.sh "$PWD/app/build"
+          cp app/build/loom-card-"$NEXT".fwsc build/release-assets/loom-card.fwsc
+          cp app/build/loom-card-"$NEXT"-res.bin build/release-assets/loom-card-res.bin
+          cp app/build/loom-card.bin build/release-assets/loom-card-app.bin
+          ./build.sh --release "$NEXT"
+          sh base/tests/boot_pack_test.sh "$PWD/app/build"
+          cp app/build/loom-"$NEXT".fwsc build/release-assets/loom.fwsc
+          cp app/build/loom-"$NEXT"-res.bin build/release-assets/loom-res.bin
+          cp app/build/loom-"$NEXT".fwsc app/build/loom.fwsc
+          cp app/build/loom.bin build/release-assets/loom-app.bin
+          ./build.sh --rfm1
+          cp app/build/rfm1/loom-dev+*.rfm1 build/release-assets/loom.rfm1
+        fi
+        if [[ "$GITHUB_REF" == refs/heads/shroom-next ]]; then
+          ./build.sh --web --release "$NEXT"
+          python3 tools/make_pages.py app/build/loom-"$NEXT".fwsc "$NEXT" build/pages app/build/loom-card-"$NEXT".fwsc
+          tar -czf build/release-assets/shroom-next-site.tar.gz -C build/pages .
+          test -f app/build/emu/index.html
+          tar -czf build/release-assets/shroom-next-web.tar.gz -C app/build/emu .
+          python3 tools/shroom_offline.py build/pages build/offline
+          python3 tests/host/shroom_bundle.py build/pages build/offline "$NEXT"
+          cp build/offline/*.html build/release-assets/
+          cmp build/offline/shroom-next.fwsc build/release-assets/loom.fwsc
+          cmp build/offline/shroom-card-next.fwsc build/release-assets/loom-card.fwsc
+        fi
+        cp build/shroom-{standard,card}.log build/release-assets/
+        python3 tools/shroom_inventory.py app/build/loom.elf > build/release-assets/standard.csv
+        python3 tools/shroom_inventory.py app/build/loom-card.elf > build/release-assets/card.csv
+        (cd build/release-assets && sha256sum *.fwsc *-app.bin *-res.bin > SHA256SUMS)
+        # the firmware described for hubs (base/docs/FIRMWARE-JSON.md)
+        cp app/build/firmware.json build/release-assets/
+      test: |
+        set -euo pipefail
+        # (the update-path check flashes the last package over an older one: it needs app/build/loom.fwsc; a release's
+        # package is loom-X.Y.fwsc: that one, not a development build, which with its diagnostics is over the slot)
+        if [ ! -f app/build/loom.fwsc ]; then
+          rel=$(ls app/build/loom-[0-9]*.fwsc 2>/dev/null | head -1)
+          if [ -n "$rel" ]; then cp "$rel" app/build/loom.fwsc; else ./build.sh; fi
+        fi
+        python3 tests/host/shroom_build_test.py
+        sh tests/run_tests.sh
+        # the card build in the simulator, on a FAT image (mtools); its checks read audio with numpy, and the
+        # instrument packer resamples layers with soxr (tools/sfz_pack.py)
+        sudo apt-get install -y -qq mtools
+        python3 -m pip install --quiet numpy soxr || python3 -m pip install --quiet --break-system-packages numpy soxr
+        sh tests/card/run.sh
+      packages: build/release-assets/*
+
+  verify:
+    needs: firmware
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      attestations: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: build/attested
+      - name: Verify checksums and signed source provenance
+        working-directory: build/attested
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          for package in build/release-assets/*.fwsc build/release-assets/*-app.bin build/release-assets/*.rfm1 \
+              build/release-assets/firmware.json; do
+            gh attestation verify "$package" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow zvenson/fm1-build/.github/workflows/build.yml \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
+          done
+      - name: Publish the verified draft
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release edit "$GITHUB_REF_NAME" --draft=false
+
+  publish-preview:
+    needs: [prepare, verify]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/shroom-next' && vars.SHROOM_PAGES == 'true' &&
+      (needs.verify.result == 'success' ||
+       (needs.prepare.result == 'skipped' && github.event_name == 'push' &&
+        startsWith(github.event.head_commit.message, '[guide only]')))
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        if: needs.verify.result == 'success'
+        with:
+          name: packages
+          path: build/attested
+      - name: Read the self-contained guide from the pushed commit
+        if: needs.prepare.result == 'skipped'
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: docs/wegweiser.html
+          sparse-checkout-cone-mode: false
+      - name: Reuse the last successful firmware site's packages
+        if: needs.prepare.result == 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          previous=$(gh api "repos/$GH_REPO/actions/workflows/release.yml/runs?branch=shroom-next&event=push&status=success&per_page=100" \
+            --jq '[.workflow_runs[] | select(.display_title | startswith("[guide only]") | not)][0].id')
+          [[ "$previous" =~ ^[0-9]+$ ]]
+          gh run download "$previous" --name packages --dir build/attested
+      - run: |
+          mkdir -p build/site
+          tar -xzf build/attested/build/release-assets/shroom-next-site.tar.gz -C build/site
+          test -f build/site/install/index.html
+          test -s build/site/wegweiser.html
+      - name: Check the live installers before replacing only the guide
+        if: needs.prepare.result == 'skipped'
+        run: |
+          set -euo pipefail
+          for path in install install/card; do
+            curl -fsSL --retry 3 "https://heiah.github.io/HeiaH-Shroom/$path/" | cmp - "build/site/$path/index.html"
+          done
+          test -s docs/wegweiser.html
+          grep -q 'id="journey"' docs/wegweiser.html
+          cp docs/wegweiser.html build/site/wegweiser.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        id: site
+        with:
+          path: build/site
+      - name: Wait for the uploaded site to appear in this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_ID: ${{ steps.site.outputs.artifact_id }}
+        run: |
+          for delay in 10 15 20 30 45; do
+            sleep "$delay"
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+              --jq '.artifacts[] | select(.expired == false) | .id' | grep -Fxq "$SITE_ID"; then
+              exit 0
+            fi
+          done
+          echo "::error::Pages artifact $SITE_ID unavailable after 120 seconds"
+          exit 1
+      - uses: actions/deploy-pages@v5
+        id: deployment

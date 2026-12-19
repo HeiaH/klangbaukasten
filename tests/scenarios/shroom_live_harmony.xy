@@ -1,0 +1,94 @@
+# C Am F G. Same release gesture in bars 2 and 4, two different landings.
+wait 380
+projnew
+bpm 120
+press HOME
+tapkey w1
+release HOME
+key w0 down
+tapkey w8
+key w0 up
+key w5 down
+tapkey w9
+key w5 up
+key w3 down
+tapkey w10
+key w3 up
+key w4 down
+tapkey w11
+key w4 up
+expect hdraft 21601
+turn SELECT -1
+turn K1 1
+expect hbtrack 2
+projsave 1 Score
+tap PLAY
+bars 0.25
+expect hroot 0
+press ARP
+tapkey w1
+expect hnext 2
+tapkey w4
+expect hnext 5
+expect hroot 0
+shot cue.png
+release ARP
+bars 0.875
+expect hpos 1
+expect hroot 7
+expect hbass 43
+expect hnotes 1
+expect hlive 5
+expect grippcs 2180
+press ARP
+tapkey w4
+expect hnext 9
+expect hroot 7
+shot return.png
+release ARP
+bars 1
+expect hpos 2
+expect hroot 5
+expect hbass 41
+expect hlive 0
+press ARP
+tapkey w5
+release ARP
+bars 1
+expect hlive 6
+expect hpos 3
+expect hroot 9
+press ARP
+tapkey w5
+release ARP
+bars 1
+expect hroot 0
+expect hpos 0
+expect hlive 0
+# Keep the selected chord over more than one score event, then STOP.
+press ARP
+tapkey w1
+release ARP
+bars 3
+expect hpos 3
+expect hroot 2
+expect hbass 38
+tap PLAY
+wait 100
+expect hlive 2
+expect grippcs 548
+expect hnotes 0
+expect hbass 0
+expect dirty 0
+expect saveled 0
+tap PLAY
+wait 150
+expect hroot 2
+expect hbass 38
+tap PLAY
+wait 100
+projload 1
+wait 350
+expect hlive 0
+expect hnext 0
+expect dirty 0

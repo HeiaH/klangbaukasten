@@ -1,0 +1,64 @@
+# P14. Arm DROP on Throws. The three HOME chords must leave the cue and clipboard alone.
+wait 380
+projnew
+track 2
+pat 2 1 32
+step 2 1 1 60 100
+step 2 1 17 67 95
+scenedef 1 1 1 1 1 1 1 1 1
+scenedef 2 2 1 1 1 1 1 1 1
+bpm 60
+press HOME
+tapkey b8
+release HOME
+step 2 1 1 64 100
+tap FX
+turn SELECT 3
+expect page Throws
+turn PRESET 1
+tap PLAY
+wait 200
+turn K1 15
+tapkey 26
+expect dropready 1
+press HOME
+tapkey b8
+release HOME
+expect dropready 1
+expect ask 0
+expect note 2 1 1 64
+expect note 2 1 17 67
+press HOME
+tapkey b9
+release HOME
+expect dropready 1
+expect ask 0
+expect note 2 1 1 64
+expect note 2 1 17 67
+press HOME
+tapkey b10
+release HOME
+expect dropready 1
+expect ask 0
+expect note 2 1 1 64
+expect note 2 1 17 67
+
+wait 4150
+expect scene 2
+expect dropready 0
+expect playing 1
+tap PLAY
+tap SEQ
+wait 550
+expect trk 2
+expect bar 1
+expect note 2 1 1 64
+# The copy was taken before the first note changed from 60 to 64.
+press HOME
+tapkey b9
+release HOME
+expect ask 1
+tap SEL
+expect ask 0
+expect note 2 1 1 60
+expect note 2 1 17 67

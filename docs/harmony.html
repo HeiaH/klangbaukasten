@@ -1,0 +1,330 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHROOM · Harmony Conductor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#193330,#090f11 70%);color:#eff5ef;font:15px/1.45 system-ui;min-height:100vh;--mint:#73f0a2;--line:#394947}
+main{width:min(1120px,96%);margin:auto;padding:20px 0 48px}header,.row,.keys,.tabs,#chords,#chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;letter-spacing:3px}header b{font-size:19px}small,label,.tag,h3{font:700 12px monospace;letter-spacing:1px;color:#a6c1ba}h1{font-size:clamp(26px,4vw,48px);letter-spacing:-.05em;margin:12px 0}h3{margin:0 0 12px}
+button,input,select,a{font:inherit;color:inherit;border:1px solid #495752;background:#202e2e;border-radius:8px;padding:9px 12px;cursor:pointer;text-decoration:none}
+button:hover,select:hover,a:hover{border-color:white}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}
+.primary,.on{background:var(--mint);color:#102a1f;font-weight:700;border-color:transparent}
+header a,.right{margin-left:auto}header a{font:13px system-ui;letter-spacing:0}input[type=number]{width:75px}
+.deck{background:linear-gradient(160deg,#484e52,#272d31 70%);border-radius:20px;padding:2%;box-shadow:inset 0 2px #ffffff42,0 6px #101417,0 16px 30px #0005;margin:10px 0 24px}
+.top{display:grid;grid-template-columns:20% 34% 42%;gap:2%;align-items:center}
+#side,#knobs,#pads{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#knobs{grid-template-columns:repeat(4,1fr)}#pads{grid-template-columns:repeat(6,1fr);margin-top:20px;gap:6px}
+#pads button{padding:10px 0;font:700 clamp(10px,1vw,13px) monospace;background:#2c3338;box-shadow:0 3px #15181b,inset 0 1px #ffffff25;border:1px solid #15191b;color:#b9c9cb}
+#pads .active{color:var(--mint);box-shadow:0 0 10px #73f0a24d,inset 0 0 0 1px var(--mint)}
+.knob{min-width:0;text-align:center;--c:#25292e}
+.dial{display:block;width:min(78%,76px);aspect-ratio:1;border-radius:50%;margin:0 auto 9px;background:var(--c);box-shadow:inset 4px 5px 8px #fff5,inset -4px -6px 6px #0005,1px 5px 6px #0009;position:relative;touch-action:none;border:0}
+.dial:after{content:'';position:absolute;inset:7% 47% 67%;background:#10232b;border-radius:4px}#side .dial:after{background:white}
+#side .dial{width:min(69%,64px)}.knob label{display:block;color:#ebf0ec;font-size:11px;letter-spacing:0}
+.knob select,.knob input{width:100%;padding:5px 2px;font:12px monospace;accent-color:var(--mint);background:#22292b}
+.screen{background:#081212;border:7px solid #15191b;border-radius:14px;padding:12px;box-shadow:0 1px #fff4;min-width:0}
+#now{font-size:clamp(36px,5vw,62px);font-weight:750;letter-spacing:-.045em;line-height:1.2}
+#notes{color:#90d4ff;font:15px monospace;min-height:24px}
+#meter{display:flex;gap:4px;margin:12px 0}#meter i{height:5px;flex:1;background:#233635;border-radius:2px}#meter .lit{background:var(--mint)}
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:12px}#strip span{color:#091214;text-align:center;font:700 11px monospace;padding:6px 0;border-radius:5px}
+.keys{flex-wrap:nowrap;position:relative;gap:3px;margin-top:22px;align-items:start}
+.keys button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;height:clamp(102px,13vw,155px);background:#e8e9e5;color:#111a1a;padding:0 0 8px;border:0;box-shadow:inset 0 -5px #0002;font:bold clamp(10px,1.3vw,16px) monospace}
+.keys .black{position:absolute;height:55%;width:4.6%;background:#111619;color:white;box-shadow:0 4px #050707,inset 0 -6px #fff1;font-size:12px;border-radius:0 0 5px 5px}
+.keys .lit,#chords .lit,#chain .lit{background:#ffcf32;color:#101619} .keys small{color:inherit;opacity:.65;font-size:10px}
+section{padding:18px;border:1px solid var(--line);border-radius:16px;background:#102020;margin-top:14px}
+#chords{margin-top:14px}#chords button{flex:1;min-width:68px;font-size:18px;font-weight:650}#chords span{display:block;font:13px monospace;opacity:.75}
+#chain{margin-top:12px}#chain button{font-size:13px;text-align:left}#chain .selected{outline:2px solid #90d4ff}
+p{color:#bdd1ce;margin:10px 0 0}#hint{color:#ffdc91}details{margin-top:16px}summary{cursor:pointer;color:var(--mint)}
+@media(max-width:780px){main{width:95%}.top{grid-template-columns:35% 63%;gap:0 2%}.rightbank{grid-column:1/-1;margin-top:14px}.dial,#side .dial{max-width:48px}#side{gap:7px 4px}.knob label{font-size:10px}.screen{padding:8px;border-width:4px}#strip span{font-size:9px}#pads{margin-top:10px}.keys{gap:2px;overflow-x:auto}.keys button{font-size:9px;min-width:0;border-radius:3px}.keys small{font-size:8px;letter-spacing:0}.keys .black{font-size:9px;width:5.7%}.row{gap:5px}button,select{padding:8px;font-size:13px}section{padding:12px}header small{display:none}#notes{font-size:12px}#strip{margin-top:6px}}
+</style>
+<main><header><svg width="33" height="33" viewBox="0 0 40 40"><path fill="#73f0a2" d="M2 23C2 1 36-8 39 22Q36 27 25 25L29 37Q21 40 11 37L15 25Q4 27 2 23"/><g fill="#102622"><circle cx="13" cy="16" r="4"/><circle cx="26" cy="12" r="3"/></g></svg><b>SHROOM</b><small>FM-1 · BROWSER LAB</small><a href="harmony.html" download>Offline ↓</a></header>
+<div class="row"><h1>Harmony Conductor</h1><label class="right">BPM <input id="bpm" type="number" min="48" max="200" value="96"></label><button id="stop">■ Stop</button><button class="primary" id="listen">▶ Anhören</button></div>
+<div class="deck"><div class="top"><div id="side"></div>
+<div class="screen"><div class="row"><small id="status">READY</small><small class="right" id="tonic"></small></div><div id="now"></div><div id="notes"></div><div id="meter"></div><small id="pos"></small><div id="strip"></div></div>
+<div class="rightbank"><div id="knobs"></div><div id="pads"></div></div></div>
+<div class="keys" id="keys"></div></div>
+<div class="row"><b id="route"></b><button class="right" id="add">＋ An Kette</button><button id="loop">↻ Loop</button></div>
+<div id="chords"></div><p id="explain"></p><p id="hint" role="status"></p>
+<section><h3>01　/　WEGE ZUM ZIEL</h3>
+<div class="row"><label>ZIEL <select id="target"></select></label><select aria-label="Zielgeschlecht" id="quality"><option value="m">Moll</option><option value="M">Dur</option></select><button id="direct">Direkt</button><button id="dominant">V → I</button><button id="cadence" >ii → V → I</button><button id="sub">Tritonus</button></div>
+<p><label><input id="pickup" type="checkbox" checked> Startakkord mitspielen</label></p><p>Tippe auf einen Weg zum Vorhören. Mit „An Kette“ übernimmst du ihn. Für eine Zwischendominante bleibst du danach in der Ausgangstonart. „Ziel übernehmen“ macht das Ziel zur Tonart des nächsten Bausteins.</p>
+<div class="row" style="margin-top:12px"><button id="adopt">Ziel übernehmen</button><button id="back">Zur Bibliothek</button></div></section>
+<section><div class="row"><h3>02　/　HARMONY CHAIN</h3><button class="right" id="demo">Demo laden</button><button id="run" class="primary">▷ Kette</button></div><div id="chain"></div>
+<div class="row" style="margin-top:12px"><button id="left">←</button><button id="right">→</button><button id="replace">Ersetzen</button><button id="remove">Entfernen</button><button id="clear">Leeren</button></div>
+<p>Baustein antippen zum Laden und Vorhören. Die Kette bleibt in diesem Browser gespeichert. Beim Abspielen startet eine neue Auswahl auf der nächsten Eins.</p></section>
+<details open><summary>So spielst du</summary>
+<p>Regler nach oben oder unten ziehen, antippen oder das Menü darunter wählen. SELECT bestimmt den Grundton, PRESETS das Tongeschlecht und ALGORITHM die Klangfarbe. STYLE und MOVE wählen eine Folge, COLOR verändert die Akkordtöne, TIME die Dauer je Akkord in 4/4.</p>
+<p>Weiß 1–7 spielt die Stufen der Ausgangstonart. Die schwarzen Tasten wählen das Ziel. W8 kehrt zur Tonika zurück. W9–12 führen zum Ziel. W13 baut Spannung auf, W14 löst auf, W15 übernimmt die Zieltonart und W16 startet die Kette. Bei laufender Folge werden auch die weißen Tasten auf den nächsten Takt gelegt. Die Beschriftungen der Funktionstasten sind ein Vorschlag für den Prototyp.</p>
+<p>BASS, BEAT und ARP schalten die Begleitung um. VOICE sucht nahe Umkehrungen. Im Loop kannst du verschiedene Folgen gegeneinander hören. Die Browser-Synthese sendet keine Daten an den FM-1.</p></details></main>
+<script>
+const $=id=>document.getElementById(id), names='C D♭ D E♭ E F F♯ G A♭ A B♭ B'.split(' ')
+const library={
+ Jazz:[['ii – V – I','2m7 7d 0M7'],['Turnaround','0M7 9d 2m7 7d'],['Minor ii–V','2h 7b 0m9','m']],
+ Soul:[['Descend','5M9 4m7 2m9 0M9'],['Backdoor','5m7 10d 0M9']],
+ 'R&B':[['Slow jam','9m9 5M7 0M7 7d'],['Soul loop','2m9 7d 4m7 9d']],
+ Blues:[['12 bars','0d 0d 0d 0d 5d 5d 0d 0d 7d 5d 0d 7d'],['Quick IV','0d 5d 0d 0d']],
+ Rock:[['Mixolydian','0M 10M 5M'],['Power','0p 3p 5p 10p','m']],
+ Pop:[['Axis','0M 7M 9m 5M'],['Four chords','9m 5M 0M 7M']],
+ EDM:[['Lift','0m 5M 3M 10M','m'],['Festival','0m 8M 3M 10M','m']],
+ Cinema:[['Horizon','0m 8M 3M 5m','m'],['Suspense','0m 10M 8M 7b','m']],
+ Gospel:[['Passing','2m7 7d 4m7 9d'],['Amen','5M7 5m7 0M9']]
+}
+const shapes={M:['',0,4,7],m:['m',0,3,7],M7:['maj7',0,4,7,11],m7:['m7',0,3,7,10],M9:['maj9',0,4,7,11,14],m9:['m9',0,3,7,10,14],d:['7',0,4,7,10],b:['7♭9',0,4,7,10,13],h:['m7♭5',0,3,6,10],o:['°',0,3,6],p:['5',0,7],s:['sus4',0,5,7],n:['9',0,4,7,10,14],x:['13',0,4,7,10,14,21]}
+const colors=['#90d4ff','#73f0a2','#ffd12a','#ff6d28'],beats=[1,2,4,8]
+let state={root:0,mode:0,style:0,move:0,color:0,time:1,target:9,minor:true,path:'cadence'},chain=[],sel=-1
+let volume=.52,tone=0,flags={BASS:true,BEAT:false,ARP:false,VOICE:true,LOOP:false}
+try{chain=JSON.parse(localStorage.harmonyChain1||'[]')}catch{}
+function chord(r,q,degree=''){
+ r=(r+120)%12
+ return {r,q,degree,name:names[r]+shapes[q][0],notes:shapes[q].slice(1).map(n=>n+r+60)}
+}
+function scale(s){
+ return (s.mode?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11]).map((v,i)=>chord(s.root+v,(s.mode?['m','o','M','m','m','M','M']:['M','m','m','M','M','m','o'])[i],(s.mode?'i ii° ♭III iv v ♭VI ♭VII':'I ii iii IV V vi vii°').split(' ')[i]))
+}
+const styles=Object.keys(library), moves=s=>library[styles[s.style]]
+function colorize(q,c){
+ if(!c||['p','o','h','b'].includes(q))return q
+ if(c===4)return 's'
+ if(q==='d')return ['d','M','d','n','s','x'][c]
+ return q[0]+['','','7','9','','9'][c]
+}
+function progression(s){
+ let list=[]
+ if(s.path){
+ const r=s.target
+ if(s.pickup!==false)list=[chord(s.root,s.mode?'m7':'M7','Start')]
+ if(['cadence','sub'].includes(s.path))list.push(chord(r+2,s.minor?'h':'m7',s.minor?'iiø':'ii'))
+ if(s.path!=='direct')list.push(s.path==='sub'?chord(r+1,'d','subV'):chord(r+7,s.minor?'b':'d','V'))
+ list.push(chord(r,s.minor?'m9':'M9',s.minor?'i':'I'))
+ }else{
+ const row=moves(s)[s.move]
+ list=row[1].split(' ').map(str=>{
+ let [,num,q]=str.match(/(\d+)(.+)/),v=+num
+ let deg=['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'][v]
+ if(q.startsWith('m')||q==='h')deg=deg.toLowerCase()
+ if(q==='h')deg+='ø'
+ if(q==='d'&&v===9)deg='V/ii'
+ if(q==='b'&&v===7)deg='V'
+ return chord(s.root+v,q,deg)
+ })
+ }
+ return list.map(c=>chord(c.r,colorize(c.q,s.color),c.degree))
+}
+let ctx,out,bus,timer,next=0,tick=0,index=0,part=0,queue=[],pending=null,last=[],playing=false,kind=''
+function audio(){
+ if(!ctx){
+ ctx=new AudioContext()
+ out=ctx.createGain();out.gain.value=volume
+ let comp=ctx.createDynamicsCompressor();out.connect(comp).connect(ctx.destination)
+ }
+ ctx.resume()
+ if(!bus){bus=ctx.createGain();bus.connect(out)}
+}
+function note(m,t,d,v,w='sine',kick=false){
+ const osc=ctx.createOscillator(),gain=ctx.createGain()
+ osc.type=w;osc.frequency.value=440*2**((m-69)/12)
+ if(kick){osc.frequency.setValueAtTime(148,t);osc.frequency.exponentialRampToValueAtTime(43,t+.09)}
+ const a=gain.gain;a.setValueAtTime(.0001,t);a.linearRampToValueAtTime(v,t+(kick?.003:.018))
+ a.exponentialRampToValueAtTime(v*.43,t+d*.65);a.exponentialRampToValueAtTime(.0001,t+d+.09)
+ osc.connect(gain).connect(bus);osc.start(t);osc.stop(t+d+.11)
+}
+function voice(c){
+ const raw=c.notes.map(n=>n-(c.r>=6?12:0))
+ if(!flags.VOICE||!last.length)return raw
+ let best=raw,min=Infinity
+ for(let i=0;i<raw.length;i++){
+ const pcs=raw.map(n=>n%12).sort((a,b)=>a-b)
+ const v=pcs.slice(i).concat(pcs.slice(0,i).map(n=>n+12))
+ for(let base of [48,60]){
+ const a=v.map(n=>base+n)
+ if(a[0]<51||a.at(-1)>84)continue
+ let cost=a.reduce((s,n,j)=>s+Math.abs(n-last[Math.round(j*(last.length-1)/(a.length-1))]),0)
+ if(cost<min){best=a;min=cost}
+ }
+ }
+ return best
+}
+function sound(c,t,d){
+ last=voice(c)
+ last.forEach((m,i)=>{
+ note(m,t+i*.009,d*.97,.32/Math.sqrt(last.length),tone===1?'triangle':'sine')
+ if(tone!==2)note(m+12,t+i*.009,d*.32,.045)
+ })
+ if(flags.BASS)note(36+c.r,t,d*.91,.27,'triangle')
+}
+function stop(){
+ clearInterval(timer);pending=null;playing=false;last=[]
+ if(bus){let old=bus;old.gain.setTargetAtTime(0,ctx.currentTime,.012);setTimeout(()=>old.disconnect(),160);bus=null}
+ $('status').textContent='READY';$('listen').textContent='▶ Anhören';$('hint').textContent=''
+ document.querySelectorAll('.lit').forEach(b=>b.classList.remove('lit'))
+}
+function pitch(c,n){
+ const pc=n%12,r=c.r,steps=shapes[c.q].slice(1)
+ const interval=steps.find(x=>(x+r)%12===pc)
+ const letter='CDEFGAB',offset={0:0,3:2,4:2,5:3,6:4,7:4,10:6,11:6,13:8,14:8,21:12}[interval]
+ const i=(letter.indexOf(names[r][0])+offset)%7
+ const delta=(pc-[0,2,4,5,7,9,11][i]+18)%12-6
+ return (Math.abs(delta)>1?names[pc]:letter[i]+(delta<0?'♭':delta>0?'♯':''))+(Math.floor((n-(Math.abs(delta)>1?0:delta))/12)-1)
+}
+function show(c,ns){
+ $('now').textContent=c.name;$('notes').textContent=ns.map(n=>pitch(c,n)).join('  ')
+}
+function request(items,label){
+ if(!items.length)return
+ audio()
+ if(playing&&kind!=='LIVE'){pending={items,label};$('hint').textContent='Auf der nächsten Eins → '+label;return}
+ start(items,label)
+}
+function start(items,label){
+ stop();audio();playing=true;queue=items;kind=label;tick=index=part=0;next=ctx.currentTime+.045
+ $('listen').textContent='↻ Neu starten'
+ timer=setInterval(schedule,20);schedule()
+}
+function schedule(){
+ while(playing&&next<ctx.currentTime+.055){
+ if(pending&&tick%4===0){
+ queue=pending.items;kind=pending.label;pending=null;index=part=0;last=[]
+ bus.gain.setTargetAtTime(0,next,.01);let old=bus;setTimeout(()=>old.disconnect(),180);bus=null;audio()
+ $('hint').textContent=''
+ }
+ if(index>=queue.length){
+ if(flags.LOOP||pending)index=0
+ else {playing=false;clearInterval(timer);$('status').textContent='END';$('listen').textContent='▶ Anhören';return}
+ }
+ let {c,d,block,i}=queue[index],sec=60/Math.max(48,Math.min(200,+$('bpm').value||96))
+ if(!part){
+ sound(c,next,d*sec)
+ show(c,last)
+ $('status').textContent=kind;$('pos').textContent=(index+1)+' / '+queue.length+'  ·  '+c.degree
+ document.querySelectorAll('#chain button').forEach((b,j)=>b.classList.toggle('lit',block===j))
+ document.querySelectorAll('#chords button').forEach((b,j)=>b.classList.toggle('lit',block==null&&i===j))
+ document.querySelectorAll('.keys button').forEach(b=>b.classList.toggle('lit',b.dataset.root===String(c.r)))
+ }
+ if(flags.ARP)for(let k=0;k<4;k++)note(last[(part*4+k)%last.length]+12,next+k*sec/4,sec*.17,.09,'triangle')
+ if(flags.BEAT){
+ note(36,next,.24,.46,'sine',true)
+ if(tick%2)note(52,next,.1,.2,'triangle')
+ for(let k=0;k<2;k++)note(108,next+k*sec/2,.035,.027,'square')
+ }
+
+ for(let k=0;k<4;k++)$('meter').children[k].classList.toggle('lit',k===tick%4)
+ tick++;part++;if(part===d){part=0;index++}next+=sec
+ }
+}
+$('pickup').onchange=()=>{state.pickup=$('pickup').checked;state.path||='cadence';draw()}
+const events=(s,block)=>progression(s).map((c,i)=>({c,i,d:beats[s.time],block}))
+function play(){request(events(state),'MOVE')}
+function single(c,i){request([{c,d:beats[state.time],i}],'LIVE')}
+function button(parent,text,fn){
+ let b=document.createElement('button');b.textContent=text;b.onclick=fn;$(parent).append(b);return b
+}
+const controls={}
+function knob(id,label,side,values,change,color){
+ const box=document.createElement('div');box.className='knob'
+ const dial=document.createElement('button');dial.className='dial';dial.setAttribute('aria-label',label)
+ if(color)box.style.setProperty('--c',color)
+ let title=document.createElement('label');title.textContent=label;title.htmlFor=id
+ let input=document.createElement(id==='master'?'input':'select');input.id=id
+ if(id==='master'){input.type='range';input.min=0;input.max=100}
+ box.append(dial,title,input);$(side).append(box)
+ function update(n){
+ const count=id==='master'?101:input.options.length
+ n=Math.max(0,Math.min(n,count-1));change(n);draw()
+ }
+ input.oninput=()=>update(+input.value)
+ let y,initial,drag
+ dial.onpointerdown=e=>{y=e.clientY;initial=+input.value;drag=false;dial.setPointerCapture(e.pointerId)}
+ dial.onpointermove=e=>{if(!dial.hasPointerCapture(e.pointerId))return
+ let n=Math.round((y-e.clientY)/(id==='master'?2:14));if(n)drag=true
+ if(drag&&initial+n!==+input.value)update(initial+n)}
+ dial.onclick=e=>{if(!e.detail||!drag)update((+input.value+(id==='master'?5:1))%(id==='master'?101:input.options.length))}
+ controls[id]=(n,opts=values)=>{
+ if(opts&&input.dataset.opts!==opts.join('|')){
+ input.replaceChildren(...opts.map((t,i)=>new Option(t,i)));input.dataset.opts=opts.join('|')
+ }
+ input.value=n;dial.style.transform='rotate('+(-135+270*n/Math.max(1,opts?opts.length-1:100))+'deg)'
+ }
+}
+knob('master','MASTER','side',null,n=>{volume=n/100;if(out)out.gain.value=volume})
+knob('root','SELECT','side',names,n=>state.root=n)
+knob('mode','PRESETS','side',['Dur','Moll'],n=>{state.mode=n;if(!state.path){state.style=n?6:0;state.move=0}})
+knob('tone','ALGORITHM','side',['Keys','Glass','Soft'],n=>tone=n)
+function setMove(n){state.move=n;state.path='';state.mode=+(moves(state)[n][2]==='m')}
+knob('style','K1 STYLE','knobs',styles,n=>{state.style=n;setMove(0)},colors[0])
+knob('move','K2 MOVE','knobs',[],n=>{if(state.path){if(n)setMove(n-1)}else setMove(n)},colors[1])
+knob('color','K3 COLOR','knobs',['Original','Triad','7th','9th','Sus4','9 / 13'],n=>state.color=n,colors[2])
+knob('time','K4 TIME','knobs',['1 beat','2 beats','1 bar','2 bars'],n=>state.time=n,colors[3])
+const explanations={
+ direct:'Höre den Kontrast ohne Vorbereitung.',
+ dominant:'Die Dominante zieht zum Ziel. Bleibt die Ausgangstonart bestehen, hörst du das Ziel nur vorübergehend als Zentrum.',
+ cadence:'Die zweite Stufe führt zur Dominante. Achte auf die Spannung unmittelbar vor dem Ziel.',
+ sub:'Die Ersatzdominante steht einen Halbton über dem Ziel. Hör auf den letzten Bassschritt.'
+}
+const paths={direct:'Direkt',dominant:'Dominante',cadence:'ii – V – I',sub:'Tritonus'}
+function bridge(p){state.path=p;state.color=0;draw();play()}
+function adopt(){state.root=state.target;state.style=state.minor?6:0;setMove(0);draw()}
+function save(){try{localStorage.harmonyChain1=JSON.stringify(chain)}catch{$('hint').textContent='Speichern nicht verfügbar.'}}
+function edit(fn){fn();save();draw()}
+function add(){edit(()=>{chain.push({...state});sel=chain.length-1})}
+function run(){if(!chain.length){$('hint').textContent='Füge zuerst einen Baustein hinzu.';return}request(chain.flatMap(events),'CHAIN')}
+function toggle(k){flags[k]=!flags[k];draw()}
+const actions={BASS:()=>toggle('BASS'),BEAT:()=>toggle('BEAT'),ARP:()=>toggle('ARP'),VOICE:()=>toggle('VOICE'),LOOP:()=>toggle('LOOP'),STOP:stop,HOME:()=>{state.root=0;state.target=9;state.minor=true;state.mode=0;state.path='cadence';state.color=0;draw()},ADD:add,CHAIN:run,'V → I':()=>bridge('dominant'),'ii V I':()=>bridge('cadence'),PLAY:play}
+Object.entries(actions).forEach(([k,f])=>button('pads',k,f))
+names.forEach((v,i)=>$('target').add(new Option(v,i)))
+$('target').onchange=()=>{state.target=+$('target').value;state.path||='cadence';draw()}
+$('quality').onchange=()=>{state.minor=$('quality').value==='m';state.path||='cadence';draw()}
+Object.keys(paths).forEach(k=>$(k).onclick=()=>bridge(k))
+$('adopt').onclick=adopt;$('back').onclick=()=>{setMove(state.move);draw()}
+$('stop').onclick=stop;$('listen').onclick=play;$('run').onclick=run;$('add').onclick=add;$('loop').onclick=actions.LOOP
+$('demo').onclick=()=>{
+ if(chain.length&&!confirm('Gespeicherte Kette durch das Beispiel ersetzen?'))return
+ edit(()=>{const s={...state,root:0,mode:0,move:0,color:0,time:1,target:9,minor:true,path:''}
+ chain=[{...s,style:1},{...s,style:0,path:'cadence'},{...s,root:9,mode:1,style:6,move:1,time:2},{...s,root:9,mode:1,style:0,path:'cadence',target:0,minor:false}]
+ sel=0;state={...chain[0]}});run()
+}
+$('clear').onclick=()=>{if(confirm('Kette leeren?'))edit(()=>{chain=[];sel=-1})}
+$('replace').onclick=()=>edit(()=>chain[sel]={...state})
+$('remove').onclick=()=>edit(()=>{chain.splice(sel,1);sel=Math.min(sel,chain.length-1)})
+for(const [id,d] of [['left',-1],['right',1]])$(id).onclick=()=>edit(()=>{let a=chain.splice(sel,1)[0];sel+=d;chain.splice(sel,0,a)})
+function title(s){return s.path?paths[s.path]+' → '+names[s.target]+(s.minor?'m':''):styles[s.style]+' · '+moves(s)[s.move][0]}
+function draw(){
+ const s=state,list=progression(s),c=controls
+ c.master(Math.round(volume*100));c.tone(tone);c.root(s.root);c.mode(s.mode);c.style(s.style);c.time(s.time);c.color(s.color)
+ c.move(s.path?0:s.move,[...(s.path?[paths[s.path]]:[]),...moves(s).map(r=>r[0])])
+ $('target').value=s.target;$('quality').value=s.minor?'m':'M'
+ $('tonic').textContent=names[s.root]+(s.mode?' MIN':' MAJ')
+ $('route').textContent=title(s)
+ $('pickup').checked=s.pickup!==false
+ for(let k of Object.keys(paths))$(k).classList.toggle('on',s.path===k)
+ $('cadence').textContent=s.minor?'iiø → V → i':'ii → V → I'
+ $('dominant').textContent=s.minor?'V → i':'V → I'
+ $('explain').textContent=(explanations[s.path]||'Tippe einen Akkord an, um ihn einzeln zu hören.')+'  ·  '+(list.length*beats[s.time]/4).toLocaleString('de-DE')+' Takte'
+ if(!playing)$('status').textContent='READY'
+ if(!playing){show(list[0],list[0].notes.map(n=>n-(list[0].r>=6?12:0)));$('pos').textContent=list.length+' CHORDS · '+beats[s.time]+' BEATS EACH'}
+ $('chords').replaceChildren()
+ list.forEach((a,i)=>{const b=button('chords',a.name,()=>single(a,i));let t=document.createElement('span');t.textContent=a.degree;b.append(t)})
+ $('chain').replaceChildren()
+ chain.forEach((a,i)=>{let b=button('chain',(i+1)+'  '+names[a.root]+(a.mode?'m':'')+' · '+title(a)+'  /  '+progression(a).length*beats[a.time]+' ♩',()=>{sel=i;state={...a};draw();play()});b.classList.toggle('selected',sel===i)})
+ if(!chain.length)$('chain').textContent='Noch leer · Probiere die Demo oder füge deinen ersten Weg hinzu.'
+ $('left').disabled=sel<1;$('right').disabled=sel<0||sel>=chain.length-1
+ $('replace').disabled=$('remove').disabled=sel<0;$('clear').disabled=!chain.length
+ $('loop').classList.toggle('on',flags.LOOP)
+ Array.from($('pads').children).forEach(b=>b.classList.toggle('active',!!flags[b.textContent]))
+ const degrees=scale(s);$('keys').replaceChildren()
+ const labels=[...degrees.map(c=>c.degree),'I','V','ii V','sub','→','V♭9','I','KEY','GO']
+ const funcs=[()=>single(degrees[0]),()=>bridge('dominant'),()=>bridge('cadence'),()=>bridge('sub'),()=>bridge('direct'),()=>single(chord(s.target+7,'b')),()=>single(chord(s.target,s.minor?'m9':'M9')),adopt,run]
+ labels.forEach((name,i)=>{
+ let b=button('keys',name,i<7?()=>single(degrees[i]):funcs[i-7])
+ if(i<7)b.dataset.root=degrees[i].r
+ let t=document.createElement('small');t.textContent='W'+(i+1);b.append(t)
+ b.title=i<7?degrees[i].name:['Tonika','Dominante','Kadenz','Tritonus','Direkt','Spannung','Auflösen','Ziel übernehmen','Kette starten'][i-7]
+ })
+ ;[1,2,3,5,6,8,9,10,12,13,15].forEach((x,i)=>{
+ let n=(s.root+i+1)%12,b=button('keys',names[n],()=>{s.target=n;s.path||='cadence';draw();single(chord(n,s.minor?'m9':'M9'))})
+ b.className='black';b.style.left='calc('+x*6.25+'% - 2.3%)';b.title='Ziel '+names[n]
+ if(s.target===n)b.style.color=colors[2]
+ })
+}
+$('strip').innerHTML=['STYLE','MOVE','COLOR','TIME'].map((k,i)=>'<span style="background:'+colors[i]+'">'+k+'</span>').join('')
+$('meter').innerHTML='<i></i>'.repeat(4)
+window.onkeydown=e=>{if(e.key==='Escape')stop()}
+if(location.protocol==='file:')document.querySelector('header a').hidden=true
+draw()
+</script></html>

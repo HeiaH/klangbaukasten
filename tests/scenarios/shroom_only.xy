@@ -1,0 +1,45 @@
+# Route C4 alone to T2's first insert wet mix, then restore native Build.
+wait 300
+projnew
+tap FX
+turn SELECT 3
+key 25 down
+turn PRESET 9
+tapkey 7
+expect punch_drum 0
+tapkey 7
+turn K2 64
+turn K3 75
+wait 100
+shot only.png
+key 25 up
+key 7 down
+wait 80
+expect punch_drum 0
+expect live_offset 75
+key 7 up
+wait 80
+expect live_offset 0
+tap GLO
+projsave 1
+projnew
+projload 1
+tap FX
+turn SELECT 3
+key 7 down
+wait 80
+expect punch_drum 0
+expect live_offset 75
+key 7 up
+key 25 down
+tapkey 7
+key 25 up
+key 7 down
+wait 80
+expect punch_drum 16
+expect live_offset 75
+tapkey 24
+wait 80
+expect punch_drum 0
+expect live_offset 0
+key 7 up

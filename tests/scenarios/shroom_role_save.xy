@@ -1,0 +1,70 @@
+# Project 1 changes the role only. A preserves the original sound.
+wait 400
+projnew
+track 2
+preset 2 acid_line
+notes 2 1 1 2 110 C3
+expect trackrole 0
+press HOME
+tapkey w3
+release HOME
+turn K1 4
+expect role 4
+expect trackrole 0
+turn K4 -1
+expect bassmatch 1
+tap SEL
+expect trackrole 4
+expect par2.engine 10
+press HOME
+tap REC
+release HOME
+expect trackrole 0
+press HOME
+tap PLAY
+release HOME
+expect trackrole 4
+track 1
+press HOME
+tapkey w3
+release HOME
+turn K2 1
+tap SEL
+expect trackrole 7
+expect kitpick 1
+projsave 1 KEYS
+# Project 2 changes the role and sound together.
+projnew
+track 2
+expect trackrole 0
+press HOME
+tapkey w3
+release HOME
+turn K1 -1
+tap SEL
+expect trackrole 6
+track 8
+press HOME
+tapkey w3
+release HOME
+turn K1 1
+tap SEL
+expect trackrole 0
+projsave 2 FX
+reboot
+wait 400
+projload 1
+track 1
+expect kitpick 1
+track 2
+expect trackrole 4
+expect par2.engine 10
+expect nsteps 2 1
+track 8
+expect trackrole 6
+projload 2
+track 2
+expect trackrole 6
+track 8
+expect trackrole 0
+expect tkmiss 0

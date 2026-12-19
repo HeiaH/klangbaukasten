@@ -1,0 +1,112 @@
+wait 380
+projnew
+track 2
+preset 2 acid_line
+tap EDIT
+turn PRESET -1
+expect bassopen 1
+expect role 0
+expect rolecount 31
+expect basspos 4
+expect par2.engine 10
+wait 130
+shot role_bass.png
+turn PRESET 1
+expect basspos 5
+turn PRESET 1
+expect basspos 6
+press EDIT
+turn PRESET 1
+expect rolecount 8
+wait 90
+shot role_inside.png
+release EDIT
+turn PRESET 1
+expect rolecount 31
+tap HOME
+expect bassopen 0
+expect par2.engine 10
+expect bassmatch 1
+press EDIT
+turn PRESET 1
+release EDIT
+expect bassopen 0
+expect par2.engine 10
+wait 90
+shot role_local.png
+tap SEQ
+wait 600
+expect page Steps
+turn PRESET 1
+expect bassopen 0
+press SEQ
+turn PRESET 1
+release SEQ
+expect bassopen 1
+expect role 0
+turn K1 1
+expect role 1
+expect rolecount 39
+wait 130
+shot role_chords.png
+turn K1 1
+expect role 2
+expect rolecount 37
+wait 130
+shot role_pad.png
+tap HOME
+expect page Steps
+expect par2.engine 10
+expect bassmatch 1
+track 3
+press HOME
+tapkey w3
+release HOME
+expect role 1
+expect rolecount 39
+turn K1 1
+turn K2 1
+tap SEL
+expect bassopen 0
+press HOME
+tapkey w3
+release HOME
+expect role 2
+expect rolecount 37
+tap HOME
+track 4
+tap EDIT
+turn PRESET 1
+expect role 2
+tap HOME
+track 5
+tap EDIT
+turn PRESET 1
+expect role 3
+expect rolecount 18
+tap HOME
+track 6
+tap EDIT
+turn PRESET 1
+expect role 4
+expect rolecount 17
+wait 100
+shot t6.png
+tap HOME
+track 7
+tap EDIT
+turn PRESET 1
+expect role 5
+expect rolecount 22
+wait 100
+shot t7.png
+tap HOME
+track 8
+tap EDIT
+turn PRESET 1
+expect role 6
+expect rolecount 13
+wait 100
+shot t8.png
+tap HOME
+expect tkmiss 0

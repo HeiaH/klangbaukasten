@@ -1,0 +1,57 @@
+wait 350
+projnew
+tap FX
+turn SELECT 3
+wait 400
+shot idle.png
+turn K1 50
+wait 120
+expect live_offset 22
+shot filter.png
+turn K1 50
+wait 120
+expect live_offset 45
+shot both.png
+turn K1 -100
+turn K3 100
+wait 120
+shot move.png
+large 1
+wait 150
+shot big.png
+turn K3 -100
+wait 120
+shot clear.png
+large 0
+wait 150
+shot reset.png
+# Row 2 also targets DrFilt. Equal and opposite depths cancel.
+key 25 down
+turn PRESET 1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K2 -1
+turn K3 40
+key 25 up
+turn K1 100
+wait 150
+expect live_offset 0
+shot cancelled.png
+key 25 down
+turn K3 22
+key 25 up
+wait 150
+expect live_offset 22
+shot summed.png

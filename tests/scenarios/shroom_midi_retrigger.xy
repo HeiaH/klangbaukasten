@@ -1,0 +1,19 @@
+# Retrigger the same pitch on T2, with the arp running near a beat boundary.
+wait 300
+bpm 120
+turn ALGO 1
+param 2 player 1
+tap PLAY
+key w0 down
+wait 1000
+key w0 up
+wait 20
+key w0 down
+wait 160
+key w0 up
+wait 300
+expect held2 0
+expect arp2 0
+tap PLAY
+wait 300
+expect keysheld 0

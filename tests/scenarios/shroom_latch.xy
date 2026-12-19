@@ -1,0 +1,73 @@
+wait 350
+projnew
+turn ALGO 2
+tap SEQ
+tap SEQ
+expect keysmode 1
+turn K4 1
+expect latchtrack 3
+tapkey w2
+tapkey w4
+tapkey w6
+wait 400
+expect buffer 3
+expect noteleds 2192
+shot latch.png
+tapkey w4
+expect buffer 2
+expect noteleds 2064
+tapkey w4
+tap OCT+
+wait 100
+expect noteleds 0
+tap OCT-
+expect noteleds 2192
+tap SEQ
+expect latchtrack 0
+expect seqlive 0
+expect note 3 1 3 0
+expect note 3 1 5 0
+expect note 3 1 7 0
+tap SEQ
+wait 550
+expect gridplay 0
+tapkey w0
+tapkey w8
+wait 400
+shot chords.png
+expect note 3 1 1 57
+expect note 3 1 9 57
+tap ARP
+turn K1 1
+wait 500
+expect buffer 3
+shot arp.png
+tap SEQ
+tap SEQ
+turn K4 1
+expect latchtrack 3
+expect noteleds 2192
+tapkey w4
+expect buffer 2
+tapkey w4
+tap SEQ
+tap ARP
+turn K1 1
+expect buffer 3
+tap PLAY
+tap SEQ
+tap SEQ
+turn K4 1
+tapkey w2
+tapkey w4
+turn K4 -1
+expect latchtrack 0
+expect buffer 0
+turn K4 1
+tapkey w3
+turn ALGO -2
+expect latchtrack 0
+expect padmode 1
+tap SEQ
+expect seqlive 0
+tap PLAY

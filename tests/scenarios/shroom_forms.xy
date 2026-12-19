@@ -1,0 +1,61 @@
+# New HC01 entries follow Bridge. The short keys still reach the old moves.
+wait 380
+projnew
+press HOME
+tap SEL
+release HOME
+wait 400
+turn SELECT -1
+expect page Harmony
+turn K1 12
+expect hmove 27
+turn K2 2
+expect hmove 29
+wait 1400
+shot standard.png
+tapkey w15
+expect hroot 0
+expect hshape 2
+tapkey w15
+expect hroot 9
+expect hshape 3
+tapkey w15
+expect hroot 2
+expect hshape 3
+tapkey w15
+expect hroot 7
+expect hshape 4
+tapkey w8
+turn K2 1
+expect hmove 30
+wait 1300
+shot rag.png
+tapkey w15
+tapkey w15
+expect hroot 9
+expect hshape 4
+tapkey w15
+expect hroot 2
+expect hshape 4
+turn K2 12
+expect hmove 34
+tapkey w8
+wait 1200
+shot minor.png
+expect hslots 2
+tapkey b10
+expect hmove 25
+projsave 1
+projnew
+projload 1
+wait 400
+tap HOME
+press HOME
+tap SEL
+release HOME
+turn SELECT -1
+expect page Harmony
+tapkey w1
+expect hmove 34
+tapkey w0
+expect hmove 29

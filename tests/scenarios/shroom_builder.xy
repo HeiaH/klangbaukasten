@@ -1,0 +1,179 @@
+# The host counts white keys from zero. HOME + W2 opens Build.
+wait 380
+projnew
+press HOME
+tapkey w1
+release HOME
+wait 1500
+expect page Harmony
+expect hbuild 1
+expect hdraft 0
+shot empty.png
+key w1 down
+wait 120
+expect hheard 1
+expect hfirst 62
+expect hdraft 0
+shot degree.png
+key w1 up
+tapkey w8
+expect hheard 0
+expect hdraft 0
+key w1 down
+tapkey w8
+tapkey w9
+key w1 up
+expect hdraft 34
+key w4 down
+tapkey w9
+key w4 up
+expect hdraft 82
+tapkey w0
+tap SEL
+expect hdraft 338
+key w7 down
+expect hfirst 72
+key w7 up
+expect hheard 0
+wait 300
+shot built.png
+tap PLAY
+wait 100
+expect playing 1
+expect hmode 1
+expect hroot 2
+expect hpos 0
+key w5 down
+tapkey w8
+key w5 up
+expect hdraft 342
+press HOME
+tap REC
+release HOME
+expect playing 1
+expect hdraft 338
+wait 2000
+expect hroot 7
+expect hpos 1
+shot playing.png
+tap PLAY
+expect playing 0
+tapkey w9
+press HOME
+tapkey w4
+release HOME
+expect hdraft 258
+press HOME
+tap REC
+release HOME
+expect hdraft 338
+tap EDIT
+expect hbuild 0
+tapkey w8
+expect hslots 1
+wait 1500
+shot edit.png
+projsave 1
+projnew
+projload 1
+wait 500
+press HOME
+tapkey w1
+release HOME
+expect hslots 1
+expect hdraft 338
+tap PLAY
+wait 120
+expect hmode 1
+expect hroot 2
+tap PLAY
+wait 200
+expect keysheld 0
+# Changing a draft does not change the stored phrase. Recall on the downbeat.
+key w5 down
+tapkey w8
+key w5 up
+expect hdraft 342
+tap PLAY
+wait 100
+expect hroot 9
+tap EDIT
+tapkey w0
+expect hcue 1
+expect hdraft 342
+wait 2100
+expect hcue 0
+expect hdraft 338
+expect hroot 2
+expect playing 1
+press HOME
+tap REC
+release HOME
+expect hdraft 342
+expect playing 1
+tap PLAY
+wait 200
+expect keysheld 0
+# Releasing the old key must leave the new preview sounding.
+tap EDIT
+key w1 down
+key w4 down
+key w1 up
+expect hheard 1
+expect hfirst 67
+key w4 up
+wait 100
+expect keysheld 0
+# W8 is the octave. Seven gaps do not insert seven bars.
+projnew
+press HOME
+tapkey w1
+release HOME
+key w7 down
+tapkey w15
+key w7 up
+tap PLAY
+wait 200
+expect hpos 7
+expect hroot 0
+wait 2000
+expect hpos 7
+expect hnotes 1
+press HOME
+tap REC
+release HOME
+expect hdraft 0
+expect playing 1
+wait 2100
+expect hnotes 0
+expect playing 1
+key w1 down
+tapkey w8
+key w1 up
+wait 2000
+expect hroot 2
+expect hnotes 1
+tap PLAY
+# Fill all eight slots. SEL must not wrap and overwrite a full sequence.
+key w0 down
+tapkey w9
+tapkey w10
+tapkey w11
+tapkey w12
+tapkey w13
+tapkey w14
+tapkey w15
+wait 200
+shot full.png
+key w0 up
+expect hdraft 286331154
+tapkey w4
+tap SEL
+expect hdraft 286331154
+wait 1500
+large 1
+wait 200
+shot large.png
+res 0
+reboot
+expect bigface 0

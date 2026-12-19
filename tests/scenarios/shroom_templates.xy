@@ -1,0 +1,33 @@
+wait 350
+projnew
+turn ALGO 2
+preset 3 dusty_pad knit
+knob 3 vmode poly
+press SEQ
+tap ARP
+release SEQ
+turn SELECT 1
+expect learning 3
+tapkey 7
+turn SELECT 1
+wait 200
+expect noteleds 18560
+turn SELECT 1
+wait 200
+expect noteleds 17536
+turn SELECT 1
+turn SELECT 1
+wait 200
+expect noteleds 280704
+shot maj7.png
+tapkey 18
+expect noteleds 18560
+turn K1 1
+wait 300
+expect grip 1
+key 9 down
+wait 200
+expect gripkeys 70144
+key 9 up
+wait 300
+expect keysheld 0

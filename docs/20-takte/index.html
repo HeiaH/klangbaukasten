@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHROOM · Vom Loop zum Song</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101917;color:#f4f9ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1060px,96%);margin:3vh auto;padding:10px}
+header,.status,.actions,nav,footer,.meter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font:bold 12px/1.55 ui-monospace,monospace;color:#a6bcaf;letter-spacing:.04em}
+header{border-bottom:1px solid #40534b;padding-bottom:14px}
+header strong{display:flex;align-items:center;gap:9px;font-size:17px;color:#99efb1;letter-spacing:.15em}
+button{color:inherit;background:#203129;border:1px solid #475b51;font:600 14px/1.4 system-ui;cursor:pointer;border-radius:8px;padding:10px 15px}
+button:focus-visible,button:hover{outline:2px solid #fff;outline-offset:1px}
+button[aria-pressed=true],#play{background:#a4f3bc;color:#13251b;border-color:#a4f3bc}
+#play{min-width:116px;font-size:18px}
+.status{margin:24px 0}
+h1{font-size:clamp(34px,6.2vw,72px);line-height:1;letter-spacing:-.055em;margin:8px 0 0}
+small{font:600 13px ui-monospace,monospace;color:#bcc8bd}
+#chord{font:bold clamp(28px,5.5vw,62px) ui-monospace,monospace;letter-spacing:-.04em;color:#ade1ff}
+#beats{display:flex;gap:8px}
+#beats b{display:grid;place-items:center;width:clamp(32px,5vw,48px);aspect-ratio:1;border:1px solid #57756b;border-radius:50%;font:bold 20px ui-monospace,monospace;color:#93ac9e}
+#beats .on{background:#f6faf8;color:#11241a;box-shadow:0 0 15px #fff3}
+#beats .on:first-child{background:#9df6ba}
+#explain{color:#d5e0d9;min-height:3.1em;margin:12px 0 25px}
+#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.scene{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.section{grid-column:span 4;color:var(--tone);background:transparent;border:0;text-align:left;padding:4px 1px;font-size:17px}
+.section span{color:#9cb7a5;font:12px monospace;display:block}
+.bar{position:relative}
+#playhead{display:block;position:absolute;bottom:0;left:0;width:100%;height:3px;background:white;transform-origin:left}
+@media(prefers-reduced-motion:reduce){#playhead{display:none}}
+.bar{padding:10px 0;border-radius:4px;background:#1a2924;border:1px solid transparent;font:600 15px ui-monospace,monospace}
+.bar small{font-size:11px;display:block;margin:10px 0}
+.lane{display:block;height:17px;margin:6px;border-radius:3px;background:#34443c}
+.lane.lit{background:var(--col)}
+.bar.now{border:1px solid var(--tone);background:#364d41;box-shadow:0 0 0 1px var(--tone)}
+.bar.now small{color:white}
+.bar.now .lit{box-shadow:0 0 8px var(--col)}
+#tracks{display:flex;gap:10px 22px;flex-wrap:wrap;margin:15px 0 28px;color:#dfece4;font-size:14px}
+#tracks i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.actions{border-top:1px solid #40534b;padding-top:20px;align-items:end}
+nav{gap:6px;justify-content:start}fieldset{margin:0;padding:0;border:0}legend{color:#c1d5c7;font:bold 12px ui-monospace,monospace;margin-bottom:8px}
+footer{border-top:1px solid #40534b;padding-top:16px;margin-top:24px;font-weight:400}
+a{color:#99efb1}
+@media(max-width:850px){#grid{grid-template-columns:1fr;gap:6px}.scene{grid-template-columns:26% repeat(4,1fr);align-items:center}.section{grid-column:auto;font-size:14px}.bar{font-size:13px;padding:5px 0}.lane{display:inline-block;margin:2px;width:13%;height:9px}.bar small{font-size:10px;margin:3px 0}main{margin:6px auto}button{padding:8px}#beats{gap:4px}#explain{min-height:4.6em;font-size:14px}.status{gap:8px;margin:16px 0}#beats b{width:26px;font-size:15px}.status div:last-child{flex-basis:100%}#tracks{font-size:12px;margin:12px 0}header span{font-size:10px}}
+</style>
+<main>
+<header><strong><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="currentColor" d="M1 17C2 8 10 1 17 1s16 7 17 16q-2 4-13 3l2 9q-5 4-11 0l2-9Q3 21 1 17"/><g fill="#15241d"><circle cx="10" cy="13" r="3"/><circle cx="19" cy="7" r="2"/><circle cx="26" cy="14" r="2.5"/></g></svg>SHROOM</strong><span>FM-1 · 0.4.26 &nbsp; / &nbsp; 20 TAKTE &nbsp; / &nbsp; 4⁄4</span></header>
+<div class="status">
+ <div><small id="part"></small><h1 id="where"></h1></div>
+ <div><small>Akkord</small><div id="chord"></div></div>
+ <div><small>Zählzeit</small><div id="beats"><b>1</b><b>2</b><b>3</b><b>4</b></div></div>
+</div>
+<p id="explain"></p><p id="error" role="alert" hidden></p>
+<i id="playhead"></i><div id="grid"></div><div id="tracks"></div>
+<div class="actions">
+<nav><button id="play">▶ Play</button><button id="stop">■ Stop</button></nav>
+<fieldset><legend>Üben</legend><nav><button id="pass" aria-pressed="true">Ganz</button><button id="repeat" aria-pressed="false">↻ 4 Takte</button><button id="cross" aria-pressed="false">↻ 8 und 9</button></nav></fieldset>
+<fieldset><legend>BPM</legend><nav id="tempo"></nav></fieldset>
+</div>
+<footer><span>Tippe auf einen Takt oder einen Teil, um dort einzusteigen. Jede Farbe steht für eine Spur.<br>Aus dem SHROOM-Simulator gerendert. Kein Anschluss ans Gerät nötig.</span><a href="https://heiah.github.io/HeiaH-Shroom/heimweg.html#finden">FM-1-Symbole ↗</a><a href="https://github.com/HeiaH/HeiaH-Shroom/blob/shroom-next/docs/SHROOM-050-SONG.md">Am FM-1 nachspielen ↗</a></footer>
+</main>
+<script>
+const data=null
+const $=i=>document.getElementById(i)
+const names=['Intro','Build','Drop','Interlude','Climax']
+const colors=['#90d4ff','#73f0a2','#ffd12a','#ff8045','#ecb5fc']
+const tracks=['T1 Beat','T2 Bass','T3 Motiv','T4 Akkorde']
+const chords=['Dm7','G7','Cmaj7','Cmaj7']
+const hints=['T4 spielt allein. Hör auf die beiden Cmaj7-Takte am Ende.','Kick, Snare, Hi-Hat und Bass kommen dazu. Ab Takt 9 antwortet T3 auf die Kick.','Zähl „1 und 2 und 3 und 4 und“. T3 spielt auf den ersten drei „und“. Das letzte bleibt frei.','Beat und Bass machen Platz für das Motiv über den Akkorden.','Alle vier Spuren spielen. Hör auf die Clap und die doppelt so dichte Hi-Hat.']
+const masks=[8,11,15,12,15]
+let bpm=120,offset=0,mode='pass',lo=0,hi=20,playing=false,ctx,source,origin,version=0,last=-1
+const buffers={}
+const width=()=>240/bpm
+function position(){
+ if(!source)return offset
+ const linear=(ctx.currentTime-origin)/width()
+ return mode!=='pass'&&linear>=hi?lo+(linear-lo)%(hi-lo):linear
+}
+function halt(){
+ if(source){source.onended=null;source.stop();source.disconnect();source=null}
+ version++
+}
+async function start(at){
+ halt();offset=at;playing=true;const v=version
+ $('error').hidden=true
+ try{
+ ctx=ctx||new AudioContext()
+ await ctx.resume()
+ const speed=bpm
+ if(!buffers[speed]){
+  let raw
+  if(data)raw=Uint8Array.from(atob(data[speed]),c=>c.charCodeAt(0)).buffer
+  else{
+   const res=await fetch(speed+'.mp3')
+   if(!res.ok)throw Error(res.status)
+   raw=await res.arrayBuffer()
+  }
+  buffers[speed]=await ctx.decodeAudioData(raw)
+ }
+ if(v!==version)return
+ source=ctx.createBufferSource();source.buffer=buffers[bpm];source.connect(ctx.destination)
+ source.loop=mode!=='pass'
+ source.loopStart=lo*width();source.loopEnd=hi*width()
+ origin=ctx.currentTime-at*width();source.onended=()=>{if(v!==version)return;source=null;playing=false;offset=0;last=-1}
+ source.start(ctx.currentTime,at*width())
+ }catch(e){
+  if(v!==version)return
+  pause(at)
+  $('error').textContent='Audio konnte nicht geladen werden. Öffne den Player in Chrome und drücke erneut Play.'
+  $('error').hidden=false
+ }
+}
+function pause(at){halt();offset=at;playing=false;last=-1}
+function range(m,k){
+ mode=m
+ lo=m==='pass'?0:m==='cross'?7:Math.floor(k/4)*4
+ hi=m==='pass'?20:m==='cross'?9:lo+4
+ for(const x of ['pass','repeat','cross'])$(x).setAttribute('aria-pressed',mode===x)
+}
+function jump(k){
+ range(mode==='cross'?'pass':mode,k)
+ start(k)
+}
+for(let j=0;j<5;j++){
+ const section=document.createElement('div')
+ section.className='scene';section.style.setProperty('--tone',colors[j])
+ const b=document.createElement('button');b.className='section'
+ b.innerHTML=names[j]+'<span>Takt '+(4*j+1)+'–'+(4*j+4)+'</span>'
+ b.onclick=()=>jump(4*j);section.append(b)
+ for(let i=0;i<4;i++){
+  const n=j*4+i,bar=document.createElement('button')
+  bar.id='bar'+n;bar.className='bar';bar.setAttribute('aria-label','Takt '+(n+1)+' · '+chords[i])
+  bar.innerHTML=(n+1)+'<small>'+chords[i]+'</small>'+tracks.map((t,k)=>'<i class="lane '+(masks[j]&(1<<k)?'lit':'')+'" style="--col:'+colors[k]+'"></i>').join('')
+  bar.onclick=()=>jump(n);section.append(bar)
+ }
+ $('grid').append(section)
+}
+$('tracks').innerHTML=tracks.map((t,k)=>'<span><i style="background:'+colors[k]+'"></i>'+t+'</span>').join('')
+for(const s of [92,120,148]){
+ const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',s===bpm)
+ b.onclick=()=>{const p=Math.min(19.999,position());bpm=s
+  for(const el of $('tempo').children)el.setAttribute('aria-pressed',el===b)
+  if(playing)start(p);else pause(p)
+ }
+ $('tempo').append(b)
+}
+$('play').onclick=()=>playing?pause(Math.min(position(),19.999)):start(offset)
+$('stop').onclick=()=>pause(lo)
+for(const m of ['pass','repeat','cross'])$(m).onclick=()=>{
+ const pos=Math.min(19.999,position())
+ range(m,pos)
+ const dest=m==='pass'?pos:lo
+ if(playing||m!=='pass')start(dest);else pause(dest)
+}
+function tick(){
+ const pos=Math.max(0,position())
+ const n=Math.min(79,Math.floor(pos*4)),bar=n>>2,s=bar>>2
+ $('playhead').style.transform='scaleX('+Math.min(1,pos-bar)+')'
+ if(last!==n){
+  last=n
+  document.querySelector('.bar.now')?.classList.remove('now')
+  $('bar'+bar).classList.add('now')
+  $('bar'+bar).append($('playhead'))
+  $('part').textContent='S'+(s+1)+'  /  '+names[s]
+  $('where').textContent='Takt '+(bar+1)
+  $('chord').textContent=chords[bar%4];$('explain').textContent=hints[s]
+  Array.from($('beats').children).forEach((el,i)=>el.classList.toggle('on',i===n%4))
+ }
+ const label=playing?'❚❚ Pause':'▶ Play'
+ if($('play').textContent!==label)$('play').textContent=label
+ requestAnimationFrame(tick)
+}
+tick()
+</script>
+</html>

@@ -1,0 +1,27 @@
+wait 350
+projnew
+tap SEQ
+turn ALGO 1
+bpm 120
+press PLAY
+wait 60
+expect playcolor 3
+expect playdim 0
+expect seqled 1
+release PLAY
+wait 500
+expect seqled 0
+wait 500
+expect seqled 0
+wait 500
+expect seqled 0
+wait 500
+expect seqled 1
+tap SEQ
+wait 600
+expect gridplay 0
+expect seqled 1
+wait 500
+expect seqled 1
+wait 500
+expect seqled 1

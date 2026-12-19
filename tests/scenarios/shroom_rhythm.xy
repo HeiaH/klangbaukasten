@@ -1,0 +1,171 @@
+# SHARE an onset grid. A chord is one event; the source survives unchanged.
+wait 350
+projnew
+track 3
+notes 3 1 1 2 110 C4 E4 G4
+notes 3 1 9 1 94 D4 F4 A4
+tap SEQ
+wait 450
+tap SEL
+row RHYTHM
+expect rhythm 1
+wait 90
+shot choose.png
+tap SEL
+wait 90
+expect spat1.3 2
+expect nsteps 3 5
+expect note 3 2 5 60
+expect noteat 3 2 5 2 64
+expect noteat 3 2 5 3 67
+expect note 3 2 9 62
+expect note 3 2 17 60
+expect note 3 2 23 62
+expect note 3 2 29 60
+expect note 3 1 1 60
+wait 1500
+shot chords.png
+press HOME
+tap REC
+release HOME
+expect spat1.3 1
+expect nsteps 3 2
+# Sweeping the menu does not edit anything.
+tap SEL
+row RHYTHM
+turn ALGO 1
+expect rhythm 2
+tap HOME
+expect spat1.3 1
+track 2
+pat 2 1 32
+notes 2 1 1 3 96 C3
+notes 2 1 9 2 90 G3
+notes 2 1 17 3 100 D3
+tap SEL
+row RHYTHM
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+expect rhythm 13
+tap SEL
+wait 70
+expect pat2 2
+expect nsteps 2 3
+expect note 2 2 29 48
+expect note 2 2 9 55
+expect note 2 2 15 50
+expect note 2 1 1 48
+track 5
+tap ARP
+turn K1 1
+turn SELECT 3
+expect page Hold
+turn K3 1
+expect arprhythm 1
+key w0 down
+key w2 down
+key w4 down
+wait 900
+shot arp.png
+key w0 up
+key w2 up
+key w4 up
+projsave 1 rhythm
+reboot
+wait 380
+projload 1
+track 5
+expect arprhythm 1
+track 2
+expect arprhythm 0
+expect note 2 2 29 48
+expect tkmiss 0
+# T1 kick changes alone. Preserve snare and its own velocity. A separate
+# instrument with slice points and a P2 lock-only pattern are both protected.
+projnew
+samples build/gen/cuts_bank.bin
+track 3
+param 3 0 7
+param 3 1 17
+param 3 2 4
+param 3 3 64
+param 3 4 127
+cuts 3 add 3
+expect cutlane 3 6
+track 1
+step 1 1 1 1 100
+step 1 1 5 2 84
+step 1 1 13 2 92
+lock 1 2 2 e1 15
+tap SEQ
+wait 450
+tap SEL
+row RHYTHM
+expect rhythm 1
+tap SEL
+wait 80
+expect spat1.1 3
+expect plen1 32
+expect smask 1 1 0
+expect smask 1 5 3
+expect smask 1 13 2
+expect smask 1 17 1
+expect smask 1 21 2
+expect note 1 1 1 1
+expect lane 1 2 e1 1
+expect cutlane 3 6
+expect cut 3 4 7168
+
+# Live bar cue, cyclic pitch source and undo / redo.
+projnew
+track 7
+step 7 1 1 72 110
+step 7 1 5 76 90
+step 7 1 9 79 100
+bpm 120
+tap SEQ
+wait 450
+tap PLAY
+wait 90
+tap SEL
+row RHYTHM
+turn ALGO 1
+tap SEL
+expect playing 1
+expect spat1.7 2
+wait 2200
+expect nsteps 7 5
+expect note 7 2 1 72
+expect note 7 2 7 76
+expect note 7 2 13 79
+expect note 7 2 21 72
+expect note 7 2 25 76
+press HOME
+tap REC
+release HOME
+expect spat1.7 1
+wait 2200
+expect nsteps 7 3
+press HOME
+tap PLAY
+release HOME
+expect spat1.7 2
+wait 2200
+expect nsteps 7 5
+tap PLAY
+# Refuse source automation and leave the destination empty.
+track 2
+lock 2 1 3 e1 30
+step 2 1 1 48 95
+tap SEL
+row RHYTHM
+tap SEL
+expect pat2 1
+expect lane 2 1 e1 1
+expect note 2 2 5 0
+expect tkmiss 0

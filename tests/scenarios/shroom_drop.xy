@@ -1,0 +1,57 @@
+wait 300
+projnew
+bpm 120
+scenedef 1 1 1 1 1 1 1 1 1
+scenedef 2 2 1 1 1 1 1 1 1
+tap FX
+turn SELECT 3
+expect page Throws
+turn PRESET 1
+tap PLAY
+wait 200
+turn K1 15
+expect buildlevel >0
+turn K4 20
+expect snaremod 0
+key 7 down
+wait 60
+expect snaremod >0
+key 7 up
+wait 60
+expect snaremod 0
+tapkey 26
+expect dropready 1
+key 25 down
+turn K3 1
+wait 60
+shot matrix.png
+key 25 up
+expect route1 >45
+expect dropready 0
+expect buildlevel >0
+tapkey 24
+wait 550
+expect buildlevel 0
+wait 1050
+expect scene 1
+turn K1 12
+key 0 down
+tapkey 26
+wait 100
+shot drop.png
+wait 2100
+expect scene 2
+expect dropready 0
+expect punch_drum 0
+expect buildlevel 0
+key 0 up
+tap PLAY
+tap GLO
+tap SEL
+row THEME
+turn ALGO 1
+expect theme 0
+turn ALGO 1
+expect theme 1
+turn ALGO 1
+expect theme 2

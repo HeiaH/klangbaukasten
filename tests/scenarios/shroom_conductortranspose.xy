@@ -1,0 +1,145 @@
+# A neutral project stays neutral across eight bars.
+projnew
+wait 60
+turn ALGO 1
+expect trk 2
+tap SEQ
+tap SEQ
+expect keysmode 1
+knob 2 player 0
+knob 2 brain 1
+expect braindegree 0
+key 7 down
+wait 25
+expect midinote 60
+expect noteleds 128
+key 7 up
+wait 120
+expect keysheld 0
+tap PLAY
+wait 16100
+expect braindegree 0
+tap PLAY
+
+# Diatonic +5 transforms C4 to A4, but the input LED is C4. Changing
+# the degree under the held key must release the original sounding A4.
+brainkey 69 on
+brainkey 69 off
+wait 20
+expect braindegree 5
+key 7 down
+wait 25
+expect midinote 69
+expect noteleds 128
+brainkey 60 on
+brainkey 60 off
+key 7 up
+wait 130
+expect keysheld 0
+expect midinote 0
+expect noteleds 0
+
+# Disabling follow bypasses the harmonic shift.
+brainkey 69 on
+brainkey 69 off
+knob 2 brain 0
+key 7 down
+wait 25
+expect midinote 60
+expect noteleds 128
+key 7 up
+wait 140
+expect keysheld 0
+
+# Overdub C into an empty pattern while A sounds. Playback applies the shift once.
+knob 2 brain 1
+tap PLAY
+wait 230
+tap REC
+expect rec 1
+key 7 down
+wait 35
+expect midinote 69
+key 7 up
+wait 50
+tap PLAY
+expect playing 0
+expect note 2 1 4 60
+press PLAY
+wait 375
+expect midinote 69
+# The MIDI event precedes the next 60 Hz LCD/LED refresh.
+wait 25
+expect noteleds 65536
+release PLAY
+tap PLAY
+
+# Four bar-long chords over a 64-step bass pattern. Pitches on T2 change,
+# including the event at exactly four beats, while its stored C notes remain.
+pat 2 1 64
+pat 9 1 16 4
+notes 9 1 1 1 90 60 64 67
+notes 9 1 5 1 90 69 72 76
+notes 9 1 9 1 90 65 69 72
+notes 9 1 13 1 90 67 71 74
+notes 2 1 1 1 90 60
+notes 2 1 17 1 90 60
+notes 2 1 33 1 90 60
+notes 2 1 49 1 90 60
+press PLAY
+wait 25
+expect braindegree 0
+expect midinote 60
+release PLAY
+wait 2000
+expect braindegree 5
+expect midinote 69
+wait 2000
+expect braindegree 3
+expect midinote 65
+wait 2000
+expect braindegree 4
+expect midinote 67
+tap PLAY
+expect note 2 1 1 60
+expect note 2 1 17 60
+expect note 2 1 33 60
+expect note 2 1 49 60
+
+# A song with one looping scene must not recall its stored degree each bar.
+projnew
+wait 60
+tap HOME
+tap HOME
+expect page Song
+song 1:1
+songloop 1
+tap PLAY
+wait 80
+brainkey 69 on
+brainkey 69 off
+wait 20
+expect braindegree 5
+wait 2100
+expect braindegree 5
+tap PLAY
+
+# Opening a neutral saved project recalls its own harmony and forgets
+# an old Conductor key that was held across the load.
+projnew
+wait 50
+projsave 1 Neutral
+projnew
+wait 50
+brainkey 69 on
+wait 20
+expect braindegree 5
+projsave 2 Other
+wait 80
+projpick 1
+wait 50
+expect braindegree 0
+brainkey 71 on
+wait 20
+expect braindegree 6
+brainkey 71 off

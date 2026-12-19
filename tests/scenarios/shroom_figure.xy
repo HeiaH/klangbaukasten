@@ -1,0 +1,71 @@
+# C major. Pass between C and E, turn above E, then pass up to G.
+wait 400
+projnew
+bpm 120
+track 5
+preset 5 dusty_pad knit
+notes 5 1 1 1.5 103 C5
+notes 5 1 5 1.5 96 E5
+notes 5 1 9 1.5 90 E5
+notes 5 1 13 1.5 99 G5
+tap SEQ
+wait 600
+shot line.png
+wav line.wav
+tap PLAY
+wait 4000
+tap PLAY
+wavstop
+wait 600
+tap SEL
+row RHYTHM
+turn ALGO -1
+expect rhythm 18
+wait 450
+shot figure.png
+tap SEL
+expect spat1.5 2
+expect note 5 1 3 0
+expect note 5 2 1 72
+expect note 5 2 3 74
+expect note 5 2 5 76
+expect note 5 2 7 77
+expect note 5 2 9 76
+expect note 5 2 11 77
+expect note 5 2 13 79
+expect note 5 2 15 0
+expect note 5 2 19 74
+wait 1300
+shot result.png
+wav figure.wav
+tap PLAY
+wait 4000
+tap PLAY
+wavstop
+wait 600
+# Preserve a held C, a chord, and a chromatic run. Descend E D C over the wrap.
+track 4
+notes 4 1 1 4 93 C4
+notes 4 1 5 1 104 E4
+notes 4 1 9 2 99 G4 B4
+notes 4 1 13 1 96 E4
+tap SEL
+row RHYTHM
+expect rhythm 18
+tap SEL
+expect spat1.4 2
+expect note 4 2 3 0
+expect note 4 2 7 0
+expect noteat 4 2 9 2 71
+expect note 4 2 11 0
+expect note 4 2 15 62
+track 3
+notes 3 1 1 1 86 C4
+notes 3 1 3 1 80 C#4
+notes 3 1 5 1 90 E4
+tap SEL
+row RHYTHM
+tap SEL
+expect spat1.3 1
+expect note 3 1 3 61
+expect tkmiss 0

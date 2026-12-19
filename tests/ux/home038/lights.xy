@@ -1,0 +1,186 @@
+wait 350
+projnew
+track 3
+press HOME
+wait 740
+release HOME
+wait 90
+expect homemap 1
+turn K1 1
+wait 50
+expect homemap 0
+expect trk 1
+expect page Steps
+press HOME
+tapkey w0
+release HOME
+expect trk 3
+projnew
+track 3
+press HOME
+wait 740
+release HOME
+wait 90
+expect homemap 1
+turn K2 1
+wait 50
+expect homemap 0
+expect trk 2
+expect page Steps
+press HOME
+tapkey w0
+release HOME
+expect trk 3
+projnew
+track 3
+press HOME
+wait 740
+release HOME
+wait 90
+expect homemap 1
+turn K3 1
+wait 50
+expect homemap 0
+expect trk 5
+expect page Steps
+press HOME
+tapkey w0
+release HOME
+expect trk 3
+projnew
+track 3
+press HOME
+wait 740
+release HOME
+wait 90
+expect homemap 1
+turn K4 1
+wait 50
+expect homemap 0
+expect page Harmony
+press HOME
+tapkey w0
+release HOME
+expect trk 3
+projnew
+track 1
+step 2 1 1 36 85
+step 5 1 2 60 85
+lock 6 1 2 cut 40
+press HOME
+wait 340
+expect noteleds 2
+expect midleds 9224
+shot held.png
+wait 490
+release HOME
+wait 110
+expect noteleds 2
+expect midleds 9224
+shot demo.png
+tap HOME
+scenedef 2 1 - 1 1 1 1 1 1
+scene 2
+wait 180
+press HOME
+wait 740
+release HOME
+wait 90
+expect homemap 1
+expect midleds 9216
+tap HOME
+projnew
+track 2
+pat 2 1 256
+tap SEQ
+wait 550
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+tap OCT+
+expect bar 16
+press HOME
+wait 740
+release HOME
+wait 90
+expect homemap 1
+shot end.png
+expect dimleds 1222134
+tapkey b10
+expect ask 0
+expect plen2 256
+projnew
+track 3
+step 2 1 1 48 88
+step 3 1 3 63 88
+midi B1 09 7F
+midi B2 09 7F
+wait 100
+expect mute 6
+press HOME
+wait 740
+release HOME
+wait 90
+expect homemap 1
+expect noteleds 32
+expect midleds 0
+tap HOME
+projnew
+track 3
+press HOME
+tapkey w3
+release HOME
+turn K1 -1
+turn K2 1
+tap SEL
+wait 140
+press HOME
+wait 740
+release HOME
+wait 90
+expect homemap 1
+turn K2 1
+expect homemap 1
+# At 120 BPM the next four samples span the four beats. T3 stays bright.
+expect noteleds 32
+expect midleds 8
+shot multi0.png
+wait 500
+expect noteleds 40
+expect midleds 0
+shot multi1.png
+wait 500
+expect noteleds 32
+expect midleds 8
+shot multi2.png
+wait 500
+expect noteleds 32
+expect midleds 0
+shot multi.png
+tapkey b1
+expect trk 2
+expect homemap 0
+
+# From T1 both bass candidates pulse together. T1 is not one of the choices.
+track 1
+press HOME
+wait 740
+release HOME
+wait 90
+turn K2 1
+expect homemap 1
+shot pair.png
+tapkey b2
+expect trk 3
+expect homemap 0

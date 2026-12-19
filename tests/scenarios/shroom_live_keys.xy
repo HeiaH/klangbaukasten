@@ -1,0 +1,97 @@
+# Host w0 = W1. A player key must not slip through the fast path.
+wait 380
+projnew
+turn ALGO 2
+expect trk 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+projsave 1 Clean
+expect gridplay 1
+press ARP
+key w1 down
+wait 100
+expect hheard 1
+expect hfirst 62
+expect held3 0
+expect grippcs 548
+expect tkmiss 0
+expect noteleds 4
+expect dimleds 6865
+shot held.png
+release ARP
+wait 90
+expect hheard 1
+key w1 up
+wait 100
+expect hheard 0
+expect page Steps
+expect dirty 0
+expect gripref 1
+expect keysheld 0
+tap SEQ
+wait 550
+expect gridplay 0
+press ARP
+tapkey w8
+tapkey w15
+tapkey b0
+expect hlive 2
+key w7 down
+wait 90
+expect hfirst 72
+key w7 up
+tapkey w6
+expect grippcs 2084
+release ARP
+wait 90
+expect note 3 1 7 0
+expect note 3 1 8 0
+expect note 3 1 9 0
+expect note 3 1 16 0
+expect dirty 0
+expect keysheld 0
+tap ARP
+expect page Players
+turn K1 2
+expect grip 3
+press ARP
+tapkey w1
+release ARP
+track 5
+tap EDIT
+track 3
+tap ARP
+key 7 down
+wait 220
+expect held3 3
+expect gripkeys 70144
+key 7 up
+wait 280
+expect keysheld 0
+projnew
+wait 100
+expect hlive 0
+
+# Under an open SEL list ARP must leave audition available and never latch a degree.
+turn ALGO 2
+expect trk 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+tap EDIT
+tap SEL
+expect listopen 1
+press ARP
+key w1 down
+wait 150
+expect listopen 1
+expect hheard 0
+expect held3 1
+release ARP
+wait 75
+expect listopen 1
+key w1 up
+wait 800
+expect held3 0
+expect keysheld 0
+expect wireon 0
+expect listopen 1

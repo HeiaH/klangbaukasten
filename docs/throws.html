@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHROOM · Throws und Makros</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111713;color:#f6f5e8;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:32px auto}h1{font-size:clamp(32px,5vw,58px);letter-spacing:-.05em;line-height:1.04;margin:12px 0}
+h2{font-size:21px;margin:0}p{margin:7px 0 16px;color:#cad3c9}small,output,b{color:#c4f785}small{font:bold 13px monospace;letter-spacing:.1em}
+#banks,#macros{display:grid;grid-template-columns:7fr 7fr 2fr;gap:12px}section{min-width:0}
+.keys{height:160px;position:relative;margin:8px 0 15px}
+button{color:#141b16;border:1px solid #111713;cursor:pointer;background:#eeeede;font:bold 14px system-ui;border-radius:6px;padding:8px}
+.keys button{position:absolute;height:100%;top:0;padding:0 0 9px;display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:clamp(11px,1.3vw,14px)}
+.keys .black{background:#2c382f;color:white;height:57%;z-index:1}
+.keys [aria-pressed=true]{background:var(--accent);color:#111713}
+button:focus-visible,input:focus-visible{outline:3px solid #ff9857;outline-offset:2px;z-index:3}
+article,fieldset{background:#202b23;border:1px solid #3d5043;border-radius:12px;padding:16px;margin:0;min-width:0}
+article{margin-bottom:20px;border-left:5px solid var(--accent)}article p{margin-bottom:0}
+#macros{grid-template-columns:repeat(4,1fr);margin:10px 0}output{float:right}input{width:100%;accent-color:#c4f785;margin:16px 0}
+label{font-weight:bold}.values{font:14px/1.8 monospace;color:#d9e7da}
+footer{padding-top:18px;margin-top:24px;border-top:1px solid #405449}
+@media(max-width:780px){#banks{grid-template-columns:1fr 1fr}#banks section:last-child{grid-column:span 2;width:150px}.keys{height:132px}#macros{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){#banks{display:block}.keys{height:106px}.keys button{font-size:12px}main{margin-top:16px}fieldset{padding:10px}.values{font-size:12px}}
+</style>
+<main>
+<small>SHROOM NEXT · FM-1 / 0.4.10</small>
+<h1>Throws &amp; Makros</h1>
+<p>Am FM-1 <b>FX</b> drücken und mit <b>SELECT</b> zu Throws drehen. Hier eine Taste anklicken, um sie nachzuschlagen. Die Zahlen zählen alle Tasten von links. Diese Übung läuft ohne Ton und ohne Geräteverbindung.</p>
+<div id="banks"></div>
+<article id="detail" aria-live="polite"><small id="number"></small><h2 id="effect"></h2><p id="description"></p></article>
+<h2>Die neun Standardrouten</h2>
+<p>Zieh die Regler. Die Werte zeigen die Änderung vor der Begrenzung am Ziel. Die ausgewählte Throw-Taste gilt hier als gehalten. Die drei Scene-Tasten zeigen nur Erklärungen. Am Gerät endet der Throw beim Loslassen.</p>
+<div id="macros"></div>
+<button id="reset">Regler auf null</button>
+<footer><h2>Übung für den ersten Drop</h2>
+<p>Starte die Wiedergabe ohne Songbetrieb. Wähle mit <b>PRESETS</b> eine andere belegte Scene. Drehe Build über 50 %, um T2 abzusenken. Halte Key 8 und drehe Fill auf. Lass Key 8 los, wenn der Snare-Aufbau enden soll.</p>
+<p>Tippe vor der Eins <b>DROP</b> an. Zum Üben kannst du vorher mit <b>CANCEL</b> die Vorwahl abbrechen und mit <b>BACK</b> den Aufbau zurücknehmen. Bleib bis zum Wechsel auf Throws.</p>
+<h2>Eigene Belegung</h2><p>CANCEL halten und mit PRESETS eine der 16 Zeilen wählen. K1 wählt die Quelle, K2 das Ziel, K3 die Tiefe und K4 die Bedingung. Eine Spieltaste wählt Key, dieselbe erneut Only. Only unterdrückt den normalen Throw dieser Taste. Die Anzeige oben zeigt die Werkseinstellung.</p></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const actions=[
+ ['Mute','Schaltet die Gruppe stumm.'],
+ ['Warble','Ein Hochpass dünnt die Drums aus.','Die Noten erhalten Vibrato.'],
+ ['Stutter','Wiederholt einen kurzen Ausschnitt schnell.'],
+ ['Pan','Bewegt die Klänge im Stereobild.'],
+ ['Repeat','Wiederholt einen längeren Ausschnitt langsamer als Stutter.'],
+ ['Octave','Die Drum-Sounds steigen um eine Oktave.','Die Noten sinken um eine Oktave.'],
+ ['Echo','Wiederholt einen Ausschnitt mit abnehmender Lautstärke.','Wiederholt und verklingt. Zusätzlich steigt der Send von T3 zu FX1 um 22.'],
+ ['Build','Die Snare wechselt von Achteln zu Sechzehnteln. Halte die Taste, damit K4 den Snare-Send zu FX2 regelt.','Spielt die Füllnoten aufsteigend.'],
+ ['Chop','Verkürzt die Noten.'],
+ ['FM Hold','Im Drumkit spielt die Kick auf jedem Schlag, dazu kommen schnelle Hi-Hats.','Spielt die Füllnoten abwechselnd von unten und oben.'],
+ ['Ring','Lässt die Noten länger ausklingen.'],
+ ['Jumble','Erzeugt einen zufälligen Fill.'],
+ ['BACK','Bricht den Drop ab und beendet gehaltene Throws sofort. Die Makros kehren in einem Beat auf null zurück. Währenddessen sind neue Throws und DROP gesperrt.'],
+ ['CANCEL','Bricht nur den vorgemerkten Drop ab. Der Aufbau bleibt. Halten öffnet die Matrix und löscht ebenfalls die Drop-Vorwahl.'],
+ ['DROP','Wechselt an der nächsten Taktgrenze zur Ziel-Scene. Makros und Live-Throws gehen zurück. Erfordert laufende Wiedergabe und eine andere Ziel-Scene ohne aktiven Song.']
+];
+let selected=8;
+const sliders=[];
+function show(){
+ const [build,space,move,fill]=sliders.map(s=>Number(s.value));
+ const amount=(x,d)=>Math.trunc(x*d/100);
+ const vals=[
+ [['DrFilt',amount(build,45)],['T2 Vol',amount(Math.max(0,build*2-100),-85),'%']],
+ [['T3 FX1',amount(space,68)+(selected===19?22:0)],['T4 FX1',amount(space,44)]],
+ [['T3 Cut',amount(move,50)],['T3 Res',amount(move,26)],['T4 Cut',amount(move,32)]],
+ [['Sn FX2',selected===8?amount(fill,74):0]]
+ ];
+ sliders.forEach((s,i)=>{
+  $('v'+i).textContent=s.value+'%';
+  $('r'+i).innerHTML=vals[i].map(([name,n,u=''])=>name+' '+(n>0?'+':'')+n+u).join('<br>');
+ });
+}
+['Build','Space','Move','Fill'].forEach((name,i)=>{
+ const f=document.createElement('fieldset');
+ f.innerHTML='<label for="k'+i+'">K'+(i+1)+' '+name+'</label><output id="v'+i+'"></output><input type="range" min="0" max="100" value="0" id="k'+i+'"><div class="values" id="r'+i+'"></div>';
+ $('macros').append(f);sliders.push($('k'+i));sliders[i].oninput=show;
+});
+$('reset').onclick=()=>{sliders.forEach(s=>s.value=0);show()};
+const notes=['F','F♯','G','G♯','A','A♯','H','C','C♯','D','D♯','E'];
+['Drums','Melodie','Scene'].forEach((group,g)=>{
+ const bank=document.createElement('section'),color=['#c4f785','#8fdde6','#ffb77a'][g];
+ bank.style.setProperty('--accent',color);
+ bank.innerHTML='<small style="color:var(--accent)">'+group.toUpperCase()+'</small><div class="keys"></div>';
+ $('banks').append(bank);
+ const width=100/(g===2?2:7);
+ let white=0;
+ notes.slice(0,g===2?3:12).forEach((note,i)=>{
+  const k=g*12+i+1,black=note.includes('♯'),pitch=note+(3+g+(i>=7?1:0));
+  const [name,first,second]=actions[g===2?12+i:i];
+  const b=document.createElement('button');
+  b.id='key'+k;b.className=black?'black':'white';
+  b.style.left=(white-(black ? .31 : 0))*width+'%';b.style.width=width*(black ? .62 : 1)+'%';
+  if(!black)white++;
+  b.innerHTML=k+'<span>'+pitch+'</span>';
+  b.setAttribute('aria-label',group+' Key '+k+' '+pitch+' '+name);
+  b.onclick=()=>{
+   selected=k;
+   document.querySelectorAll('.keys button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+   $('detail').style.setProperty('--accent',color);$('number').textContent=group+' · Key '+k+' · '+pitch;
+   $('effect').textContent=name;$('description').textContent=g===1&&second?second:first;
+   show();
+  };
+  bank.lastChild.append(b);
+ });
+});
+$('key8').click();
+</script></html>

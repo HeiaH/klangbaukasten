@@ -1,0 +1,49 @@
+# A self-contained, synth-only 4/4 transition exercise.
+wait 300
+projnew
+bpm 128
+preset 2 round_sub knit
+preset 3 dusty_pad knit
+preset 4 glass_bell rayon
+knob 3 vmode poly
+knob 3 cut 62
+knob 4 cut 78
+hits 1 1 1 x...x...x...x...
+hits 1 1 2 ....x.......x...
+hits 1 1 3 ..x...x...x...x.
+notes 2 1 3 2 113 A2
+notes 2 1 7 1 102 A2
+notes 2 1 11 2 105 G2
+notes 2 1 15 1 99 E2
+notes 3 1 1 7 79 A3 C4 E4
+notes 3 1 9 7 74 G3 B3 D4
+pat 1 2 16
+hits 1 2 3 ..x...x...x...x.
+hits 1 2 2 ............x.x.
+pat 2 2 16
+notes 4 1 3 1 81 E5
+notes 4 1 8 1 70 C5
+notes 4 1 11 1 88 B4
+notes 4 1 15 1 74 G4
+pat 4 2 16
+notes 4 2 7 1 77 E4
+notes 4 2 15 1 74 A4
+pat 1 3 16
+hits 1 3 1 x...x...x...x...
+hits 1 3 2 ....x.......x...
+hits 1 3 3 x.x.x.x.x.x.x.xx
+hits 1 3 4 ..x...x...x...x.
+pat 2 3 16
+notes 2 3 1 2 122 A2
+notes 2 3 4 1 98 A3
+notes 2 3 7 2 110 E3
+notes 2 3 9 2 117 G2
+notes 2 3 12 1 102 G3
+notes 2 3 15 2 109 E2
+scenedef 1 1 1 1 2 1 1 1 1
+scenedef 2 2 2 1 1 1 1 1 1
+scenedef 3 3 3 1 1 1 1 1 1
+wait 100
+projsave 1
+expect slot 1 1280 3
+backup out:set.bkp

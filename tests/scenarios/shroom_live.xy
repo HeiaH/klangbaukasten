@@ -1,0 +1,47 @@
+wait 300
+projnew
+tap SEQ
+turn K2 16
+tap OCT+
+expect bar 2
+tap EDIT
+tap SEQ
+tap SEQ
+expect seqlive 1
+expect bar 2
+tap PLAY
+press REC
+key w0 down
+wait 70
+key w0 up
+release REC
+expect drumhits 1
+expect playing 1
+tap SEQ
+expect seqlive 0
+tap PLAY
+turn ALGO 1
+tap SEQ
+tap SEQ
+expect seqlive 1
+key 0 down
+key 4 down
+key 7 down
+tap SEQ
+expect seqlive 0
+key 0 up
+key 4 up
+key 7 up
+wait 100
+expect keysheld 0
+tap SEQ
+turn ALGO -1
+tap SEQ
+expect seqlive 0
+wait 600
+press SEQ
+key w0 down
+key w0 up
+release SEQ
+expect seqlive 0
+expect keysheld 0

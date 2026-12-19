@@ -1,0 +1,47 @@
+# Manual Arrange cue during a song (LOOM-8 songcue regression). S3 has
+# its own Builder phrase, deliberately outside the repeating S1/S2 song.
+wait 400
+projnew
+bpm 120
+scenedef 2 1 1 1 1 1 1 1 1 1
+scenedef 3 1 1 1 1 1 1 1 1 1
+scene 3
+wait 100
+press HOME
+tapkey w1
+release HOME
+key w1 down
+tapkey w8
+key w1 up
+expect hdraft 2
+tap HOME
+scene 1
+wait 100
+song 1:2 2:2
+songloop 1
+tap SEL
+row PLAY SONG
+tap SEL
+expect playing 1
+expect scene 1
+tap HOME
+expect page Arrange
+bars 1
+wait 500
+listen
+tapkey w2
+wait 50
+said S3 next bar
+expect scene 1
+expect hmode 0
+wait 1700
+expect scene 3
+expect hroot 2
+expect hnotes 1
+bars 3
+expect scene 3
+expect hroot 2
+expect playing 1
+tap PLAY
+wait 120
+expect hnotes 0

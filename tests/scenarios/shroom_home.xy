@@ -1,0 +1,74 @@
+wait 350
+projnew
+turn ALGO 2
+expect trk 3
+press HOME
+wait 350
+shot home.png
+release HOME
+expect page Steps
+press HOME
+tap ENV
+release HOME
+expect page Notes
+press HOME
+tap FX
+release HOME
+expect page Throws
+press HOME
+tap ARP
+release HOME
+expect learning 3
+turn K4 1
+press HOME
+tap SEQ
+release HOME
+expect page Feel
+press HOME
+tap SEL
+release HOME
+wait 300
+shot pitch.png
+tapkey 16
+wait 100
+expect braindegree 5
+press HOME
+tap GLO
+release HOME
+wait 350
+shot route.png
+# Repeating the current direct target retraces the visit, one at a time.
+press HOME
+tap GLO
+release HOME
+expect trk 9
+expect page Engine
+press HOME
+tap SEL
+release HOME
+expect trk 3
+expect page Feel
+turn SELECT -1
+expect page Steps
+press HOME
+tap SAVE
+release HOME
+wait 120
+shot spore.png
+tap HOME
+press HOME
+tap EDIT
+release HOME
+wait 350
+shot edit.png
+press HOME
+tap LFO
+release HOME
+expect page LFO
+large 1
+press HOME
+wait 350
+shot large.png
+release HOME
+expect page LFO
+large 0

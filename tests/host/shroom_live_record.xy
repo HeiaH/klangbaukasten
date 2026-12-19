@@ -1,0 +1,60 @@
+wait 380
+projnew
+turn ALGO 2
+projsave 1 Clean
+expect dirty 0
+tap PLAY
+wait 230
+tap REC
+expect rec 1
+expect dirty 0
+projdump before
+press ARP
+tapkey w0
+tapkey w2
+tapkey w4
+tapkey b4
+tapkey w12
+release ARP
+bars 1.25
+expect hlive 5
+expect hroot 7
+expect rec 1
+expect dirty 0
+projdump after
+tap PLAY
+wait 150
+projnew
+press HOME
+tapkey w1
+release HOME
+turn K1 -3
+turn K2 1
+key w0 down
+tapkey w8
+key w0 up
+press ARP
+tapkey w0
+expect grippcs 529
+tapkey w1
+expect grippcs 2084
+tapkey w2
+expect grippcs 145
+tapkey w3
+expect grippcs 548
+tapkey w4
+expect grippcs 2192
+tapkey w5
+expect grippcs 545
+tapkey w6
+expect grippcs 2180
+tapkey w7
+expect grippcs 529
+shot minor.png
+release ARP
+wait 160
+tap PLAY
+bars 0.125
+expect hroot 9
+expect hshape 1
+expect hlive 8

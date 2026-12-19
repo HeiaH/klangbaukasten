@@ -1,0 +1,112 @@
+# HOME + SEL and one backwards page. W16 auditions without starting REC/PLAY.
+wait 380
+projnew
+press HOME
+tap SEL
+release HOME
+wait 400
+turn SELECT -1
+wait 1200
+shot harmony.png
+expect page Harmony
+expect hmove 0
+expect hout 4
+tapkey w15
+wait 90
+expect playing 0
+expect hmode 3
+expect hroot 2
+expect hnotes 1
+shot hear.png
+wait 1050
+expect hnotes 0
+# C major ii V I, one quarter per chord.
+turn K4 -1
+tapkey w8
+expect hslots 1
+# B10 twice chooses the minor cadence, PRESETS three clicks left selects A.
+tapkey b9
+tapkey b9
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+expect hkey 9
+expect hmove 24
+wait 1500
+shot bridge.png
+tapkey w8
+expect hslots 2
+# The chain plays twice in 6 seconds at 120 BPM. No notes in the project.
+wait 1200
+wav changes.wav
+tapkey w13
+wait 240
+expect hmode 2
+expect hroot 2
+expect hnotes 1
+shot chain.png
+wait 500
+expect hroot 7
+wait 500
+expect hroot 0
+wait 500
+expect hslot 2
+expect hroot 11
+expect hshape 5
+wait 500
+expect hroot 4
+expect hshape 6
+wait 500
+expect hroot 9
+expect hshape 8
+large 1
+wait 80
+shot large.png
+large 0
+wait 3150
+wavstop
+tap PLAY
+wait 150
+expect hmode 0
+expect hnotes 0
+# Persist both records together with the existing matrix.
+projsave 1
+projnew
+expect hslots 0
+projload 1
+wait 350
+expect hslots 2
+tap HOME
+press HOME
+tap SEL
+release HOME
+turn SELECT -1
+expect page Harmony
+tapkey w1
+expect hkey 9
+expect hmove 24
+tapkey w12
+wait 100
+expect hmode 1
+expect hroot 11
+tapkey w0
+expect hcue 1
+wait 500
+expect hroot 4
+wait 1450
+expect hroot 2
+expect hcue 0
+tapkey w14
+wait 100
+expect playing 1
+expect hmode 0
+expect hnotes 0
+tap PLAY
+tapkey b0
+expect hout 4
+tapkey b3
+expect hout 0
+tapkey w10
+expect hslots 2
+tapkey w10
+expect hslots 1

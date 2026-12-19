@@ -1,0 +1,50 @@
+wait 380
+projnew
+bpm 120
+press HOME
+tapkey w1
+release HOME
+key w1 down
+tapkey w8
+key w1 up
+key w3 down
+tapkey w9
+key w3 up
+turn K4 1
+turn SELECT -1
+turn K1 1
+tap HOME
+tapkey w1
+wait 200
+press HOME
+tapkey w1
+release HOME
+turn K1 2
+tap HOME
+tapkey w0
+wait 200
+tap PLAY
+bars 0.125
+expect scene 1
+expect hroot 2
+press ARP
+tapkey w4
+release ARP
+bars 1
+expect hroot 7
+expect hlive 5
+tapkey w1
+bars 1
+expect scene 2
+expect hpos 0
+expect hroot 7
+expect hbass 43
+press ARP
+tapkey w4
+shot newkey.png
+release ARP
+bars 1
+expect hpos 0
+expect hlive 0
+expect hroot 4
+expect hbass 40

@@ -1,0 +1,59 @@
+wait 350
+projnew
+turn ALGO 2
+large 1
+press SEQ
+tap ARP
+release SEQ
+expect learning 3
+tapkey 14
+tapkey 0
+tapkey 1
+tapkey 4
+tapkey 9
+tapkey 10
+tapkey 19
+tapkey 26
+wait 500
+shot eight.png
+tapkey 20
+wait 300
+turn K4 1
+wait 150
+expect learning 0
+expect grip 0
+expect keysheld 0
+press SEQ
+tap ARP
+release SEQ
+tapkey 14
+tapkey 7
+tapkey 11
+turn K2 1
+turn K1 1
+wait 300
+expect grip 2
+key 16 down
+wait 100
+expect gripkeys 74240
+key 16 up
+wait 150
+expect keysheld 0
+turn ALGO 1
+expect grip 0
+turn ALGO -1
+expect grip 2
+knob 3 player arp
+wait 100
+key 16 down
+wait 800
+key 16 up
+wait 500
+expect keysheld 0
+knob 3 player strum
+wait 150
+key 16 down
+wait 500
+key 16 up
+wait 500
+expect keysheld 0

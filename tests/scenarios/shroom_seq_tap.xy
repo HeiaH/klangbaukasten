@@ -1,0 +1,64 @@
+wait 380
+projnew
+turn ALGO 1
+expect trk 2
+expect page Steps
+expect gridplay 1
+tap SEQ
+expect gridplay 1
+tap SEQ
+expect keysmode 1
+tap SEQ
+wait 480
+expect gridplay 1
+turn SELECT 1
+expect page Feel
+expect gridplay 1
+tapkey w4
+expect nsteps 2 0
+tap SEQ
+wait 480
+expect gridplay 0
+expect page Feel
+tapkey w4
+expect nsteps 2 1
+turn SELECT -1
+expect gridplay 0
+press SEQ
+wait 715
+release SEQ
+expect gridplay 0
+tap SEQ
+tapkey w4
+expect gridplay 1
+expect nsteps 2 1
+tap SEQ
+tapkey w4
+expect gridplay 0
+expect nsteps 2 0
+tap SEQ
+wait 480
+expect gridplay 1
+press SEQ
+wait 720
+tap ARP
+release SEQ
+expect learning 2
+turn K4 1
+expect learning 0
+expect gridplay 1
+tap PLAY
+tap SEQ
+wait 450
+expect gridplay 0
+expect playing 1
+key w1 down
+tap SEQ
+key w1 up
+wait 70
+tapkey w2
+tapkey w4
+tap SEQ
+expect gridplay 0
+tap PLAY
+expect tkmiss 0

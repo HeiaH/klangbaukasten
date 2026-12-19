@@ -1,0 +1,99 @@
+# One T1 loop. Three different ways to place the same two pitches from T2.
+wait 450
+projnew
+bpm 120
+step 1 1 1 1 113
+step 1 1 4 1 85
+step 1 1 7 1 103
+step 1 1 10 1 98
+step 1 1 15 1 95
+step 1 1 5 2 87
+step 1 1 13 2 91
+step 1 1 3 3 49
+step 1 1 11 3 53
+preset 2 round_sub
+notes 2 1 1 1.5 104 A2
+notes 2 1 9 1 91 E3
+track 2
+tap SEQ
+wait 450
+tap SEL
+row RHYTHM
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+expect rhythm 15
+wait 450
+shot kick.png
+tap SEL
+expect pat2 2
+expect nsteps 2 10
+expect note 2 2 4 52
+expect note 2 2 7 45
+expect note 2 2 17 52
+wait 1200
+wav kick.wav
+tap PLAY
+wait 4000
+tap PLAY
+wavstop
+wait 600
+press HOME
+tap REC
+release HOME
+expect pat2 1
+tap SEL
+row RHYTHM
+turn ALGO 1
+expect rhythm 16
+wait 450
+shot space.png
+tap SEL
+expect pat2 3
+expect nsteps 2 4
+expect note 2 3 1 45
+expect note 2 3 10 52
+expect note 2 3 17 45
+wait 1200
+wav space.wav
+tap PLAY
+wait 4000
+tap PLAY
+wavstop
+wait 600
+press HOME
+tap REC
+release HOME
+expect pat2 1
+tap SEL
+row RHYTHM
+turn ALGO 1
+expect rhythm 17
+wait 450
+shot answer.png
+tap SEL
+expect pat2 4
+expect nsteps 2 8
+expect note 2 4 1 45
+expect note 2 4 3 52
+expect note 2 4 6 0
+expect note 2 4 9 45
+expect note 2 4 12 52
+expect note 2 4 17 45
+expect note 1 1 5 2
+expect note 2 1 9 52
+wait 1200
+wav answer.wav
+tap PLAY
+wait 4000
+tap PLAY
+wavstop
+wait 600
+lock 1 1 5 e1 24
+tap SEL
+row RHYTHM
+tap SEL
+expect pat2 4
+expect lane 1 1 e1 1
+expect tkmiss 0

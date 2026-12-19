@@ -1,0 +1,28 @@
+# SWITCH SCENES AT beat in 6/8: a beat is an eighth (meter_beat), so a cue a little after the bar's second eighth
+# lands on the next eighth, not two sixteenths later on a quarter that 6/8 does not count
+wait 300
+projnew
+listen
+bpm 120
+tap HOME
+expect page Arrange
+tapkey w1
+wait 30
+tapkey w0
+wait 30
+expect scene 1
+tap SEL
+row TIME SIGNATURE
+turn ALGO 5
+wait 200
+said 6/8
+row SWITCH SCENES AT
+turn ALGO 2
+tap HOME
+tap PLAY
+wait 1430
+tapkey w1
+wait 20
+expect scene 1
+wait 230
+expect scene 2

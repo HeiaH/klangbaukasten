@@ -1,0 +1,51 @@
+# T2, pattern 1, length 64. Live and sequenced A4 light the same physical key.
+wait 100
+turn ALGO 1
+expect trk 2
+tap SEQ
+tap SEQ
+expect keysmode 1
+bpm 60
+pat 1 1 5
+pat 2 1 64
+notes 2 1 1 0.25 90 69
+notes 2 1 49 0.25 90 69
+key 16 down
+wait 25
+expect noteleds 65536
+key 16 up
+wait 140
+expect noteleds 0
+press PLAY
+wait 25
+expect noteleds 65536
+expect playpulse 1
+release PLAY
+wait 300
+expect playpulse 1
+expect noteleds 0
+wait 240
+expect playpulse 0
+wait 480
+expect playpulse 1
+wait 11000
+expect noteleds 65536
+expect playpulse 1
+tap PLAY
+expect playing 0
+
+# OCT+ places the same MIDI pitch twelve physical keys to the left.
+tap OCT+
+press PLAY
+wait 25
+expect noteleds 16
+release PLAY
+tap PLAY
+expect playing 0
+# The 60 BPM pulse continues across stop.
+wait 180
+expect playpulse 1
+wait 500
+expect playpulse 0
+wait 500
+expect playpulse 1

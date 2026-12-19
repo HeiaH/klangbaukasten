@@ -1,0 +1,68 @@
+wait 380
+projnew
+tap SEQ
+expect trk 1
+pat 1 1 16
+hits 1 1 1 x...x...x...x...
+hits 1 1 2 ....x.......x...
+tapkey b0
+wait 1350
+shot duo.png
+tap SEQ
+tap SEQ
+wait 1350
+shot pods.png
+tap SEQ
+hits 1 1 3 x.x.x.x.x.x.x.x.
+wait 1350
+shot trio.png
+hits 1 1 4 ......x.......x.
+hits 1 1 5 .......x........
+hits 1 1 6 ...........x....
+hits 1 1 7 ..........x.....
+hits 1 1 8 ............x...
+hits 1 1 9 ........x.......
+hits 1 1 10 ...........x....
+hits 1 1 11 ..............x.
+wait 250
+shot full.png
+large 1
+wait 150
+shot big.png
+large 0
+turn ALGO 1
+expect trk 2
+expect gridplay 1
+preset 2 acid_line
+pat 2 1 32
+notes 2 1 1 2.5 118 C2
+notes 2 1 4 0.75 92 C2
+notes 2 1 7 1.5 104 G2
+notes 2 1 10 0.75 82 Bb1
+notes 2 1 11 2.25 117 C2
+notes 2 1 13 1.25 91 Eb2
+notes 2 1 15 1 87 G1
+notes 2 1 17 2.5 118 C2
+notes 2 1 20 0.75 92 C2
+notes 2 1 23 1.5 104 G2
+notes 2 1 25 1.25 117 Bb2
+notes 2 1 26 1 96 C3
+notes 2 1 28 0.75 86 G2
+notes 2 1 29 1 109 Eb2
+notes 2 1 31 0.75 101 Bb1
+wait 500
+wait 1600
+shot play.png
+press HOME
+tap SEL
+release HOME
+turn K1 2
+wait 500
+shot dbrain.png
+press HOME
+tapkey w0
+release HOME
+wait 1400
+expect gridplay 1
+leds
+shot playd.png

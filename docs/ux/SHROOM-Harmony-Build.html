@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- Standalone UX study. Uses Web Audio, no firmware, USB or project access. -->
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHROOM NEXT · Harmony — Bedienprobe</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111516;color:#f6f1e7;font:16px/1.45 system-ui,sans-serif;--o:#ff8848;--g:#a0e9b9;--d:#a7b5b4;--b:#a2d4eb;--y:#ffd05c;color-scheme:dark}
+main{max-width:1120px;padding:24px 30px 34px;margin:auto}
+header,.row,.group,.strap,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding-bottom:22px;border-bottom:1px solid #333b3d}
+.logo{font-size:18px;font-weight:850;letter-spacing:1.6px}
+.logo b{font-weight:420;color:var(--d)}
+.tag,small,.label,kbd,.strap,output{font:600 12px/1.25 ui-monospace,monospace;letter-spacing:.06em}
+.tag{color:var(--o);padding-left:12px;border-left:1px solid #53605e}
+.intro{margin:24px 0 20px;align-items:end}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 9px;letter-spacing:-.04em}
+p{margin:0;color:#becccb}
+.volume{color:var(--d);font-size:14px}
+input{width:88px;accent-color:var(--g)}
+button,select{cursor:pointer;background:#2c3336;color:#edf2ef;font:bold 14px system-ui;border:1px solid #475152;border-radius:8px;min-height:40px;padding:8px 13px}
+select{font-weight:550;padding-right:6px}
+button:hover{border-color:var(--g)}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.settings{gap:7px}
+.settings label{display:grid;gap:5px}
+.label,small{color:var(--d);font-size:11px}
+.frame{border:1px solid #434c4c;background:linear-gradient(160deg,#2c3334,#212627);padding:19px;border-radius:20px;box-shadow:inset 0 2px 1px #ffffff0f,0 16px 38px #0003}
+.lcd{background:#071112;padding:17px;border-radius:11px;box-shadow:0 1px 0 #ffffff35,inset 0 2px 6px #000;color:#e9fff7;font:600 15px ui-monospace,monospace}
+.lcdtop{display:grid;grid-template-columns:24% auto;gap:18px;align-items:stretch}
+.mode{color:#0a1416;background:var(--o);padding:4px 7px;border-radius:4px}
+.readout{border-right:1px solid #304040;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.readout strong{font-size:clamp(23px,3vw,37px);letter-spacing:-.05em;color:var(--o)}
+#meta{color:var(--d);font-size:13px}
+.seq{min-width:0}
+.slots,.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.slots{margin-top:11px}
+.slot{min-width:0;display:grid;align-content:space-between;text-align:center;background:#142326;border:1px solid transparent;color:#7f9193;border-radius:6px;padding:6px 1px;min-height:84px;gap:1px}
+.slot span{font-size:13px}
+.slot b{font-size:clamp(15px,2vw,22px);letter-spacing:-.065em}
+.slot.filled{background:#193831;color:var(--g)}
+.slot.sel{border-color:var(--o);box-shadow:inset 0 -3px var(--o)}
+.slot.on{background:var(--g);color:#08221e}
+.slot.on small{color:#25443c}
+.status{color:var(--g);font-size:13px;letter-spacing:.05em}
+.beat{display:flex;gap:4px}
+.beat i{width:18px;height:7px;background:#334545;border-radius:2px}
+.beat i.lit{background:var(--g)}
+.controls{margin:17px 0;gap:8px}
+.controls .group{gap:7px}
+.controls button{box-shadow:0 3px 1px #101617,inset 0 1px 1px #ffffff12;background:#383f42;min-height:44px}
+.controls small{display:block;color:#bbc8c7;font-size:10px;letter-spacing:0}
+.controls button.active{border-color:var(--o);color:var(--o)}
+#play{color:var(--g);min-width:100px}
+#play.active{background:var(--g);color:#0b231b}
+#undo{color:#ff9790}
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:16px;color:var(--o);padding:3px 2px 8px}
+.guide span+span{color:var(--g)}
+.keys{position:relative;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.key{position:relative;background:linear-gradient(#c0c6c1,#f8f4e8 74%);min-height:clamp(120px,15vw,164px);padding:0 0 11px;color:#192425;border:none;border-radius:5px 5px 8px 8px;box-shadow:inset 0 -5px #bab9b0,0 3px 3px #0007;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:2px}
+.key b{font-size:clamp(13px,1.9vw,20px);letter-spacing:-.04em}
+.key span{font-size:12px;font-weight:550}
+.key small{font-size:10px;letter-spacing:0;color:#4b5757}
+.key i{width:40%;height:4px;background:#949c94;border-radius:5px}
+.key.root i{background:#ed632c}
+.key.used i{background:#269e66}
+.key.held{background:#ff985b;box-shadow:inset 0 -3px #a14118}
+.key.sounding{background:var(--g);box-shadow:inset 0 -3px #4ba877}
+.key.held i{background:#fff}
+.black{pointer-events:none;position:absolute;top:-1px;width:3.85%;height:41%;background:linear-gradient(#111718 60%,#30393a);border:2px solid #111516;box-shadow:0 4px 0 #080a0b,2px 6px 5px #0004;border-radius:0 0 5px 5px;transform:translateX(-50%)}
+.pulse i{animation:pulse 1.6s ease-in-out infinite}
+.slot.queued{outline:2px solid var(--y);outline-offset:-2px}
+.key.queued{box-shadow:inset 0 -6px #ca8b18}
+.key.queued i{background:#956016}
+.keys.beat-flash .queued i{background:#fff7c0;box-shadow:0 0 10px 4px var(--y);transform:scaleX(1.7)}
+@keyframes pulse{50%{background:#27bd70;box-shadow:0 0 11px #43ff9e;transform:scaleX(1.7)}
+}
+.hints{margin:19px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hints b{font-size:15px}
+.hints em{color:var(--o);font:600 13px monospace;margin-right:8px}
+.hints p,footer,details{font-size:14px;color:#afbfbe;margin-top:5px}
+footer{border-top:1px solid #364141;padding-top:13px}
+summary{cursor:pointer;color:var(--g)}
+details p{max-width:84ch;line-height:1.7;margin:10px 0}
+kbd{color:#fff}
+.held,.pulse,.key{transition:filter .08s}
+.key:hover{filter:brightness(1.06)}
+#toast{font-size:13px;min-height:18px;color:var(--y);margin-top:10px}
+.shortcut{color:var(--o)}
+@media(max-width:780px){main{padding:14px}
+.frame{padding:10px}
+.lcdtop{grid-template-columns:1fr;gap:12px}
+.readout{flex-direction:row;align-items:center;flex-wrap:wrap;border:0}
+.hints{grid-template-columns:1fr;gap:10px}
+.controls{margin:12px 0}
+.controls button{padding:6px 8px;font-size:12px}
+.keys{gap:2px}
+.key{min-height:140px}
+.key span{font-size:10px}
+.lcd{padding:10px}
+.slot{min-height:65px}
+.tag{font-size:10px}
+.intro{margin:16px 0}
+.controls .group{gap:4px}
+}
+@media(max-width:590px){main{padding:10px}
+.key{min-height:99px}
+.keys{grid-template-columns:repeat(8,1fr);row-gap:12px}
+.black{width:7.6%;height:17%}
+.key b{font-size:15px}
+.key span{font-size:11px}
+.slot small,.slot span{font-size:10px}
+.slots{gap:2px}
+.slot b{font-size:13px}
+.readout strong{font-size:20px}
+.guide{font-size:10px}
+.controls button{padding:5px 7px}
+.settings select{font-size:13px;min-height:35px}
+.settings{gap:5px}
+#play{min-width:75px}
+.volume{font-size:12px}
+.intro p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.pulse i{animation:none;background:#17b16a}
+.keys.beat-flash .queued i,.key.queued i{background:#c48400;box-shadow:none;transform:none}
+}
+</style></head>
+<body><main>
+<header><div class="group logo"><svg aria-hidden="true" width="34" height="32" viewBox="0 0 34 32" fill="#ff8848"><path d="M2 17C2 10 10 2 17 2S32 10 32 17Q31 22 21 19L23 28Q17 32 11 28L13 19Q3 22 2 17Z"/><g fill="#111516"><circle cx="10" cy="12" r="2.5"/><circle cx="18" cy="8" r="2"/><circle cx="24" cy="14" r="3"/></g></svg><span>SHROOM <b>NEXT</b></span><span class="tag">HARMONY LAB</span></div>
+<label class="group volume">Lautstärke <input type="range" min="0" max="100" value="34" id="vol"><output id="volval">34 %</output></label>
+</header>
+<section class="row intro"><div><h1>Deine Akkordfolge</h1><p>Probiere links Akkorde aus. Setze sie rechts in die Folge.</p>
+</div>
+<div class="group settings"><label><span class="label">ROOT</span><select id="root"></select></label>
+<label><span class="label">SCALE</span><select id="scale"><option>Major</option><option>Minor</option></select></label>
+<label><span class="label">CHORD</span><select id="kind"><option>Triad</option><option>7th</option></select></label>
+<label><span class="label">BPM</span><select id="tempo"><option>72</option><option>90</option><option selected>110</option><option>120</option><option>135</option></select></label>
+</div>
+</section>
+<div class="frame"><section class="lcd" aria-label="Harmony display"><div class="lcdtop"><div class="readout"><div class="group"><span class="mode" id="mode">BUILD</span><span id="tonic"></span></div>
+<strong id="hear">I · C</strong><span id="meta"></span></div>
+<div class="seq"><div class="row"><span id="status" class="status"></span><div class="beat"><i></i><i></i><i></i><i></i></div>
+</div><div class="slots" id="slots"></div>
+</div></div>
+<div id="toast" aria-live="polite"></div>
+</section>
+<section class="row controls">
+<div class="group"><button id="edit">EDIT<small>Harmony</small></button>
+<button id="sel">SEL<small>Append</small></button>
+<button id="home">HOME<small>Shortcuts</small></button>
+<button id="undo">REC<small>HOME + REC</small></button>
+</div>
+<div class="group"><button id="demo">ii – V – I<small>Jazz demo</small></button>
+<button id="play">▶ PLAY</button>
+</div>
+</section>
+<div class="strap guide"><span id="left"></span><span id="right"></span></div>
+<div id="keys" class="keys"></div>
+</div>
+<section class="hints" id="hints"></section>
+<footer><span>Bedienprobe · eigener Browserklang · keine Projektspeicherung</span><button id="clear">Probe leeren</button>
+</footer>
+<details><summary>Bedienung am Rechner und auf dem Touchscreen</summary><p>Die linke Hälfte entspricht <kbd>1 2 3 4 5 6 7 8</kbd>, die rechte <kbd>A S D F G H J K</kbd>. Halte beispielsweise <kbd>2</kbd> gedrückt und tippe <kbd>A</kbd>. Mit Tastatur und Maus kannst du auch <kbd>2</kbd> halten und auf W9 klicken. Mit der Maus allein klickst du erst die Stufe und dann SEL zum Anhängen. Auf dem Touchscreen hältst du mit einem Finger die Stufe und tippst mit dem anderen auf die Position. Auf schmalen Bildschirmen liegen die Hälften untereinander.</p>
+<p><kbd>Enter</kbd> hängt die letzte Stufe an. <kbd>Leertaste</kbd> startet oder stoppt den Transport. HOME schaltet für einen Griff um. HOME + W5 löscht die ausgewählte Position, HOME + REC macht die letzte Änderung rückgängig. REC allein nimmt in dieser Probe nichts auf. Schwarze Tasten sind hier nur Orientierung.</p>
+<p>Im Modus BUILD entspricht jede Position einem Takt. Lücken werden übersprungen. In EDIT kannst du die aktuelle Folge mit W9 in die Kette übernehmen. W1–W8 laden eine gespeicherte Folge in den Entwurf. Bei laufender Wiedergabe blinkt die gewählte Taste bis zum nächsten Takt. Mit HOME und dann REC holst du den vorherigen Entwurf zurück. W13 spielt den Entwurf, W14 startet die Kette und W15 stoppt die Wiedergabe. Wenn du während der Kette in BUILD wechselst, kannst du den Entwurf getrennt bearbeiten. Zum Abspielen des Entwurfs stoppe die Kette und drücke PLAY. Die Probe vereinfacht Harmony und enthält keine FM-1-Klangbibliothek. Die Tonart gilt in der Probe für alle Folgen.</p>
+</details>
+</main><script>
+'use strict'
+const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i), blank=()=>Array(8).fill(null)
+const pitch='C C# D Eb E F F# G Ab A Bb B'.split(' '), scales=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,10]]
+pitch.forEach(p=>$('root').add(new Option(p)))
+const buttons=range(16).map(i=>{let b=document.createElement('button');b.className='key';b.innerHTML='<i></i><b></b><span></span><small>W'+(i+1)+'</small>';$('keys').appendChild(b);return b})
+const blacks=[1,2,3,5,6,8,9,10,12,13,15].map(n=>{let el=document.createElement('div');el.className='black';$('keys').appendChild(el);return [el,n]})
+function fit(){let narrow=matchMedia('(max-width:590px)').matches;for(let [el,n] of blacks){el.hidden=narrow&&n===8;el.style.left=(narrow?n%8/8:n/16)*100+'%';el.style.top=narrow&&n>8?'calc(50% + 6px)':'-1px'}}
+window.addEventListener('resize',fit);fit()
+let displayBeat=0,slots=blank(),chain=[],sel=-1,pick=-1,last=null,down=null,editing=false,home=false,undo=[],hint='W1  =  I    ·    TRY W2 → W5 → W1',shown=null,rolling=false,step=-1,beat=0,all=false,part=-1,clock,nextTime,hearIndex=0,queue=-1
+let context,master,preview,backing
+function sound(){
+ if(!context){context=new AudioContext();master=context.createGain();master.connect(context.destination);volume()}
+ if(context.state==='suspended')context.resume()
+}
+function volume(){let v=+$('vol').value;$('volval').value=v+' %';if(master)master.gain.setTargetAtTime(v/100*.27,context.currentTime,.015)}
+$('vol').oninput=volume
+function chord(d){return {d,s:$('kind').selectedIndex}}
+function details(c){
+ const root=$('root').selectedIndex, scale=scales[$('scale').selectedIndex], note=i=>48+root+scale[i%7]+12*Math.floor(i/7)
+ const notes=range(3+c.s).map(i=>note(c.d+2*i)), m=notes[1]-notes[0]===3, dim=notes[2]-notes[0]===6
+ let r=['I','II','III','IV','V','VI','VII'][c.d%7],suffix=dim?'dim':m?'m':''
+ if(c.s)suffix=dim?'ø7':m?'m7':notes[3]-notes[0]===11?'maj7':'7'
+ return {notes,r:(m?r.toLowerCase():r)+(dim?'°':''),name:pitch[notes[0]%12]+suffix}
+}
+function tone(c,hold=false,track=false){
+ if(!context)return
+ if(track)backing?.();else preview?.()
+ const notes=details(c).notes,t=context.currentTime,amp=context.createGain(),voices=[]
+ amp.connect(master);amp.gain.setValueAtTime(0,t);amp.gain.linearRampToValueAtTime(.72/notes.length,t+.017);amp.gain.setTargetAtTime(.29/notes.length,t+.03,.28)
+ for(let n of notes){let osc=context.createOscillator();osc.frequency.value=440*2**((n-69)/12);osc.type='triangle';osc.connect(amp);osc.start(t);voices.push(osc)}
+ let released=false,timeout
+ const mute=()=>{if(released)return;released=true;clearTimeout(timeout);let now=Math.max(t+.045,context.currentTime);amp.gain.cancelScheduledValues(now);amp.gain.setTargetAtTime(0,now,.032);voices.forEach(o=>o.stop(now+.19));voices[0].onended=()=>amp.disconnect()}
+ if(!hold)timeout=setTimeout(mute,track?220000/+$('tempo').value:750)
+ if(track)backing=mute;else preview=mute
+}
+function remember(){undo.push(structuredClone({slots,chain,sel,pick}));if(undo.length>48)undo.shift()}
+function restore(){
+ if(!undo.length)return say('NOTHING TO UNDO')
+ // Never restart the clock or cut a sounding chord when undoing an edit.
+ const snapshot=undo.pop()
+ slots=snapshot.slots;chain=snapshot.chain;sel=snapshot.sel;pick=snapshot.pick
+ if(!chain[queue])queue=-1
+ if(all&&!chain[part]){part=-1;step=-1;all=chain.length>0}
+ hearIndex=0
+ if(!rolling)shown=slots[sel]||slots.find(Boolean)
+ say('UNDO  ✓')
+}
+function loadPhrase(i){
+ const changed=slots.some(Boolean)&&slots.some((c,j)=>
+  c?.d!==chain[i][j]?.d||c?.s!==chain[i][j]?.s)
+ remember()
+ pick=i
+ slots=structuredClone(chain[i])
+ sel=-1
+ hearIndex=0
+ if(!rolling)shown=slots.find(Boolean)
+ return 'PHRASE '+(i+1)+(changed?'   ·   DRAFT REPLACED   ·   HOME + REC UNDO':'')
+}
+function say(msg){hint=msg;draw()}
+function show(c){shown=c;tone(c)}
+function put(i,c){
+ if(!c)return say('PLAY A DEGREE FIRST')
+ if(i<0)return say('8 / 8   ·   FULL')
+ let was=slots[i];remember();slots[i]={...c};sel=i;shown=c
+ if(!down)tone(c)
+ say((was?'REPLACED':'ADDED')+'   W'+(9+i)+'  ·  '+details(c).name)
+}
+function erase(){
+ if(editing)return removeMove()
+ if(!slots[sel])return say('SELECT A CHORD')
+ remember();slots[sel]=null;shown=null;if(!slots.some(Boolean)&&!all)halt()
+ say('DELETED   ·   HOME + REC   UNDO')
+}
+function removeMove(){
+ if(!chain[pick])return say('SELECT A PHRASE')
+ remember();halt();chain.splice(pick,1);pick=Math.min(pick,chain.length-1);say('REMOVED  ·  HOME + REC   UNDO')
+}
+let flashEnd
+function halt(){
+ clearTimeout(clock);clearTimeout(flashEnd)
+ $('keys').classList.remove('beat-flash')
+ rolling=false;all=false;backing?.();step=part=queue=-1;beat=0
+}
+function play(full=false){
+ if(full?!chain.length:!slots.some(Boolean))return say(full?'ADD A PHRASE FIRST':'ADD A CHORD FIRST')
+ halt();all=full;rolling=true;nextTime=performance.now();tick()
+}
+function tick(){
+ if(!rolling)return
+ if(!beat){
+  let notice=''
+  if(queue>=0){
+   notice=loadPhrase(queue)
+   queue=step=part=-1
+   all=false
+  }
+  let source=all?chain[part]:slots
+  if(!source||!source.slice(step+1).some(Boolean)){
+   if(all){part=(part+1)%chain.length;source=chain[part]}
+   step=-1
+  }
+  if(source?.some(Boolean)){
+   do{step++}while(!source[step])
+   tone(source[step],false,true);if(!down)shown=source[step]
+   hint=notice||((all?'CHAIN '+(part+1)+'   ·   ':'')+'CHORD '+(step+1)+'   /   1 BAR')
+  }else{
+   // Undo can return to an empty draft. Keep time until it has notes again.
+   step=-1
+   if(!down)shown=null
+   hint='EMPTY   ·   ADD A CHORD'
+  }
+ }
+ const period=60000/+$('tempo').value
+ clearTimeout(flashEnd)
+ $('keys').classList.add('beat-flash')
+ flashEnd=setTimeout(()=>$('keys').classList.remove('beat-flash'),period/3)
+ displayBeat=beat;draw();beat=(beat+1)%4;nextTime+=period;clock=setTimeout(tick,Math.max(0,nextTime-performance.now()))
+}
+function editKey(i){
+ if(i<8){
+  if(!chain[i])return say('EMPTY   ·   W9 ADD')
+  if(rolling){queue=i;return say('CUE '+(i+1)+'   ·   NEXT BAR')}
+  return say(loadPhrase(i))
+ }
+ if(i===8||i===9){
+  if(!slots.some(Boolean))return say('EMPTY   ·   EDIT → BUILD')
+  if(i===8&&chain.length===8)return say('CHAIN FULL')
+  if(i===9&&!chain[pick])return say('SELECT A PHRASE')
+  remember();if(i===8)pick=chain.length;chain[pick]=structuredClone(slots);return say('PHRASE '+(pick+1)+'  ✓')
+ }
+ if(i===10)return removeMove()
+ if(i===11){$('root').focus();if($('root').showPicker)try{$('root').showPicker()}catch{};return say('ROOT   ·   CHOOSE KEY ↑')}
+ if(i===12)return play()
+ if(i===13)return play(true)
+ if(i===14){halt();return say('STOP')}
+ let a=slots.filter(Boolean);if(!a.length)return say('EMPTY')
+ show(a[hearIndex++%a.length]);say('HEAR   ·   '+details(shown).name)
+}
+// W1–W8 audition degrees, W9–W16 audition positions unless a degree is held.
+function press(i,id){
+ sound()
+ if(home){home=false;if(i===4)erase();else say('HOME   ·   W5 DELETE');return}
+ if(editing)return editKey(i)
+ if(i<8){last=chord(i);down={id,i};shown=last;tone(last,true);say('HOLD + W9–16   ·   SEL APPEND')}
+ else if(down)put(i-8,last)
+ else{sel=i-8;shown=slots[sel];if(shown)show(shown);say(shown?'CHORD '+(sel+1)+'   ·   HEAR':'EMPTY   ·   HOLD A DEGREE + W'+(i+1))}
+}
+function release(id){if(down?.id!==id)return;down=null;preview?.();say('SEL APPEND    ·    HOLD + W9–16')}
+function cancel(){down=null;preview?.();home=false}
+function bind(id,fn){$(id).onclick=()=>{sound();fn();draw()}}
+bind('edit',()=>{cancel();editing=!editing;hearIndex=0;hint=editing?'W9 ADD   ·   W14 CHAIN':'HOLD + W9–16   ·   SEL APPEND'})
+bind('sel',()=>{home=false;if(!editing)put(slots.indexOf(null),last);else say('W9 ADD   ·   W10 SET')})
+bind('play',()=>{home=false;if(rolling){halt();say('STOP')}else play()})
+bind('home',()=>{preview?.();down=null;home=!home;hint=home?'W5 DELETE   ·   REC UNDO':'READY'})
+bind('undo',()=>{if(home){home=false;restore()}else say('HOME + REC   ·   UNDO')})
+bind('demo',()=>{remember();cancel();halt();slots=blank();[1,4,0].forEach((d,i)=>slots[i]={d,s:1});sel=0;shown=slots[0];editing=false;last=null;play()})
+bind('clear',()=>{remember();halt();cancel();slots=blank();chain=[];sel=pick=-1;last=shown=null;editing=false;hint='CLEARED   ·   HOME + REC   UNDO'})
+for(let id of ['root','scale','kind','tempo'])$(id).onchange=()=>{cancel();if(id==='kind')last=null;shown=null;$('demo').firstChild.textContent=$('scale').selectedIndex?'iiø – v – i':'ii – V – I';say('READY')}
+buttons.forEach((b,i)=>{
+ b.oncontextmenu=e=>e.preventDefault()
+ b.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);press(i,e.pointerId)}
+ // Only a second key-down writes a position. A release always belongs
+ // to the original key, even if the pointer has moved to another key.
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>release(e.pointerId)
+ b.onclick=e=>{if(!e.detail&&!e.pointerType){press(i,'a11y');release('a11y')}}
+})
+const shortcuts='12345678asdfghjk'
+let tabbed=false
+document.addEventListener('pointerdown',()=>tabbed=false)
+document.addEventListener('keydown',e=>{if(e.key==='Tab')tabbed=true})
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('select,input'))return
+ let k=e.key.toLowerCase(),i=shortcuts.indexOf(k)
+ if(i<0&&k!==' '&&k!=='enter')return
+ if(e.target.matches('button,summary')&&(k===' '||k==='enter')&&e.target.matches(':focus-visible')&&tabbed)return
+ e.preventDefault();if(e.repeat)return
+ if(i>=0)press(i,e.code||k);else $(k===' '?'play':'sel').click()
+})
+document.addEventListener('keyup',e=>release(e.code||e.key.toLowerCase()))
+window.onblur=()=>{cancel();halt();draw()}
+const actions=['Add','Set','Del','Key','Play','Chain','Stop','Hear']
+function draw(){
+ const current=slots,a=editing?chain:current,count=a.filter(Boolean).length,
+ hot=rolling?(editing?(all?part:-1):(all?-1:step)):-1
+ $('mode').textContent=editing?'EDIT':'BUILD';$('tonic').textContent=pitch[$('root').selectedIndex]+($('scale').selectedIndex?' min':' maj')
+ let v=details(shown||chord(0));$('hear').textContent=v.r+' · '+v.name
+ $('meta').textContent=v.notes.map(n=>pitch[n%12]).join('  ·  ')
+ $('status').textContent=(editing?'CHAIN':'CHORDS')+'   '+count+'/8   '+(rolling?(all?'  ▶ CHAIN '+(part+1):'  ▶ LOOP'):'  ■ STOP')
+ $('toast').textContent=hint
+ $('slots').innerHTML=range(8).map(i=>{
+  let p=a[i],c=editing?p?.find(Boolean):p,info=c&&details(c)
+  return '<div class="slot '+(p?'filled ':'')+((editing?pick:sel)===i?'sel ':'')+(hot===i?'on ':'')+(editing&&queue===i?'queued':'')+'"><small>W'+(i+(editing?1:9))+'</small><span>'+(c?(editing?p.filter(Boolean).length+'×':info.r):'·')+'</span><b>'+(c?info.name:'–')+'</b></div>'
+ }).join('')
+ document.querySelectorAll('.beat i').forEach((el,i)=>el.classList.toggle('lit',rolling&&i===displayBeat))
+ $('play').classList.toggle('active',rolling);$('play').textContent=rolling?'■ STOP':'▶ PLAY'
+ $('home').classList.toggle('active',home);$('edit').classList.toggle('active',editing);$('edit').lastElementChild.textContent=editing?'Build':'Harmony'
+ $('sel').disabled=editing;$('sel').style.opacity=editing?'.45':'1'
+ $('left').textContent=editing?'W1–8   /   PHRASES':'W1–8   /   DEGREES'
+ $('right').textContent=editing?'W9–16   /   ACTIONS':'W9–16   /   CHORDS'
+ buttons.forEach((b,i)=>{
+  let left=i<8,j=left?i:i-8,c=editing?(left?chain[j]?.find(Boolean):null):left?chord(i):current[j],v=c&&details(c)
+  b.className='key'+(!editing&&left&&(i===0||i===7)?' root':'')+(c&&editing===left?' used':'')+(down?.i===i||home&&i===4?' held':'')+(hot===j&&editing===left?' sounding':'')+(down&&!left&&!slots[j]?' pulse':'')
+  const cued=editing&&queue===i
+  b.classList.toggle('queued',cued)
+  b.children[1].textContent=home&&i===4?'Del':editing&&!left?actions[j]:v?(editing?v.name:left?v.r:v.name):'–'
+  b.children[2].textContent=home&&i===4?'×':editing?(left?'P'+(i+1):'·'):left?v.name:v?v.r:'·'
+  b.setAttribute('aria-label','W'+(i+1)+' '+b.children[1].textContent+' '+b.children[2].textContent+(cued?' · Next bar':''))
+ })
+ if($('hints').dataset.state===String(editing))return
+ $('hints').dataset.state=String(editing)
+ const help=editing?[['Folge sichern','W9 hängt die Folge an die Kette. W10 ersetzt die gewählte Folge.'],['Kette hören','W14 startet die Kette. W1–W8 rufen eine Folge zum nächsten Takt auf.'],['Weiterbauen','EDIT bringt dich zurück. Mit HOME und dann REC machst du Änderungen rückgängig.']]:[['Anhören','Tippe W2, W5, W1. Jede Taste spielt einen Akkord. Die Folge bleibt unverändert.'],['Eintragen','W2 halten und W9 tippen. Am Rechner 2 halten und A drücken. Nur mit Maus erst W2, dann SEL anklicken.'],['Abspielen','PLAY wiederholt deine Folge. Zum Löschen Position wählen, dann HOME und W5.']]
+ $('hints').innerHTML=help.map(([h,p],i)=>'<div><b><em>0'+(i+1)+'</em>'+h+'</b><p>'+p+'</p></div>').join('')
+}
+draw()
+</script></body></html>

@@ -1,0 +1,61 @@
+# Physical keys, matrix-only routing, both type sizes and release after a drop.
+wait 350
+projnew
+bpm 120
+scenedef 1 1 1 1 1 1 1 1 1
+scenedef 2 2 1 1 1 1 1 1 1
+tap FX
+turn SELECT 3
+turn PRESET 1
+wait 400
+shot idle.png
+key 7 down
+key 18 down
+wait 100
+shot pair.png
+expect punch_drum 16
+expect punch_mel 8
+key 7 up
+key 18 up
+key 25 down
+wait 100
+shot route.png
+turn PRESET 1
+wait 100
+shot late.png
+turn PRESET 7
+wait 100
+shot native.png
+turn PRESET 1
+tapkey 18
+tapkey 18
+wait 100
+shot only.png
+turn PRESET -1
+wait 100
+shot suppressed.png
+turn PRESET 1
+key 25 up
+key 18 down
+wait 100
+expect punch_mel 0
+shot hidden.png
+key 18 up
+large 1
+wait 150
+shot big.png
+key 25 down
+wait 100
+shot bigroute.png
+key 25 up
+tap PLAY
+wait 200
+tapkey 26
+wait 100
+expect dropready 1
+shot count.png
+wait 600
+shot later.png
+wait 1250
+expect scene 2
+expect dropready 0

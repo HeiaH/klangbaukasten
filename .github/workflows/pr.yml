@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: MPL-2.0
+# SHROOM's checks for every pull request into shroom-next: the firmware built as a release (standard and m-card,
+# with the same toolchain, SDK and fonts as release.yml), each against the memory budget (tools/shroom_budget.json),
+# then the host tests (tests/run_tests.sh) and the card tests. Nothing is signed, attested or published here:
+# release.yml does that on pushes to shroom-next and on v* tags.
+name: PR checks
+
+on:
+  pull_request:
+    branches: ['shroom-next']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PR_VERSION: 0.0.0-pr        # (a release build without diagnostics, as on the FM-1; never flashed from here)
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2
+        with:
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5.6.0
+        with:
+          python-version: '3.12'
+
+      - name: Python packages and the fonts' shaping (as release.yml)
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet Pillow numpy soxr
+          sudo apt-get install -y -qq libfribidi0 mtools
+          python3 -c "from PIL import features; assert features.check('raqm'), 'Pillow without raqm'"
+
+      - name: JieLi Linux toolchain (pkgman.jieliapp.com, as zvenson/fm1-build)
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.jieli
+          curl -fL --retry 3 https://pkgman.jieliapp.com/s/linux-toolchain | tar -xJ -C ~/.jieli
+          TC="$(ls -d ~/.jieli/jieli-linux-toolchains-* | sort | tail -1)"
+          ln -sfn "$(basename "$TC")" ~/.jieli/toolchain
+          echo "JIELI_TOOLCHAIN=$HOME/.jieli/toolchain" >> "$GITHUB_ENV"
+
+      - name: JieLi AC79 SDK (gitee.com, the tag and commit release.yml checks)
+        run: |
+          set -euo pipefail
+          for i in 1 2 3; do
+            git clone -q --depth 1 --branch AC79NN_SDK_V1.2.1_2023-12-13 \
+                https://gitee.com/Jieli-Tech/fw-AC79_AIoT_SDK.git ~/fw-AC79_AIoT_SDK && break
+            rm -rf ~/fw-AC79_AIoT_SDK
+            sleep 20
+          done
+          test "$(git -C ~/fw-AC79_AIoT_SDK rev-parse HEAD)" = d179b4484759423312073f5fbb232501aa491047
+          echo "AC79_SDK=$HOME/fw-AC79_AIoT_SDK" >> "$GITHUB_ENV"
+
+      - name: pi32v2 LLVM (the version and sum release.yml pins)
+        run: |
+          set -euo pipefail
+          TC_VER=$(sed -n 's/^ *TC_VER=//p' .github/workflows/release.yml | head -1)
+          SUM=$(grep -o '[0-9a-f]\{64\}  \$RUNNER_TEMP/\$TC_TAR' .github/workflows/release.yml | cut -c1-64)
+          test -n "$TC_VER" && test -n "$SUM"
+          TC_TAR=pi32v2-llvm-$TC_VER-linux-x64.tar.xz
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$TC_TAR" \
+            "https://github.com/jvitkauskas/pi32v2-llvm/releases/download/pi32v2-$TC_VER/$TC_TAR"
+          echo "$SUM  $RUNNER_TEMP/$TC_TAR" | sha256sum -c -
+          mkdir -p "$HOME/.pi32v2-llvm"
+          tar -xJf "$RUNNER_TEMP/$TC_TAR" -C "$HOME/.pi32v2-llvm"
+          ln -sfn "pi32v2-llvm-$TC_VER-linux-x64" "$HOME/.pi32v2-llvm/current"
+          "$HOME/.pi32v2-llvm/current/bin/clang" --version | head -1
+
+      - name: Version and package identity (SHROOM_VERSION, docs/SHROOM-BUILDS.md)
+        run: |
+          python3 tools/shroom_version.py check
+          python3 tests/host/shroom_build_test.py
+
+      - name: Install pinned UPKR for both device builds
+        run: |
+          sh tools/install_upkr.sh "$RUNNER_TEMP/upkr"
+          echo "UPKR=$RUNNER_TEMP/upkr/bin/upkr" >> "$GITHUB_ENV"
+
+      - name: Firmware, m-card, and its memory budget
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          ./build.sh --card --release "$PR_VERSION"
+          sh base/tests/boot_pack_test.sh "$PWD/app/build"
+
+      - name: Firmware, standard, and its memory budget
+        run: |
+          set -euo pipefail
+          ./build.sh --release "$PR_VERSION"
+          sh base/tests/boot_pack_test.sh "$PWD/app/build"
+          cp "app/build/loom-$PR_VERSION.fwsc" app/build/loom.fwsc   # (the update-path test flashes this one)
+
+      - name: Host tests
+        run: sh tests/run_tests.sh
+
+      - name: Card tests
+        run: sh tests/card/run.sh

@@ -1,0 +1,39 @@
+# The Conductor Steps header shows the selected instrument's routing
+# and refreshes on live root changes while transport keeps running.
+wait 300
+turn ALGO 1
+expect trk 2
+knob 2 brain 1
+spin ALGO 7
+expect trk 9
+tap SEQ
+tap SEQ
+expect keysmode 1
+expect braindegree 0
+pat 9 1 32 1
+step 9 1 1 60 100
+step 9 1 17 67 100
+tap PLAY
+wait 300
+shot conductor-seq-tonic.png
+wait 2000
+expect bar 2
+expect braindegree 4
+shot conductor-seq-dominant.png
+key 16 down
+wait 25
+key 16 up
+wait 125
+expect braindegree 5
+shot conductor-seq-live.png
+tap PLAY
+expect playing 0
+large 1
+wait 60
+shot conductor-seq-large.png
+knob 2 brain 2
+wait 60
+shot conductor-seq-transpose.png
+knob 9 e1 2
+wait 60
+shot conductor-seq-source.png

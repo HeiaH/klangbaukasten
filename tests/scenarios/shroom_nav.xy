@@ -1,0 +1,83 @@
+# The route in the guide. The host numbers white keys from zero.
+wait 380
+projnew
+turn ALGO 2
+expect trk 3
+knob 3 cut 60
+tap ENV
+turn SELECT 1
+expect page Filter
+turn K1 1
+expect par3.cut 61
+wait 1300
+shot nav_filter.png
+
+# One hand: latch, find Harmony with SELECT, then hit W2.
+press HOME
+wait 400
+shot nav_hold.png
+wait 300
+release HOME
+expect homemap 1
+expect homefocus 0
+turn SELECT -3
+expect homefocus 9
+expect page Filter
+wait 120
+shot nav_map.png
+tapkey w1
+expect homemap 0
+expect homedepth 1
+expect trk 9
+expect page Harmony
+expect hmove 0
+wait 1300
+shot nav_harmony.png
+expect hbuild 1
+# K2 browses library moves on the classic EDIT side of Harmony.
+tap EDIT
+expect hbuild 0
+turn K2 1
+expect hmove 1
+wait 1300
+shot nav_move.png
+
+# Shortcut before the map appears. Releasing HOME first must work, too.
+press HOME
+key w2 down
+release HOME
+key w2 up
+expect page Band
+expect homedepth 2
+expect hbtrack 0
+wait 1300
+shot nav_band.png
+turn K1 1
+expect hbtrack 2
+wait 1300
+shot nav_bass.png
+
+# W1 retraces the route. The edits stay, including the unsaved Harmony draft.
+press HOME
+tapkey w0
+release HOME
+expect page Harmony
+expect homedepth 1
+expect hmove 1
+expect hslots 0
+press HOME
+tapkey w0
+release HOME
+expect homedepth 0
+expect trk 3
+expect page Filter
+expect hbtrack 2
+expect par3.cut 61
+wait 1300
+shot nav_back.png
+turn K1 1
+expect par3.cut 62
+expect nsteps 3 0
+expect playing 0
+expect wireons 0
+expect tkmiss 0

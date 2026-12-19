@@ -1,0 +1,28 @@
+# The mixer shortcut must suppress live input in both the prediction and dispatch paths.
+wait 300
+projnew
+tap SEQ
+tap SEQ
+expect seqlive 1
+press GLO
+wait 300
+tapkey b2
+expect amute 4
+expect mute 0
+expect drumhits 0
+release GLO
+expect seqlive 1
+expect page Steps
+tapkey b2
+expect drumhits 1
+turn ALGO 1
+wait 600
+press GLO
+tapkey b2
+release GLO
+expect amute 0
+expect mute 0
+expect seqlive 1
+expect keysheld 0
+tap SEQ
+expect seqlive 0

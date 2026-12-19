@@ -1,0 +1,28 @@
+# A slice key addresses a sample. AUTO must be explicit, then select D4 rather than the C4 trigger.
+wait 300
+samples build/gen/cuts_bank.bin
+projnew
+spin ALGO 2
+param 3 0 7
+param 3 1 17
+param 3 2 4
+param 3 4 127
+knob 3 player 2
+expect grip 0
+tap ARP
+expect page Players
+turn K4 1
+expect grip 3
+brainkey 62 on
+wait 40
+brainkey 62 off
+wait 40
+tap EDIT
+turn SELECT 1
+expect page Slices
+key 7 down
+wait 200
+expect sel 5
+key 7 up
+wait 350
+expect keysheld 0

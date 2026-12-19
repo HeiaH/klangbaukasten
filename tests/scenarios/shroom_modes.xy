@@ -1,0 +1,58 @@
+# A fresh project starts with a drum kit and melodic T2.
+wait 300
+projnew
+preset 2 dusty_pad knit
+knob 2 vmode poly
+tap SEQ
+turn K2 16
+turn SELECT 1
+expect page Feel
+turn ALGO 1
+turn SELECT -1
+expect page Steps
+turn ALGO -1
+expect page Feel
+tap SEQ
+tap SEQ
+expect seqlive 1
+tap OCT+
+expect bar 2
+expect keyoct 0
+key w3 down
+wait 60
+leds
+turn ALGO 1
+expect seqlive 1
+key w3 up
+wait 100
+expect keysheld 0
+tap OCT+
+expect keyoct 1
+expect bar 1
+key 0 down
+key 4 down
+key 7 down
+wait 60
+leds
+expect voices 3
+meter 500
+tap OCT-
+expect keyoct 0
+turn ALGO -1
+key 0 up
+key 4 up
+key 7 up
+wait 100
+expect keysheld 0
+expect bar 2
+expect seqlive 1
+tap EDIT
+expect seqlive 0
+tap SEQ
+tap PLAY
+tap SEQ
+expect seqlive 0
+tap PLAY
+meter 500
+wait 5000
+expect voices 0

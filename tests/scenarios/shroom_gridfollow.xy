@@ -1,0 +1,35 @@
+# Drum editor and live pads both keep the overview. OCT pins the displayed bar.
+wait 300
+pat 1 1 32
+hits 1 1 1 x...x...x...x... x...x...x...x...
+hits 1 1 2 ....x.......x... ....x.......x...
+hits 1 1 3 ..x...x...x...x. ..x...x...x...x.
+bpm 120
+tap SEQ
+expect seqlive 0
+tapkey b1
+tapkey w0
+wait 200
+expect smask 1 1 3
+shot grid-editor.png
+wait 500
+tap SEQ
+tap SEQ
+expect seqlive 1
+tap PLAY
+wait 220
+tap OCT+
+wait 100
+expect bar 2
+press OCT-
+press OCT+
+release OCT+
+release OCT-
+wait 100
+expect bar 1
+wait 1750
+expect bar 2
+tap PLAY
+tap SEQ
+expect seqlive 0
+expect smask 1 1 3

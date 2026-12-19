@@ -1,0 +1,36 @@
+# C major, manual COND Am. Follow would transpose the C a second time.
+wait 380
+projnew
+track 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+knob 3 brain 1
+tap ARP
+turn K1 2
+expect grip 3
+notes 9 1 1 1 100 A4 C5 E5
+notes 3 1 1 8 100 C4
+scenedef 1 1 1 1 1 1 1 1 1 1
+scenedef 2 1 1 1 1 1 1 1 1 2
+wait 400
+tap PLAY
+wait 250
+expect grippcs 529
+expect tartanpcs 529
+expect held3 3
+expect sounding 60
+track 9
+tap EDIT
+wait 300
+shot cond.png
+tap PLAY
+track 5
+knob 5 brain 0
+tap EDIT
+expect grip 0
+key 8 down
+wait 90
+expect sounding 61
+key 8 up
+wait 200
+expect keysheld 0

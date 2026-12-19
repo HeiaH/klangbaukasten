@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHROOM · Bass &amp; Beats</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c100f;--tile:#161d1b;--line:#36423e;--muted:#aec1b9;--a:#9beec0;--blue:#8fd7ff;--orange:#ff904b;--yellow:#ffcf47}
+body{margin:0;background:var(--bg);color:#f3f6eb;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1020px,94%);margin:auto;padding:23px 0 42px}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,.go{border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:var(--tile);border:1px solid var(--line);font-size:15px;font-weight:650;padding:8px 15px;text-decoration:none}
+button[aria-pressed=true],.go{background:var(--a);border-color:var(--a);color:#102218}
+button:hover,a:hover{border-color:white;filter:brightness(1.13)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+header,nav,.row,.pills,footer,.transport,.logo{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,footer,.transport{justify-content:space-between}
+header{margin-bottom:26px}
+.logo{font-size:21px;font-weight:900;letter-spacing:.05em}
+.logo svg{color:var(--a);width:32px}
+.beads{margin-left:7px;display:inline-block;width:8px;height:8px;background:var(--blue);border-radius:50%;box-shadow:13px 0 var(--a),26px 0 var(--yellow),39px 0 var(--orange)}
+nav{gap:4px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+nav button{background:transparent;border-color:transparent;color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--a);background:#193329;border-color:#315c48}
+small,.eyebrow,.metric,figcaption,footer,output{font:600 13px/1.45 ui-monospace,monospace;color:var(--muted)}
+.eyebrow{letter-spacing:.1em;color:var(--a);text-transform:uppercase;margin-top:27px}
+h1{font-size:clamp(29px,4vw,47px);line-height:1.04;letter-spacing:-.043em;font-weight:760;margin:10px 0 15px}
+p{margin:8px 0 16px;max-width:72ch;color:#cfddd6}
+b,strong{color:#f6faf3}
+[data-pane][hidden]{display:none}
+.desk{display:grid;grid-template-columns:270px minmax(0,1fr);margin:24px 0;gap:clamp(20px,4vw,46px);align-items:center}
+figure{margin:0;text-align:center;min-width:0}
+figure img{display:block;width:min(100%,264px);margin:auto;border:11px solid #020504;outline:1px solid #39413e;border-radius:20px;box-shadow:0 6px 12px #0005;image-rendering:pixelated}
+figcaption{margin-top:10px}
+.voices{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 18px}
+.voices button{padding:10px 2px;display:flex;flex-direction:column;gap:3px;line-height:1.2}
+.voices button span{font:12px ui-monospace,monospace;opacity:.85}
+.transport{margin-bottom:10px}
+#run{font-size:17px;min-width:136px;justify-content:flex-start;background:var(--blue);color:#071414;border:0}
+#run[aria-pressed=true]{background:var(--orange)}
+#bars{display:grid;gap:11px}
+.lane{display:grid;grid-template-columns:repeat(16,1fr);height:46px;gap:3px}
+.cell{background:#1c2826;position:relative;border-radius:4px}
+.cell:nth-child(4n+1){background:#2c3c39}
+.cell i{display:block;position:absolute;left:2px;right:2px;height:7px;border-radius:2px;background:var(--a)}
+.cell.tie i{background:var(--yellow)}
+.cell.next i{background:var(--orange)}
+.cell.cursor{outline:2px solid #fff;outline-offset:0;background:#3c5851}
+.barcount{font:12px/1.8 ui-monospace,monospace;display:grid;grid-template-columns:repeat(4,1fr);color:var(--muted)}
+#detail{font-size:15px;margin-bottom:0}
+.tip{border-left:3px solid var(--a);padding:4px 0 4px 18px;margin:22px 0;color:#d9e3dd}
+.tip em{font-style:normal;color:var(--yellow)}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:650px;margin:26px auto}
+#compare img{width:min(100%,264px)}
+#keys{height:94px;position:relative;margin:20px 0 9px}
+.white,.black{border:1px solid #46544e;border-radius:4px;position:absolute;background:#202927;display:grid;align-content:end;justify-content:center;color:#b9c9c4;font:600 clamp(9px,1.3vw,13px) ui-monospace,monospace;padding-bottom:6px}
+.white{height:100%;width:calc(6.25% - 2px)}
+.black{width:3.85%;height:49%;background:#070b0a;border:2px solid #0c100f}
+.white.lit,.black.lit{background:#69542b;color:#fff4d8}
+.white.strong,.black.strong{background:var(--yellow);color:#130e03}
+.black.strong{box-shadow:0 0 6px #ffcf47}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#hint{font-size:15px;min-height:3em}
+#lightnote{display:block;font:14px/1.45 system-ui,sans-serif}
+#seqmode button:nth-child(1)[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+#seqmode button:nth-child(2)[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+footer{border-top:1px solid var(--line);margin-top:25px;padding-top:18px;font-size:13px}
+footer a{color:var(--a)}
+@media(max-width:740px){main{width:91%}.desk{grid-template-columns:1fr;gap:16px;margin-top:20px}.desk>figure img{width:216px}.desk>figure{order:2}.voices{display:flex;flex-wrap:wrap}.voices button{flex:1 0 76px;font-size:14px}.metric{font-size:12px}nav button{font-size:14px;padding:8px 9px}#compare{gap:10px}#compare img{border-width:5px;border-radius:12px}header{margin-bottom:13px}.go{font-size:14px;padding:8px 10px}.lane{gap:2px;height:40px}.cell i{left:1px;right:1px}.pills button{padding:8px 10px}#keys{height:74px}.logo{font-size:18px}.logo svg{width:25px}.beads{margin-left:2px}}
+</style>
+<main>
+<header>
+<div class="logo"><svg viewBox="0 0 40 38" aria-hidden="true"><path fill="currentColor" d="M2 19Q3 3 20 2Q37 3 38 19Q37 23 25 22L28 32Q28 36 20 36T12 32L15 22Q3 23 2 19"/><g fill="#0c100f"><circle cx="11" cy="14" r="3"/><circle cx="21" cy="8" r="3"/><circle cx="30" cy="15" r="2"/><path d="M16 20h8l-1 4h-6Z"/></g></svg>SHROOM<i class="beads"></i></div>
+<a class="go" href="emu.html">SEQ ausprobieren <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+</header>
+<nav aria-label="Ansicht"><button data-tab="bass">T2 · Bass</button><button data-tab="drums">T1 · Drums</button><button data-tab="seq">SEQ · Tastenlicht</button></nav>
+<section data-pane="bass">
+<div class="eyebrow">01 / Hörprobe · FM-1 · 0.4.28</div>
+<h1>Eine Basslinie. Fünf Klänge.</h1>
+<p>Starte die zwei Takte und wechsle beim Hören den Sound. Die Noten laufen an derselben Stelle weiter.</p>
+<div class="desk">
+<figure><img id="voicepic" src="acid_line.png" alt="Engine auf T2"><figcaption id="caption">T2 · EDIT</figcaption></figure>
+<div>
+<div class="transport"><button type="button" id="run" aria-pressed="false">▶ Abspielen</button><span class="metric">120 BPM · 4/4 · 32 STEPS</span></div>
+<div id="bars" aria-label="Zwei Takte Bass mit Überlappungen bei 11 und 25"></div>
+<div class="voices" id="voices" role="group" aria-label="Bassklang"></div>
+<p id="detail" aria-live="polite"></p>
+</div>
+</div>
+<p class="tip">Hör auf die Sprünge von <em>11</em> nach <em>13</em> und von <em>25</em> nach <em>26</em>. Hier überlappen sich die Noten. Bei Acid gleiten sie ineinander. Vergleiche das mit dem kurzen Anschlag von Upright.</p>
+<p><strong>Am FM-1 ausprobieren</strong> · T2 mit ALGO wählen. Eigene Klangänderungen zuerst sichern. EDIT → SEL → mit SELECT zu PRESET. Mit ALGO den Namen suchen und mit SEL übernehmen. Der PRESETS-Regler allein bleibt in der aktuellen Engine.</p>
+<small>Fünf Werksklänge aus dem SHROOM-Simulator, mit denselben 15 MIDI-Noten und angeglichener Lautheit. Die Klangwahl hier verändert kein Projekt.</small>
+</section>
+<section data-pane="drums" hidden>
+<div class="eyebrow">02 / T1 · Anzeige im Vergleich</div>
+<h1>Wo sitzt die Kick?</h1>
+<p>Oben zeigen elf Symbole die schwarzen Tasten. Im Raster darunter liest du die Schläge von links nach rechts. Die ausgewählte Kick liegt auf 1, 5, 9 und 13.</p>
+<div class="pills" id="kits"></div>
+<div id="compare"><figure><img id="before" alt="Aktuelle Drum-Anzeige"><figcaption>0.4.28 · Heute</figcaption></figure><figure><img id="after" alt="Drum-Anzeige im Entwurf"><figcaption>Entwurf · SEQ-Probe</figcaption></figure></div>
+<p class="tip" id="kitcopy" aria-live="polite"></p>
+<a class="go" href="emu.html">T1 im Emulator spielen <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+</section>
+<section data-pane="seq" hidden>
+<div class="eyebrow">03 / Entwurf · T2 · Keine Installation</div>
+<h1>Was passiert beim nächsten Tastendruck?</h1>
+<p>Im Versuch ändert SELECT die Seite. SEQ wechselt die Aufgabe der Tasten. Die Bilder stammen aus dem Firmware-Simulator. Die Helligkeit unten ist schematisch.</p>
+<div class="desk">
+<figure><img id="modepic" alt="T2 im Versuchsaufbau"><figcaption id="modecap"></figcaption></figure>
+<div>
+<div class="pills" id="seqmode"></div>
+<div id="keys" role="img"></div>
+<output id="lightnote"></output>
+<div id="scale" class="btns" aria-label="Beispiel für das Skalenlicht"></div>
+<p id="hint"></p>
+</div></div>
+<p class="tip"><strong>Im Versuch</strong> · Auf T2 in Steps oder Feel SEQ einmal für PLAY ↔ WRITE, zweimal für LIVE KEYS. Aus LIVE KEYS einmal zurück. SEQ halten für die Hilfe und die gewohnten Kombinationen. Aus einer anderen Sektion öffnet ein Tipp zuerst den Sequencer.</p>
+<p><strong>Auf deinem Gerät mit 0.4.28</strong> · In Steps weiterhin SEQ bis zum Farbwechsel halten. Auf Feel können weiße Tasten bereits Steps setzen. Vor dem Spielen kurz den blauen PLAY-Hinweis prüfen.</p>
+<a class="go" href="emu.html">SEQ im Emulator testen <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3H13V12" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+</section>
+<footer><span>SHROOM NEXT · Bedienprobe</span><a href="https://heiah.github.io/HeiaH-Shroom/install/0.4.28/wegweiser.html">Anleitung 0.4.28</a><a href="https://heiah.github.io/HeiaH-Shroom/install/0.4.28/">Installer 0.4.28</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const voices=[
+ ['acid_line','Acid Line','Acid','Resonanz und Slides. Hör besonders auf die kurze Bewegung auf der Drei des zweiten Takts.'],
+ ['round_sub','Round Sub','Knit','Runder Tiefbass. Auf Kopfhörern hörst du den Grundton deutlicher als auf kleinen Lautsprechern.'],
+ ['dx_bass','DX Bass','Rayon','FM-Bass. Achte auf den Anschlag im Vergleich zu Round Sub.'],
+ ['reese','Reese','Knit','Drei Sägezähne. Hör auf die Bewegung innerhalb der langen Noten.'],
+ ['upright','Upright','Sample','Gezupfter Kontrabass aus der Werksbank. Am Gerät hängt der Klang von der geladenen Samplebank ab.']
+]
+const pattern={1:36,4:36,7:43,10:34,11:36,13:39,15:31,17:36,20:36,23:43,25:46,26:48,28:43,29:39,31:34}
+const cells=[]
+for(let bar=0;bar<2;bar++){
+ const line=document.createElement('div')
+ line.innerHTML='<div class="barcount"><span>Takt '+(bar+1)+'</span><span>2</span><span>3</span><span>4</span></div><div class="lane"></div>'
+ for(let i=1;i<=16;i++){
+  const n=bar*16+i, key=document.createElement('div')
+  key.className='cell'+([11,25].includes(n)?' tie':[13,26].includes(n)?' next':'')
+  key.title='Step '+n
+  if(pattern[n])key.innerHTML='<i style="bottom:'+(9+3.8*(pattern[n]-31))+'%"></i>'
+  line.lastChild.append(key);cells.push(key)
+ }
+ $('bars').append(line)
+}
+function group(id,labels,choose){
+ const root=$(id)
+ const controls=labels.map((label,i)=>{
+   const b=document.createElement('button');b.innerHTML=label
+   b.addEventListener('click',()=>set(i))
+   root.append(b);return b
+ })
+ function set(index){
+   controls.forEach((b,j)=>b.setAttribute('aria-pressed',j===index))
+   choose(index)
+ }
+ set(0)
+ return set
+}
+let ctx,track=0,sources=[],startTime=0,frame,cache,playing=false,previous=-1
+function highlight(){
+ const pos=Math.floor(Math.max(0,ctx.currentTime-startTime)*8)%32
+ if(pos!==previous){cells[previous]?.classList.remove('cursor');cells[pos].classList.add('cursor');previous=pos}
+ frame=requestAnimationFrame(highlight)
+}
+function mix(){
+ if(!playing)return
+ sources.forEach(({gain},i)=>gain.gain.setTargetAtTime(i===track?1:0,ctx.currentTime,.009))
+}
+group('voices',voices.map(v=>v[1]+'<span>'+v[2]+'</span>'),index=>{
+ track=index
+ const [name,label,engine,info]=voices[index]
+ $('voicepic').src=name+'.png'
+ $('voicepic').alt='FM-1 · T2 · '+label
+ $('caption').textContent=engine+' / '+label
+ $('detail').textContent=info
+ mix()
+})
+function stop(){
+ playing=false;cancelAnimationFrame(frame)
+ for(const {node,gain} of sources){
+   gain.gain.setTargetAtTime(0,ctx.currentTime,.01)
+   node.stop(ctx.currentTime+.06)
+ }
+ sources=[]
+ cells[previous]?.classList.remove('cursor');previous=-1
+ $('run').textContent='▶ Abspielen';$('run').setAttribute('aria-pressed','false')
+}
+$('run').onclick=async()=>{
+ if(playing){stop();return}
+ const btn=$('run');btn.disabled=true;btn.textContent='Lädt …'
+ try{
+  ctx ||= new AudioContext()
+  await ctx.resume()
+  cache ||= Promise.all(voices.map(async ([name])=>{
+    const response=await fetch(name+'.mp3')
+    if(!response.ok)throw Error('Audio')
+    return ctx.decodeAudioData(await response.arrayBuffer())
+  }))
+  const buffers=await cache
+  if($('run').closest('section').hidden || document.hidden){stop();return}
+  startTime=ctx.currentTime+.04
+  sources=buffers.map((buffer,i)=>{
+   const node=ctx.createBufferSource(), gain=ctx.createGain()
+   node.buffer=buffer;node.loop=true;node.loopEnd=4
+   gain.gain.value=track===i?1:0
+   node.connect(gain);gain.connect(ctx.destination)
+   node.start(startTime)
+   return {node,gain}
+  })
+  playing=true;btn.textContent='■ Stopp';btn.setAttribute('aria-pressed','true');highlight()
+ }catch(err){
+  cache=null;stop();$('detail').textContent='Audio konnte nicht geladen werden. Öffne die Online-Version in Chrome und tippe erneut auf Abspielen.'
+ }finally{btn.disabled=false}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
+window.addEventListener('pagehide',stop)
+const kits=[
+ ['duo','2 Klänge','In STEPS zeigen die Punkte unten dieselben Kick-Schläge wie die obere Zeile. Im Entwurf bekommen Kick und Snare den Platz.'],
+ ['trio','3 Klänge','Die dritte Zeile bringt die Hi-Hat dazu. In 0.4.28 verschwindet jetzt die untere Tastatur. Alle Schläge bleiben erhalten.'],
+ ['full','11 Klänge','Hier sind alle elf Kit-Plätze belegt. Auch ein Klang, der erst in einem späteren Takt spielt, behält seine Zeile.'],
+ ['pods','Live Pads','In LIVE PADS spielt Weiß Klänge. W1 bis W11 folgen den elf Symbolen. W12 bis W16 wiederholen die ersten fünf. Hier hilft die Zuordnung und bleibt sichtbar, solange Platz ist.']
+]
+group('kits',kits.map(x=>x[1]),i=>{
+ const [key,title,copy]=kits[i]
+ $('before').src='old-'+key+'.png';$('after').src='try-'+key+'.png'
+ $('kitcopy').textContent=copy
+})
+let mode=0,root=0
+function lights(){
+ const write=mode===1, board=$('keys'), labels=['PLAY','WRITE','Feel · PLAY','LIVE KEYS']
+ board.replaceChildren()
+ const scale=[0,2,4,5,7,9,11]
+ let whites=0
+ for(let k=0;k<27;k++){
+  const pc=(k+5)%12,white=scale.includes(pc),key=document.createElement('div')
+  const strength=write?(white&&pattern[whites+1]?2:0):(pc===root?2:scale.includes((pc-root+12)%12)?1:0)
+  key.className=(white?'white':'black')+(strength===2?' strong':strength===1?' lit':'')
+  key.style.left=(whites*6.25-(white?0:1.98))+'%'
+  key.style.zIndex=white?0:1
+  if(white){whites++;key.textContent=write?whites:pc===root?'W'+whites:''}
+  board.append(key)
+ }
+ const message=write?'Die hellen Tasten zeigen die gesetzten Steps im ersten Takt. Der Skalenhinweis ist aus.':root?'D-Dur · W6 und W13 sind die beiden D. Jetzt gehören auch F♯ und C♯ zur Skala.':'C-Dur · W5 und W12 sind die beiden C. Bei OCT 0 sind das C4 und C5. Auch dunkle Tasten spielen.'
+ board.setAttribute('aria-label',message)
+ $('lightnote').textContent=message
+ $('modepic').src='try-'+[root?'playd':'play','write','feel','roll'][mode]+'.png'
+ $('modecap').textContent='T2 · '+labels[mode]
+ $('hint').textContent=[
+ 'Die blaue Klaviatur bedeutet, dass du mit beiden Händen spielen kannst. Bei REC aus bleibt das Pattern erhalten.',
+ 'Der orange Stift bedeutet, dass Weiß Steps setzt oder löscht. Nur in einem Übungsprojekt ausprobieren.',
+ 'SELECT hat die Regler gewechselt. Im Versuch kannst du hier weiter spielen. Auf 0.4.28 würde Weiß jetzt Steps bearbeiten.',
+ 'Für diese tiefe Basslinie ist der sichtbare Bereich im Bild um zwei Oktaven abgesenkt. Die Grundtöne liegen weiter auf W5 und W12.'
+ ][mode]
+ $('scale').style.display=mode===0?'flex':'none'
+}
+const chooseRoot=group('scale',['C-Dur','D-Dur'],i=>{root=i*2;lights()})
+group('seqmode',['Play','Write','Feel','Piano Roll'],i=>{mode=i;chooseRoot(0)})
+function showTab(){
+ const tab=['seq','drums','bass'].includes(location.hash.slice(1))?location.hash.slice(1):'bass'
+ if(tab!=='bass')stop()
+ document.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==tab)
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab))
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>location.hash=b.dataset.tab)
+window.addEventListener('hashchange',showTab);showTab()
+</script>
+</html>

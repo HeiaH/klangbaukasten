@@ -1,0 +1,44 @@
+wait 380
+projnew
+press HOME
+tap SEL
+release HOME
+turn SELECT -1
+turn K4 -1
+tapkey w12
+wait 100
+expect hmode 1
+tap FX
+turn SELECT 3
+expect page Throws
+key 25 down
+turn PRESET -1
+turn K1 1
+turn K2 -1
+turn K2 -1
+turn K3 100
+wait 60
+shot tension.png
+turn PRESET -1
+tapkey w0
+tapkey w0
+turn K2 -1
+turn K3 100
+wait 60
+shot resolve.png
+key 25 up
+turn K1 100
+wait 390
+expect htension 100
+expect hroot 7
+expect hshape 6
+tapkey w0
+wait 60
+expect hresolve 1
+
+wait 1950
+expect hresolve 0
+expect hroot 0
+expect hshape 0
+tap PLAY
+expect hmode 0

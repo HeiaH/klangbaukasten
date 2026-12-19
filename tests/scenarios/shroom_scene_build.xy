@@ -1,0 +1,161 @@
+# Builder writes to the current scene without touching COND's shared pattern
+# or appending a move to the library chain. Physical W1 = host w0.
+wait 380
+projnew
+projsave 1
+expect dirty 0
+wait 60
+expect saveled 0
+press HOME
+tapkey w1
+release HOME
+wait 300
+expect hdraft 0
+expect hslots 0
+expect dirty 0
+wait 60
+expect saveled 0
+tapkey w1
+tapkey w8
+expect dirty 0
+wait 60
+expect saveled 0
+key w1 down
+tapkey w8
+key w1 up
+expect dirty 1
+wait 60
+expect saveled 1
+key w4 down
+tapkey w9
+key w4 up
+tapkey w0
+tap SEL
+expect hdraft 338
+expect hslots 0
+turn SELECT -1
+expect page Band
+turn K1 1
+expect hbtrack 2
+tap HOME
+expect page Arrange
+tapkey w1
+wait 200
+expect scene 2
+press HOME
+tapkey w1
+release HOME
+expect hdraft 338
+key w5 down
+tapkey w8
+key w5 up
+expect hdraft 342
+tap HOME
+expect page Arrange
+tapkey w0
+wait 200
+expect scene 1
+tap PLAY
+wait 100
+expect hroot 2
+expect hbass 38
+expect hnotes 1
+tapkey w1
+wait 450
+expect scene 1
+wait 1600
+expect scene 2
+expect hroot 9
+expect hbass 45
+tap PLAY
+wait 150
+projsave 1
+projnew
+projload 1
+wait 500
+scene 2
+press HOME
+tapkey w1
+release HOME
+expect hdraft 342
+expect hslots 0
+expect dirty 0
+wait 60
+expect saveled 0
+tap PLAY
+wait 180
+expect hroot 9
+expect hbass 45
+turn K1 1
+wait 150
+expect hroot 9
+wait 1850
+expect playing 1
+expect hroot 8
+expect hbass 44
+press HOME
+tap REC
+release HOME
+wait 2000
+expect hroot 0
+expect hbass 36
+tap PLAY
+wait 200
+scene 1
+wait 100
+expect hdraft 338
+scene 2
+wait 100
+expect hdraft 342
+expect hslots 0
+
+# A single scene overlays A minor in the shared COND pattern with D minor.
+# The routed C now plays D. Remove, undo and redo across pages. On release
+# of the overlay the original A, its stored chord and the C step remain.
+projnew
+wait 60
+knob 2 player 0
+knob 2 brain 1
+pat 9 1 16
+notes 9 1 1 1 90 69 72 76
+notes 2 1 1 1 90 60
+press HOME
+tapkey w1
+release HOME
+key w1 down
+tapkey w8
+key w1 up
+press HOME
+tapkey b1
+release HOME
+expect trk 2
+press PLAY
+wait 25
+expect hroot 2
+expect midinote 62
+release PLAY
+tap PLAY
+press HOME
+tap REC
+release HOME
+press PLAY
+wait 25
+expect hmode 0
+expect midinote 69
+release PLAY
+tap PLAY
+press HOME
+tap PLAY
+release HOME
+press HOME
+tapkey w1
+release HOME
+expect hdraft 2
+tapkey w8
+press HOME
+tapkey w4
+release HOME
+expect hdraft 0
+expect note 9 1 1 69
+expect note 2 1 1 60
+expect hslots 0

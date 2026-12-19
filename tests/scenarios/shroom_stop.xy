@@ -1,0 +1,51 @@
+# A cancelled DROP must stay cancelled at the next start, including when a MIDI
+# Stop and Start arrive before the display can see the stopped state.
+wait 380
+projnew
+bpm 120
+scenedef 1 1 1 1 1 1 1 1 1
+scenedef 2 2 - 1 1 1 1 1 1
+tap FX
+turn SELECT 3
+expect page Throws
+turn PRESET 1
+tap PLAY
+bars 0.25
+turn K1 15
+expect buildlevel >0
+tapkey 26
+expect dropready 1
+tap PLAY
+wait 100
+expect playing 0
+expect dropready 0
+expect scene 1
+expect buildlevel 0
+tap PLAY
+bars 1.25
+expect scene 1
+turn K1 15
+tapkey 26
+expect dropready 1
+midi FC
+midi FA
+bars 1.25
+expect playing 1
+expect scene 1
+expect dropready 0
+expect buildlevel 0
+tapkey 26
+expect dropready 1
+midi FC
+midi FB
+bars 1.25
+expect playing 1
+expect scene 1
+expect dropready 0
+# A fresh DROP after restart still works.
+tapkey 26
+expect dropready 1
+bars 1
+expect scene 2
+expect dropready 0
+tap PLAY

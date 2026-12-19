@@ -1,0 +1,14 @@
+wait 300
+projnew
+bpm 120
+press PLAY
+wait 60
+release PLAY
+tap REC
+expect rec 1
+wait 40
+expect playcolor 3
+expect playdim 0
+wait 230
+expect playcolor 0
+expect playdim 3

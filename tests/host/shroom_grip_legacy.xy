@@ -1,0 +1,59 @@
+wait 380
+projnew
+track 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+notes 3 1 1 2 110 D4
+notes 3 1 9 2 110 C4 E4 G4
+press HOME
+tapkey w1
+release HOME
+key w1 down
+tapkey w8
+key w1 up
+key w4 down
+tapkey w9
+key w4 up
+tapkey w0
+tap SEL
+expect hdraft 338
+turn SELECT -1
+turn K1 1
+expect hbtrack 2
+projsave 1 Scene
+projnew
+press HOME
+tap SEL
+release HOME
+wait 400
+turn SELECT -1
+wait 400
+turn K4 -1
+tapkey w8
+tapkey b9
+tapkey b9
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+tapkey w8
+expect hslots 2
+projsave 2 Chain
+projnew
+track 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+knob 3 player strum
+notes 3 1 1 4 100 E4
+notes 3 1 9 4 100 D4 F4 A4
+track 2
+preset 2 acid_line
+knob 2 player arp
+tap ARP
+turn SELECT 3
+expect page Hold
+turn K2 1
+notes 2 1 1 8 100 C3
+expect par2.player 1
+expect par3.player 2
+projsave 3 Players
+storesave old43.bin

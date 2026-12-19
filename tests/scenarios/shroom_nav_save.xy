@@ -1,0 +1,103 @@
+# SAVE + W2 normally commits slot 2 on key-up. HOME interrupts the gesture.
+# Keep the unsaved project, without opening Arrange or accepting a prompt.
+wait 380
+projnew
+turn ALGO 2
+expect trk 3
+expect dirty 1
+
+# All six orders of releasing the three controls.
+press SAVE
+key w1 down
+press HOME
+release SAVE
+key w1 up
+release HOME
+expect page Steps
+expect dirty 1
+press SAVE
+key w1 down
+press HOME
+release SAVE
+release HOME
+key w1 up
+expect page Steps
+expect dirty 1
+press SAVE
+key w1 down
+press HOME
+key w1 up
+release SAVE
+release HOME
+expect page Steps
+expect dirty 1
+press SAVE
+key w1 down
+press HOME
+key w1 up
+release HOME
+release SAVE
+expect page Steps
+expect dirty 1
+press SAVE
+key w1 down
+press HOME
+release HOME
+key w1 up
+release SAVE
+expect page Steps
+expect dirty 1
+press SAVE
+key w1 down
+press HOME
+release HOME
+release SAVE
+key w1 up
+expect page Steps
+expect dirty 1
+
+# The slot is still pending when SAVE itself has already been released.
+press SAVE
+key w1 down
+release SAVE
+press HOME
+key w1 up
+release HOME
+expect page Steps
+expect dirty 1
+
+# Nor may adding the key last write a project.
+press SAVE
+press HOME
+tapkey w1
+release HOME
+release SAVE
+expect dirty 1
+expect ask 0
+expect wireons 0
+expect tkmiss 0
+
+# Fresh gestures work again.
+press HOME
+tap SAVE
+release HOME
+expect ask 1
+tap HOME
+expect ask 0
+expect dirty 1
+
+# An existing confirmation consumes HOME for cancellation. W2 pressed
+# while HOME is still down must not be interpreted on the next page.
+press HOME
+tap SAVE
+release HOME
+expect ask 1
+press HOME
+tapkey w1
+release HOME
+expect ask 0
+expect page Steps
+expect trk 3
+expect dirty 1
+expect wireons 0
+expect tkmiss 0

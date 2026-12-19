@@ -1,0 +1,35 @@
+# The black LED follows the sound, even when a white key triggered it.
+wait 300
+expect trk 1
+tap SEQ
+tap SEQ
+expect padmode 1
+expect padleds 0
+key w1 down
+wait 30
+expect padleds 2
+wait 140
+expect padleds 0
+key w1 up
+
+# Even a soft hit gets a visible pulse.
+drumhit 4 1
+wait 30
+expect padleds 8
+wait 140
+expect padleds 0
+
+# Two sounds on the same step light independently, then return to their resting state.
+bpm 120
+hits 1 1 1 x...............
+hits 1 1 3 x...............
+press PLAY
+wait 25
+expect padleds 5
+release PLAY
+wait 160
+expect padleds 0
+tap PLAY
+tap SEQ
+expect padmode 0
+expect padleds 2

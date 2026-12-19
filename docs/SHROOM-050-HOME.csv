@@ -1,0 +1,46 @@
+0.4.26 Standard · Ausgangslage,HOME + FX,HOME + SEL,HOME + ENV,HOME + LFO,HOME + EDIT,HOME + GLO,HOME + SAVE,HOME + ARP,HOME + SEQ
+HOME/Arrange,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+HOME/Song,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+SEQ/Steps,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+SEQ/Feel,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+EDIT/Engine,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+EDIT/Notes,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+EDIT/Output,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+KNIT/Engine,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+KNIT/Osc_2,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+KNIT/Mod,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+KNIT/Levels,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+KNIT/Notes,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+KNIT/Output,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+ENV/Amp_env,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+ENV/Filter,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+ENV/Filter_env,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+ENV/Mod_env_1,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+ENV/Mod_env_2,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+FX/Insert_1,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+FX/Insert_2,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+FX/Sends,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+FX/Throws,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+LFO/LFO,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+ARP/Players,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+ARP/Weave,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+GLO/Mix,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+GLO/FX_I,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+GLO/FX_II,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+GLO/Master_EQ,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+GLO/Master_FX,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+GLO/Master_filter,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+GLO/Master_out,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+GLO/LFO,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+COND/Engine,T3 · Throws,T3 · Steps,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+COND/Routing,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,T3 · Steps,SPORE?,Learn T3,T3 · Feel
+COND/Follow,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+COND/Band,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+COND/Harmony,T3 · Throws,COND · Engine,T3 · Notes,T3 · LFO,T3 · Engine,COND · Routing,SPORE?,Learn T3,T3 · Feel
+KIT/Engine,T1 · Throws,COND · Engine,T1 · Sound,T1 · LFO,T1 · Engine,COND · Routing,SPORE?,T1 · Engine,T1 · Feel
+KIT/Sound,T1 · Throws,COND · Engine,T1 · Sound,T1 · LFO,T1 · Engine,COND · Routing,SPORE?,T1 · Sound,T1 · Feel
+KIT/Sends,T1 · Throws,COND · Engine,T1 · Sound,T1 · LFO,T1 · Engine,COND · Routing,SPORE?,T1 · Sends,T1 · Feel
+PAD/Amp_env,T1 · Throws,COND · Engine,T1 · Sound,T1 · LFO,T1 · Engine,COND · Routing,SPORE?,T1 · Amp env,T1 · Feel
+PAD/Filter,T1 · Throws,COND · Engine,T1 · Sound,T1 · LFO,T1 · Engine,COND · Routing,SPORE?,T1 · Filter,T1 · Feel
+PAD/Filter_env,T1 · Throws,COND · Engine,T1 · Sound,T1 · LFO,T1 · Engine,COND · Routing,SPORE?,T1 · Filter env,T1 · Feel
+PAD/Kit_filter,T1 · Throws,COND · Engine,T1 · Sound,T1 · LFO,T1 · Engine,COND · Routing,SPORE?,T1 · Kit filter,T1 · Feel

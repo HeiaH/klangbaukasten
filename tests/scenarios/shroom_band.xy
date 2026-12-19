@@ -1,0 +1,108 @@
+# Link the first two scenes to a major and a minor move.
+wait 380
+projnew
+press HOME
+tap SEL
+release HOME
+turn SELECT -1
+expect page Harmony
+turn K4 -1
+tapkey w8
+tapkey b9
+tapkey b9
+turn PRESET -1
+turn PRESET -1
+turn PRESET -1
+tapkey w8
+expect hslots 2
+tapkey w0
+turn SELECT -1
+expect page Band
+expect hlink 0
+expect hbtrack 0
+expect hvoice 0
+turn K1 1
+expect hbtrack 2
+turn K2 1
+turn K2 1
+turn K2 1
+expect hvoice 3
+turn K4 1
+expect hlink 1
+wait 1400
+shot band.png
+tapkey w15
+wait 80
+expect hbass 38
+expect hnotes 1
+shot hear.png
+wait 1080
+expect hbass 0
+turn K3 1
+expect scene 1
+expect hlink 0
+turn K4 1
+turn K4 1
+expect hlink 2
+wait 1300
+shot link.png
+large 1
+wait 100
+shot large.png
+large 0
+projsave 1
+projnew
+expect hbtrack 0
+projload 1
+wait 380
+expect hbtrack 2
+expect hvoice 3
+expect hlink 1
+tap HOME
+expect page Arrange
+tapkey w1
+wait 100
+expect scene 2
+expect hbass 0
+tapkey w0
+wait 120
+expect scene 1
+wav band.wav
+tap PLAY
+wait 170
+expect hroot 2
+expect hbass 38
+tapkey w1
+wait 420
+expect scene 1
+expect hbass 43
+wait 1490
+expect scene 2
+expect hroot 11
+expect hbass 47
+wait 530
+expect hbass 40
+wait 500
+expect hbass 45
+wait 890
+tap PLAY
+wait 120
+wavstop
+expect hbass 0
+expect hnotes 0
+press HOME
+tap SEL
+release HOME
+turn SELECT -1
+turn SELECT -1
+expect page Band
+turn SELECT 1
+expect page Harmony
+tapkey w0
+tapkey w10
+tapkey w10
+expect hslots 1
+turn SELECT -1
+expect hlink 10
+turn K3 1
+expect hlink 1

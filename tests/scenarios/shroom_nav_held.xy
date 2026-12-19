@@ -1,0 +1,121 @@
+# Direct shortcuts during play. A sounding C4 and the navigation keys
+# have different owners, even after the conductor takes over the screen.
+wait 380
+projnew
+turn ALGO 2
+tap ENV
+turn SELECT 1
+expect page Filter
+tap PLAY
+key w4 down
+wait 80
+expect held3 1
+expect wireon 1
+expect tkfast 1
+press HOME
+tapkey w1
+release HOME
+expect page Harmony
+expect held3 1
+expect wireon 1
+press HOME
+tapkey w2
+release HOME
+expect page Band
+turn K1 1
+expect hbtrack 2
+expect held3 1
+expect wireon 1
+key w4 up
+wait 100
+expect held3 0
+expect wireon 0
+expect wireons 1
+expect tkfast 1
+expect tkmiss 0
+expect hslots 0
+expect nsteps 3 0
+expect playing 1
+tap PLAY
+
+# From a list, do not pass W2 to the tick or the list.
+projnew
+expect homedepth 0
+track 3
+tap ENV
+turn SELECT 1
+expect page Filter
+knob 3 res 20
+tap SEL
+row Filter
+tap SEL
+row reso
+expect listopen 1
+press HOME
+tapkey w1
+release HOME
+expect page Harmony
+expect listopen 0
+press HOME
+tapkey w0
+release HOME
+expect trk 3
+expect page Filter
+expect listopen 1
+expect par3.res 20
+turn ALGO 1
+expect par3.res 21
+expect wireons 1
+expect tkmiss 0
+
+# A step held while jumping must not be written on release.
+projnew
+track 3
+tap SEQ
+wait 400
+tap SEQ
+wait 550
+expect gridplay 0
+key w4 down
+press HOME
+tap FX
+release HOME
+key w4 up
+expect page Throws
+expect nsteps 3 0
+press HOME
+tapkey w0
+release HOME
+expect trk 3
+expect page Steps
+expect gridplay 0
+expect nsteps 3 0
+
+# A trip from the piano roll through Live Pitch restores the piano roll.
+tap SEQ
+tap SEQ
+expect keysmode 1
+press HOME
+tap SEL
+release HOME
+expect trk 9
+press HOME
+tap SEL
+release HOME
+expect trk 3
+expect keysmode 1
+expect tkmiss 0
+
+# HOME takes priority over an already consumed long press. The old button's release
+# must not reopen that section over the selected target.
+press ENV
+wait 950
+press HOME
+key w1 down
+release HOME
+release ENV
+key w1 up
+expect trk 9
+expect page Harmony
+expect wireons 1
+expect tkmiss 0

@@ -1,0 +1,71 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHROOM · Chord Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw 4%;max-width:970px;background:#0a1014;color:#edf6f6;font:16px/1.5 system-ui}small{color:#8ce5c5;letter-spacing:2px}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.05em;margin:4px 0}p{color:#bbced1;margin:8px 0 18px}section{padding:clamp(10px,2vw,24px);background:#19262c;border:1px solid #36454d;border-radius:20px}button{background:#30424b;color:white;cursor:pointer;border:none;font:bold 14px system-ui;border-radius:8px;padding:12px 4px;touch-action:manipulation}button:active{transform:translateY(2px)}nav,#actions,#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#actions{grid-template-columns:repeat(4,1fr);margin:14px 0}#actions button{color:#132332;background:var(--ink)}#actions button:disabled{opacity:.42}#actions button:nth-child(1),.on{--ink:#90d4ff;background:#90d4ff;color:#102029}#actions button:nth-child(2){--ink:#73f0a2}#actions button:nth-child(3){--ink:#ffd12a}#actions button:nth-child(4){--ink:#ff803c}#screen{background:#071115;padding:12px;margin:12px 0;border-radius:10px}#line{color:#ffd12a;font:bold 13px monospace}#notes{font:bold clamp(18px,4vw,32px) monospace;margin:7px 0;min-height:40px}#grid{grid-template-columns:repeat(8,1fr);height:94px}#grid button{font:600 13px monospace;padding:0;background:#172b30;color:#95aeb8}#grid .lit{background:#83e8ca;color:#101920}#keys{height:clamp(136px,20vw,190px);position:relative}#keys button{position:absolute;height:100%;width:6.25%;background:#dfebec;color:#16232a;border:1px solid #17282f;border-radius:4px 4px 7px 7px;display:grid;align-content:end;justify-content:center;font-size:clamp(10px,1.6vw,14px)}#keys .black{height:59%;width:4.4%;z-index:1;background:#0a1119;color:#cedcde;font-size:clamp(8px,1.3vw,12px)}#keys .lit{background:#73f0a2;color:#0a1620}#keys .root{background:#ffd12a;color:#0a1620}#hint{font-size:14px;min-height:42px;margin:10px 0 0}footer{margin-top:20px;color:#90a9ac;font-size:14px}
+</style>
+<small>SHROOM　/　FM-1　·　INTERAKTIVER ENTWURF</small>
+<h1>Ein Finger, ein Akkord</h1>
+<p>Tippe auf <b>D4</b>. Wechsle mit dem grünen Knopf von DIATONIC zu CHROMATIC und tippe noch einmal auf D4. Hörst du, wie aus Moll Dur wird?</p>
+<section><nav id="modes"></nav><div id="screen"><div id="line"></div><div id="notes"></div><div id="grid"></div></div>
+<div id="actions"><button id="learn">LEARN</button><button id="follow"></button><button id="enable"></button><button id="reset"></button></div>
+<div id="keys"></div><p id="hint"></p></section>
+<h2>Deinen eigenen Griff lernen</h2>
+<p>Drücke LEARN und tippe nacheinander C4, E4, A4 und D5 für einen Griff mit Sexte und None. Gelb ist der zuerst gewählte Grundton. Grün zeigt die weiteren Töne. Erneutes Tippen entfernt einen Ton. Mit APPLY übernimmst du den Griff. Probiere dann D4 oder G4.</p>
+<p>In WRITE wählst du unten einen Grundton und tippst oben einen freien Step an. Tippe auf einen belegten Step zum Anhören. In PLAY und ROLL kannst du frei ausprobieren. Der Griff bleibt beim Wechsel erhalten.</p>
+<footer>Konzept für eine tonale Spur · C-Dur als feste Conductor-Skala · synthetischer Testklang. Bei DIATONIC bleiben skalenfremde Zusatztöne an ihrer absoluten Position. Ein skalenfremder Grundton verschiebt den ganzen Griff chromatisch. Keine Verbindung zum Gerät. Neuladen setzt den Entwurf zurück.</footer>
+<script>
+const $=id=>document.getElementById(id), names='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' '),name=n=>names[n%12]+(Math.floor(n/12)-1)
+const scale=Array.from({length:128},(_,i)=>i).filter(n=>!names[n%12].includes('♯'))
+let shape=[60,64,67],draft=null,root=60,diat=true,enabled=true,mode='PLAY',steps=Array(16).fill(null),ctx,voices=[],message=''
+function chord(r){
+ if(!enabled)return [r]
+ const a=scale.indexOf(shape[0]),b=scale.indexOf(r)
+ return [...new Set(shape.map(n=>!diat||a<0||b<0?n+r-shape[0]:scale.includes(n)?scale[scale.indexOf(n)+b-a]:n))]
+}
+function sound(ns){
+ ctx??=new AudioContext();ctx.resume();let t=ctx.currentTime
+ for(let g of voices)g.gain.setTargetAtTime(0,t,.012)
+ voices=[]
+ for(let n of ns){
+ let o=ctx.createOscillator(),g=ctx.createGain();voices.push(g)
+ o.type='triangle';o.frequency.value=440*2**((n-69)/12)
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.14/Math.sqrt(ns.length),t+.016);g.gain.exponentialRampToValueAtTime(.0001,t+1.9)
+ o.connect(g).connect(ctx.destination);o.start();o.stop(t+2)
+ }}
+function render(){
+ let ns=draft||chord(root)
+ $('line').textContent=(draft?'LEARN · LATCH '+draft.length+'/8':mode+' · '+(enabled?'CHORD':'SINGLE'))+'   /   C MAJOR'
+ $('notes').textContent=ns.map(name).join('  ')||'Tap root'
+ $('learn').textContent=draft?'APPLY':'LEARN';$('learn').disabled=!!draft&&!draft.length
+ $('follow').textContent=diat?'DIATONIC':'CHROMATIC'
+ $('enable').textContent=draft?'CLEAR':enabled?'CHORD ON':'CHORD OFF'
+ $('reset').textContent=draft?'CANCEL':'RESET'
+ $('hint').textContent=message||(draft?'Töne einzeln antippen. APPLY übernimmt die Auswahl, CANCEL verwirft sie.':mode==='WRITE'?'Grundton wählen und freien Step antippen. Belegte Steps spielen ihren Grundton mit dem aktuellen Griff.':'Tippe auf die Klaviatur. Mit LEARN lernst du einen neuen Griff.')
+ for(let el of $('keys').children){let n=+el.value;el.classList.toggle('lit',ns.includes(n));el.classList.toggle('root',n===(draft?draft[0]:root))}
+ for(let el of $('modes').children){el.classList.toggle('on',mode===el.textContent);el.disabled=!!draft}
+ $('grid').replaceChildren()
+ for(let i=0;i<16;i++){
+ let el=document.createElement('button');let n=steps[i]
+ el.textContent=n===null?i+1:name(n);el.className=n===null?'':'lit';el.disabled=!!draft
+ el.onclick=()=>{if(n!==null)root=n;else if(mode==='WRITE')steps[i]=root;else return;message='Step '+(i+1)+' · '+name(root);sound(chord(root));render()}
+ $('grid').append(el)}
+ if(mode==='ROLL'){
+ $('grid').style.display='block';let c=document.createElement('canvas');c.width=640;c.height=108;c.style='width:100%;height:100%';let x=c.getContext('2d')
+ for(let j=0;j<27;j++){let y=104-j*4;x.fillStyle=ns.includes(j+53)?'#73f0a2':'#48616b';x.fillRect(0,y,scale.includes(j+53)?32:20,3)
+ steps.forEach((v,i)=>{x.fillStyle=v!==null&&chord(v).includes(j+53)?'#ffd12a':'#14252c';x.fillRect(36+i*37,y,35,3)})}
+ $('grid').replaceChildren(c)
+ }else $('grid').style.display=''
+}
+for(let m of ['PLAY','WRITE','ROLL']){let b=document.createElement('button');b.textContent=m;b.onclick=()=>{mode=m;message='';render()};$('modes').append(b)}
+let w=0
+for(let n=53;n<=79;n++){
+ let b=document.createElement('button'),white=scale.includes(n);b.value=n;b.textContent=name(n);b.style.left=(w*6.25-(white?0:2.2))+'%'
+ if(white)w++;else b.className='black'
+ b.onclick=()=>{message='';if(draft){if(draft.includes(n))draft=draft.filter(k=>k!==n);else if(draft.length<8)draft.push(n);else message='Acht Töne gewählt. Tippe einen Ton zum Entfernen an.';sound(draft)}
+ else{root=n;sound(chord(root))}render()};$('keys').append(b)}
+$('learn').onclick=()=>{message='';if(draft){shape=draft;draft=null;enabled=true;root=shape[0];sound(chord(root))}else{draft=[];sound([])}render()}
+$('enable').onclick=()=>{message='';if(draft)draft=[];else enabled=!enabled;sound(draft||chord(root));render()}
+$('follow').onclick=()=>{message='';diat=!diat;sound(draft||chord(root));render()}
+$('reset').onclick=()=>{message='';if(draft)draft=null;else{shape=[60,64,67];diat=enabled=true;root=60;steps.fill(null)}sound([]);render()}
+render()
+</script></html>

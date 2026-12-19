@@ -1,0 +1,17 @@
+wait 350
+projnew
+tap GLO
+tap SEL
+row Settings
+tap SEL
+row Screen
+tap SEL
+row KEY GLOW
+turn ALGO 2
+tap SEQ
+wait 350
+tap SEQ
+tap SEQ
+expect padmode 1
+leds
+expect dimleds 0

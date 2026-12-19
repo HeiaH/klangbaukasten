@@ -1,0 +1,117 @@
+# The former help gesture must consume the release. No page, save, record
+# arm, octave, bar or transport tap. Test the dedicated holds separately.
+wait 300
+expect page Steps
+expect trk 1
+expect dirty 0
+expect recarmed 0
+expect playing 0
+expect listopen 0
+expect keyoct 0
+expect bar 1
+
+press FX
+wait 1200
+expect holdused 1
+release FX
+expect page Steps
+press SEL
+wait 1200
+expect holdused 1
+release SEL
+expect listopen 0
+press ENV
+wait 1200
+expect holdused 1
+release ENV
+expect page Steps
+press LFO
+wait 1200
+expect holdused 1
+release LFO
+expect page Steps
+press EDIT
+wait 1200
+expect holdused 1
+release EDIT
+expect page Steps
+press GLO
+wait 1200
+expect holdused 1
+release GLO
+expect page Steps
+expect amute 0
+press ARP
+wait 1200
+expect holdused 1
+release ARP
+expect page Steps
+press REC
+wait 1200
+expect holdused 1
+release REC
+expect rec 0
+expect recarmed 0
+press OCT-
+wait 1200
+expect holdused 1
+release OCT-
+expect keyoct 0
+expect bar 1
+press OCT+
+wait 1200
+expect holdused 1
+release OCT+
+expect keyoct 0
+expect bar 1
+expect dirty 0
+
+# SAVE must not commit an unsaved change on release.
+tapkey w1
+expect dirty 1
+press SAVE
+wait 1200
+expect holdused 1
+release SAVE
+wait 100
+expect dirty 1
+expect page Steps
+expect trk 1
+expect playing 0
+expect listopen 0
+
+# SEQ help and the HOME map are deliberate exceptions.
+press SEQ
+wait 1200
+expect seqhelp 1
+release SEQ
+wait 350
+expect seqhelp 0
+expect seqlive 0
+expect page Steps
+press HOME
+wait 1200
+release HOME
+wait 100
+expect homemap 1
+tap HOME
+expect homemap 0
+expect page Steps
+
+# PLAY is edge-triggered on press. Holding it adds no second toggle.
+press PLAY
+wait 100
+expect playing 1
+wait 1100
+release PLAY
+wait 100
+expect playing 1
+press PLAY
+wait 100
+expect playing 0
+wait 1100
+release PLAY
+wait 100
+expect playing 0
+expect rec 0
+expect page Steps

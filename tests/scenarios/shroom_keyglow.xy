@@ -1,0 +1,81 @@
+# The low key glow in LIVE PADS and LIVE KEYS (app/ui.c, leds(): proj.lights, a live input mode, not GLO's mutes):
+# every pad dim, a key that is bright never also dim, nothing of it on Steps, with the lights off or while GLO
+# shows the mutes. Only the host's view of the LED layers; the brightness itself is the FM-1's to check.
+wait 300
+projnew
+expect trk 1
+leds
+expect keyglow 0
+
+# Drum track: SEQ twice opens LIVE PADS, every key glows.
+tap SEQ
+tap SEQ
+expect padmode 1
+leds
+expect keyglow 1
+expect dimleds 134217727
+
+# A held key is bright and leaves the dim layer; the rest keep glowing.
+key w1 down
+wait 30
+leds
+expect keyglow 1
+key w1 up
+wait 200
+expect keyglow 1
+expect dimleds 134217727
+
+# Lights off: no glow. Back on: the glow returns.
+lights 0
+leds
+expect keyglow 0
+expect dimleds 0
+lights 1
+expect keyglow 1
+
+# One SEQ tap back to Steps: the glow goes.
+tap SEQ
+expect padmode 0
+leds
+expect keyglow 0
+
+# GLO held (not on Mix) shows the mutes, not the glow.
+tap SEQ
+tap SEQ
+expect padmode 1
+expect keyglow 1
+press GLO
+wait 300
+leds
+expect keyglow 0
+release GLO
+wait 100
+
+# C major on the F-to-G keyboard lights exactly the 16 white keys.
+# A held A is removed from the dim mask. An accidental still lights on press.
+turn ALGO 1
+tap SEQ
+tap SEQ
+expect keysmode 1
+leds
+expect dimleds 95247061
+key 4 down
+wait 30
+expect dimleds 95247045
+expect noteleds 16
+key 4 up
+wait 200
+expect dimleds 95247061
+key 1 down
+wait 30
+expect noteleds 2
+expect dimleds 95247061
+key 1 up
+wait 100
+tap SEQ
+expect keysmode 0
+expect dimleds 95247061
+tap SEQ
+wait 550
+expect gridplay 0
+expect keyglow 0

@@ -1,0 +1,48 @@
+wait 400
+projnew
+turn ALGO 3
+tap ENV
+expect page Amp_env
+spin K1 -127
+spin K2 -127
+spin K3 -127
+spin K4 -127
+spin K2 15
+wait 1200
+shot short.png
+spin K1 127
+spin K2 127
+spin K3 70
+spin K4 127
+wait 1200
+shot long.png
+spin K1 -127
+spin K2 -127
+spin K3 -127
+spin K4 -127
+spin K2 15
+notes 4 1 1 1 100 60
+wav env.wav
+tap PLAY
+wait 1700
+tap PLAY
+wait 500
+notes 4 1 1 8 100 60
+tap PLAY
+wait 1700
+tap PLAY
+wait 500
+spin K2 48
+tap PLAY
+wait 1700
+tap PLAY
+wait 500
+spin K3 90
+spin K4 55
+tap PLAY
+wait 1400
+shot tail.png
+wait 300
+tap PLAY
+wait 500
+wavstop

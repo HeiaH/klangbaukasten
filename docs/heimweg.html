@@ -1,0 +1,599 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHROOM · Vom Filter zur Band</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#99efb1;--line:#36423f;--soft:#aabbb5;--ink:#f7faf1;--blue:#90d4ff}
+body{margin:0;background:#101917;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{width:min(1060px,96%);margin:0 auto;padding:24px 12px}
+header,.row,.head,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.brand,small,footer,button{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px}
+small,.brand{letter-spacing:.14em;color:var(--green)}
+h1{font-size:clamp(26px,4vw,48px);letter-spacing:-.05em;line-height:1.04;margin:0 0 10px}
+p{margin:0;color:var(--soft)}.intro{margin-bottom:22px}
+button{color:inherit;cursor:pointer;background:transparent;border:1px solid #53615c;padding:9px 13px;border-radius:8px;touch-action:manipulation}
+button:hover,button:focus-visible{border-color:var(--green)}
+button:focus-visible{outline:2px solid white;outline-offset:2px}
+button[aria-pressed=true]{color:#10251c;background:var(--green);border-color:var(--green)}
+nav{gap:7px}.guide{margin:18px 0;display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;min-height:84px}
+.guide strong{font-size:20px;letter-spacing:-.02em}
+#steps{display:flex;gap:4px;margin-top:8px}
+#steps i{width:12px;height:4px;background:var(--line)}
+#steps .done{background:var(--green)}
+#steps .now{background:var(--blue)}
+.panel{user-select:none;container-type:inline-size;border-radius:26px;background:linear-gradient(167deg,#3b4044,#24282b 70%);box-shadow:inset 0 2px 2px #ffffff38,inset 0 -7px #141618,0 12px 30px #0005;padding:3%;touch-action:none}
+.top{display:grid;grid-template-columns:21% 28% 42%;justify-content:space-between;align-items:center;margin-bottom:3.3cqw}
+.side,.knobs,.sections{display:grid;text-align:center;font:bold 1.28cqw/1.3 ui-monospace,monospace}
+.side{grid-template-columns:repeat(2,1fr);row-gap:2.5cqw}
+.side b{display:block;width:8cqw;aspect-ratio:1;border-radius:100%;margin:0 auto 1cqw;background:radial-gradient(circle at 43% 36%,#484c50 0,#34383c 56%,#1a1e21 59%,#494d4e 61%,#1c1e20 66%);box-shadow:0 .6cqw .7cqw #0008}
+.panel button{letter-spacing:0;border:0;touch-action:none;padding:0;position:relative;font-size:1.43cqw}
+.panel button:disabled{cursor:default}
+.knobs{grid-template-columns:repeat(4,1fr);justify-items:center;margin-bottom:3.1cqw}
+.knobs button{width:8.6cqw;aspect-ratio:1;color:#102127;font-size:1.6cqw;border-radius:50%;background:var(--cap);box-shadow:inset .5cqw .5cqw 1cqw #fff5,inset 0 -.8cqw 0 #0002,inset 0 0 0 .45cqw #0002,0 .65cqw .6cqw #0008}
+.knobs button:disabled{color:#24302a}
+.knobs button:before{content:"";position:absolute;inset:5%;border-radius:50%;background:conic-gradient(#102127 0 6deg,transparent 6deg);mask:radial-gradient(transparent 54%,black 55%);transform:rotate(var(--angle,30deg))}
+.sections{background:#16191b;border-radius:1.7cqw;padding:.7cqw;gap:.55cqw;grid-template-columns:repeat(6,1fr)}
+.sections button{border-radius:1cqw;aspect-ratio:1.07;background:#3c4145;box-shadow:inset 0 -.34cqw #292d31;color:#c2cacc}
+.sections button.on{color:#fff;text-shadow:0 0 .8cqw white;background:#617970}
+#PLAY{color:#ffdc91}#REC{color:#ff8b89}
+canvas{display:block;width:100%;border:1.45cqw solid #14171a;box-shadow:0 1px 2px #fff3;border-radius:2cqw;background:#0b141a;image-rendering:pixelated}
+.keys{display:flex;height:17cqw;position:relative;background:#141618;border-radius:1cqw;padding-top:.45cqw}
+.keys button{width:6.25%;background:#ebe9de;color:#414449;border-radius:.65cqw;box-shadow:inset .15cqw 0 #8b8d85,inset -.15cqw -.55cqw #bdbcb4;padding-top:12.3cqw}
+.keys .black{position:absolute;height:59%;padding-top:5cqw;width:4.15%;background:#23272b;color:#c1c5c6;box-shadow:inset 0 -.8cqw #111619,0 .4cqw .6cqw #0006;z-index:1}
+.keys button.on{background:var(--green);color:#08261d}
+.panel button.lit{outline:.36cqw solid var(--green);outline-offset:-.46cqw}
+.keys button.lit:after,.keys button.target:after{content:"";width:2cqw;height:2cqw;background:#219965;position:absolute;top:65%;left:33%;border-radius:100%}
+.keys .black.target:after{top:26%;background:var(--green);left:25%}
+.panel button.target{outline:.42cqw solid white;box-shadow:0 0 1.8cqw #c0fbcdcc;z-index:2;outline-offset:-.45cqw}
+.keys button.target{outline-color:#116146;z-index:0}
+.panel button:not(:disabled):hover{filter:brightness(1.13)}
+#message{font-size:14px;color:var(--green);min-height:1.6em;margin:15px 0}
+footer{padding-top:12px;border-top:1px solid var(--line);color:var(--soft);font-weight:400;letter-spacing:0}
+footer span{max-width:760px}a{color:var(--blue)}
+.blind .guide,.blind #message{visibility:hidden}
+.blind:not(.finding) .panel button.target{outline:0;box-shadow:none}
+.blind .keys button.target:not(.lit):after{display:none}
+@media(max-width:680px){main{padding:10px 0}.guide{grid-template-columns:1fr;gap:3px}.guide strong{font-size:17px}.guide p,.intro{font-size:14px}#steps{display:none}.panel{border-radius:14px}nav button{padding:8px 6px;font-size:11px}}
+#goals{display:grid;grid-template-columns:repeat(6,1fr);margin:14px 0 0;gap:6px}
+#goals[hidden]{display:none}
+#goals button{display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:0;padding:7px 4px;line-height:1.15}
+#goals svg{width:26px;height:26px;flex-shrink:0}
+#goals button:disabled{opacity:.42;cursor:default}
+.blind #goals span{display:none}
+.finding .guide{grid-template-columns:1fr;margin:10px 0;min-height:64px}
+.finding .guide>div:first-child{display:none}
+.finding.blind .guide{display:none}
+.finding .top{margin-bottom:2cqw}
+.finding main{padding-top:10px}
+.finding header{margin-bottom:10px;padding-bottom:10px}
+.finding h1{font-size:clamp(24px,3vw,34px)}
+.finding .intro{margin-bottom:12px}
+.panel .sections button.lit{color:#fff;text-shadow:0 0 .45cqw white;outline:0}
+.panel .sections button.target,.panel .keys button.target{animation:breathe 1.05s ease-in-out infinite;color:#fff;outline:.36cqw solid white;outline-offset:-.42cqw}
+.panel .keys button.target{color:#111;outline-color:#111}
+.keys button.lit:after,.keys button.target:after{background:white;box-shadow:0 0 .7cqw #fff;border:1px solid #444}
+.panel .knobs button.target:before{animation:turn 1.3s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 .3cqw #ffffff7f;filter:brightness(.91)}50%{box-shadow:0 0 1.55cqw white;filter:brightness(1.43)}}
+@keyframes turn{50%{transform:rotate(calc(var(--angle,30deg) + 32deg))}}
+@media(prefers-reduced-motion:reduce){.panel button,.panel button:before{animation:none!important}}
+@media(max-width:720px){#goals{grid-template-columns:repeat(4,1fr)}#goals button{flex-direction:column;font-size:10px}#goals svg{width:21px;height:21px}}
+
+#browse{border-radius:8px;font-size:1.28cqw;border:0;background:transparent}
+#browse b{position:relative}
+#browse:enabled b:after{content:"";position:absolute;width:.44cqw;height:1.35cqw;background:#fff;top:.52cqw;left:3.78cqw;border-radius:4px}
+#browse:enabled b{transform:rotate(var(--turn,0deg));transition:transform .16s}
+#browse:enabled{color:var(--green)}
+#goals{margin-bottom:10px}
+.panel .keys button.lit{outline:none}
+.panel .keys button.target{outline:.36cqw solid #1b2b24}
+#focus{display:flex;align-items:center;gap:14px}
+#focus svg{height:48px;width:48px;color:var(--green)}
+#focus svg:empty{display:none}
+@media(max-height:850px) and (min-width:880px){
+ .finding .panel{max-width: min(100%, 103vh);margin:auto}
+ .finding main{padding-top:6px}
+ .finding header{margin-bottom:8px;padding-bottom:6px}
+ .finding .guide{margin:4px 0;min-height:53px}
+ .finding .intro{font-size:14px;margin:6px 0}
+ .finding h1{font-size:26px;margin:0}
+ .finding #goals{margin:8px 0}
+ .finding #goals button{padding:4px}
+}
+</style>
+<main>
+<header>
+ <div class="brand"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="currentColor" d="M1 17C2 8 10 1 17 1s16 7 17 16q-2 4-13 3l2 9q-5 4-11 0l2-9Q3 21 1 17"/><g fill="#15241d"><circle cx="10" cy="13" r="3"/><circle cx="19" cy="7" r="2"/><circle cx="26" cy="14" r="2.5"/></g></svg>SHROOM</div>
+ <small>FM-1 &nbsp;/&nbsp; BEDIENPROBE &nbsp; 01</small>
+</header>
+<h1>Vom Filter zur Band und zurück</h1>
+<p class="intro">Spiel T3, ändere die Begleitung und finde blind zurück. Vergleiche beide Griffe mit derselben Aufgabe.</p>
+<div class="row"><nav><button id="find">Symbole entdecken</button><button id="route">Geführter Weg</button></nav><nav aria-label="Griff wählen"><button id="gripA" aria-pressed="false">A · Halten</button><button id="gripB" aria-pressed="true">B · Einrasten</button></nav>
+<nav><button id="blind" aria-pressed="false">Ohne Texthilfe</button><button id="restart">↺ Neu</button></nav></div>
+<div id="goals" aria-label="Was möchtest du tun?" hidden></div>
+<div class="guide"><div><small id="count"></small><div id="steps"></div></div><div id="focus" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg><div><strong id="task"></strong><p id="how"></p></div></div></div>
+<div class="panel" aria-label="Bedienfeld des FM-1">
+ <div class="top">
+  <div class="side"><div><b></b>MASTER</div><button id="browse" aria-label="SELECT · Ziele durchsuchen" disabled><b></b>SELECT</button><div><b></b>PRESETS</div><div><b></b>ALGORITHM</div></div>
+  <canvas width="240" height="240" id="lcd" aria-label="T3 Filter"></canvas>
+  <div><div class="knobs"></div><div class="sections"></div></div>
+ </div>
+ <div class="keys"></div>
+</div>
+<div id="message" role="status"></div>
+<footer><span>Entwurf für den FM-1 · An 12 Symbolen übst du die Wege. Klang und Regler sind auf Filter, Harmony und Band beispielhaft simuliert. Weitere Ziele zeigen die Position der Funktion. Die Töne kommen aus dem Browser. Das Gerät bleibt unberührt. Am Rechner geht auch Leertaste für HOME mit 1, 2, 3 oder 0 für W1, W2, W3 oder W16.</span><a href="https://heiah.github.io/HeiaH-Shroom/20-takte/">20 Takte anhören ↗</a><a href="heimweg.html" download>Offline speichern ↓</a></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const lcd=$('lcd'), ctx=lcd.getContext('2d')
+const caps=['#90d4ff','#73f0a2','#ffd12a','#ff6d28'],ink='#f6faf8',muted='#a3b8c5',bg='#0b151d',pane='#1c303c'
+const [blue,green,yellow,orange]=caps
+const sections='FX SEL ENV LFO EDIT GLO HOME SAVE ARP SEQ PLAY REC'.split(' ')
+const blacks=[1,2,3,5,6,8,9,10,12,13,15]
+const pages=['Filter','Harmony','Band','Chord','Throws','Feel','Sound','Pitch','Voice','LFO','Route']
+const rows=[['Cutoff','Reso','Env','Key'],['Style','Move','Color','Time'],['Bass','Voice','Scene','Link']]
+const chords={
+ Dm7:[50,53,57,60],G7:[55,59,62,65],Cmaj7:[48,52,55,59],A7:[45,49,52,55],
+ 'Dm7b5':[50,53,56,60],G7b9:[43,47,50,53,56],Cm9:[48,51,55,58,62]
+}
+const jazz=[['Dm7','G7','Cmaj7'],['Cmaj7','A7','Dm7','G7'],['Dm7b5','G7b9','Cm9']]
+const moves=['ii V I','Turn','ii V i']
+let a,filter,loop,beat,nowChord,cut,move,bass,page,ear,path,stage,held,pinned,bMode,blind
+let started=0,used=false,voices=new Map()
+function say(msg){$('message').textContent=msg}
+function startAudio(){
+ if(!window.AudioContext)return
+ if(!a){a=new AudioContext();filter=a.createBiquadFilter();filter.connect(a.destination)}
+ if(a.state==='suspended')a.resume()
+ filter.frequency.value=130*Math.pow(2,cut/17)
+}
+function note(n,isHand=false){
+ if(!a)return ()=>{}
+ const o=a.createOscillator(),v=a.createGain(),t=a.currentTime
+ o.type=isHand?'sawtooth':'triangle';o.frequency.value=440*2**((n-69)/12)
+ v.gain.value=0;v.gain.linearRampToValueAtTime(isHand ? .048 : .032,t+.028)
+ o.connect(v);v.connect(isHand?filter:a.destination);o.start()
+ return ()=>{v.gain.cancelScheduledValues(a.currentTime);v.gain.setTargetAtTime(0,a.currentTime,.031);o.stop(a.currentTime+.2)}
+}
+function hear(){
+ const seq=jazz[move]
+ nowChord=seq[beat++%seq.length]
+ const notes=chords[nowChord].slice()
+ if(bass)notes.push(notes[0]-12)
+ const stops=notes.map(n=>note(n))
+ setTimeout(()=>stops.forEach(off=>off()),830)
+ draw()
+}
+function off(k){voices.get(k)?.();voices.delete(k);$(k)?.classList.remove('on')}
+function silence(){for(const k of voices.keys())off(k)}
+function stop(){
+ clearInterval(loop);loop=null;beat=0;nowChord='';ear=false;silence()
+}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
+function txt(s,x,y,size=12,col=ink){
+ ctx.font='bold '+size+'px monospace';ctx.textAlign='center';ctx.textBaseline='middle'
+ ctx.fillStyle=col;ctx.fillText(s,x,y)
+}
+// One drawing for the intent, HOME tile, success cue and page title.
+// The 24-unit symbols stay legible in a 2 x 6 layout at 240 display pixels.
+const symbols={
+ Home:'M2 11L12 3L22 11M5 10V21H10V14H14V21H19V10',
+ Ear:'M4 10C4 0 20 0 20 10C20 15 15 15 14 19C13 23 7 22 7 18M9 10C9 6 15 6 15 10C15 13 11 12 11 15',
+ Back:'M10 4L3 11L10 18M4 11H15Q21 11 21 18V20',
+ Filter:'M3 4H21L14 13V19L10 21V13Z',
+ Harmony:'M3 7H6M3 11H6M3 15H6M10 4H14M10 8H14M10 12H14M18 10H21M18 14H21M18 18H21',
+ Band:'M2 5H6M2 10H6M9 3H13M9 8H13M16 7H20M16 12H20M2 19H22M2 16V21M22 16V21',
+ Chord:'M6 17a3 2 0 1 0 6 0a3 2 0 1 0 -6 0M6 11a3 2 0 1 0 6 0a3 2 0 1 0 -6 0M6 5a3 2 0 1 0 6 0a3 2 0 1 0 -6 0M12 17V3',
+ Throws:'M2 20V16H6V12H10V8H14V4H18M18 4V20L14 16M18 20L22 16',
+ Feel:'M3 19H21L16 5H8ZM12 15L20 3M6 15H18',
+ Sound:'M2 10H6L12 4V20L6 14H2ZM16 8Q20 12 16 16M19 5Q25 12 19 19',
+ Pitch:'M3 17a3 2.5 0 1 0 6 0a3 2.5 0 1 0 -6 0M9 17V4L13 6M18 5V20M15 8L18 5L21 8M15 17L18 20L21 17',
+ Voice:'M2 5H22V19H2ZM9 6V19M15 6V19M8 5V12H10V5M14 5V12H16V5',
+ LFO:'M2 12C4 1 10 1 12 12S20 23 22 12',
+ Route:'M3 12H9Q13 12 13 7T21 3M9 12Q13 12 13 17T21 21M17 7L21 3L17 2M17 17L21 21L17 22',
+ Spore:'M2 12C3 0 21 0 22 12H2M10 12L8 21H16L14 12M8 8H9M14 6H15',
+ Undo:'M8 3L3 8L8 13M4 8H14C23 8 23 20 14 20H9',
+ Redo:'M16 3L21 8L16 13M20 8H10C1 8 1 20 10 20H15',
+ Done:'M4 12L10 18L21 5',
+ Lock:'M5 11H19V21H5ZM8 10V7C8 1 16 1 16 7V10M12 15V17'
+}
+const functions=['Throws','Pitch','Voice','LFO','Sound','Route','Home','Spore','Chord','Feel','Redo','Undo']
+const pageKeys=['','W2','W3','ARP','FX','SEQ','EDIT','SEL','ENV','LFO','GLO']
+const labels={
+ ARP:'Akkord greifen',W2:'Akkorde verbinden',W3:'Bass dazu',W16:'T3 hören',W1:'Zurück',
+ EDIT:'Klang wählen',ENV:'Stimmen',LFO:'Klang bewegen',SEL:'Tonhöhe',GLO:'Spuren koppeln',SEQ:'Groove',FX:'Drop aufbauen'
+}
+const keyIcon=k=>k==='W1'?'Back':k==='W16'?'Ear':pages[pageKeys.indexOf(k)]
+function drawIcon(name,x,y,size,color){
+ ctx.save();ctx.translate(x,y);ctx.scale(size/24,size/24)
+ ctx.strokeStyle=color;ctx.lineWidth=size<20?2.7:2.2;ctx.lineCap='round';ctx.lineJoin='round'
+ ctx.stroke(new Path2D(symbols[name]));ctx.restore()
+}
+function icon(name,x,y,col=green,r=2){drawIcon(name,x-2,y,r*7,col)}
+let explore=false,goal='',feedback='',feedbackTimer,blinkKey=''
+function choose(k){
+ explore=true;goal=k;held=pinned=false
+ if(k==='W1'&&!path.length)goal=''
+ if(pages[page]===keyIcon(k))goal=''
+ clearTimeout(feedbackTimer);feedback=''
+ say(goal?'Folge dem weißen Licht.':'Du bist schon hier. Wähle dein nächstes Ziel.')
+ guide()
+}
+function signal(s){
+ clearTimeout(feedbackTimer);feedback=s
+ feedbackTimer=setTimeout(()=>{feedback='';draw()},640)
+}
+for(const [k,name] of Object.entries(labels)){
+ const choice=document.createElement('button')
+ choice.id='goal-'+k;choice.setAttribute('aria-label',name);choice.title=name
+ choice.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[keyIcon(k)]+'"/></svg><span>'+name+'</span>'
+ choice.onclick=()=>choose(k)
+ $('goals').append(choice)
+}
+// Only after releasing HOME. With HOME still held, SELECT belongs to tempo.
+let turn=0
+function browse(direction){
+ if(!pinned||held)return
+ explore=true
+ const keys=['FX','SEL','ENV','LFO','EDIT','GLO','ARP','SEQ','W1','W2','W3','W16']
+ const allowed=keys.filter(k=>(k!=='W1'||path.length)&&keyIcon(k)!==pages[page])
+ let i=allowed.indexOf(goal)
+ if(i<0)i=direction>0?-1:0
+ goal=allowed[(i+direction+allowed.length)%allowed.length]
+ demo()
+ turn+=direction*22
+ $('browse').style.setProperty('--turn',turn+'deg')
+ say('SELECT   ·   '+labels[goal]+'   ·   '+goal+'   ·   HOME schließt die Karte.')
+ guide()
+}
+$('browse').onclick=e=>browse(e.shiftKey?-1:1)
+$('browse').onwheel=e=>{if(pinned){e.preventDefault();browse(e.deltaY>0?1:-1)}}
+window.addEventListener('keydown',e=>{
+ if(pinned&&['ArrowLeft','ArrowRight'].includes(e.code)){
+  e.preventDefault();browse(e.code==='ArrowRight'?1:-1)
+ }
+})
+// A short, silent picture of what will happen. No transport or synth writes.
+let demoTime=0,demoFrame
+function demo(){
+ cancelAnimationFrame(demoFrame)
+ demoTime=performance.now()
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){demoTime=0;return}
+ function tick(){
+  if(!pinned)return
+  draw()
+  if(performance.now()-demoTime<1250)demoFrame=requestAnimationFrame(tick)
+ }
+ demoFrame=requestAnimationFrame(tick)
+}
+function hintPicture(k){
+ const t=demoTime?Math.min(1,(performance.now()-demoTime)/1100):1
+ const n=Math.floor(3*t)
+ if(k==='ARP'||k==='W2'||k==='W3'){
+  for(let i=0;i<3;i++){
+   const x=k==='ARP'?148:123+i*24
+   const active=k==='ARP'?i<=n:i===Math.min(n,2)
+   for(let j=0;j<(k==='ARP'?1:3);j++)rect(x,170-(k==='ARP'?i*7:i%2*4+j*5),17,3,active?green:pane)
+  }
+  if(k==='W3')rect(123,175,65,3,yellow)
+ }else if(k==='FX'){
+  for(let i=0;i<7;i++){
+   const h=i===6?3:3+i*3
+   rect(123+i*10,175-h,7,h,i<=t*6?green:pane)
+  }
+ }else if(k==='W16'){
+  drawIcon('Ear',145,151,23,green)
+  for(let j=0;j<n;j++)rect(169+j*6,162-j*3,2,4+j*6,green)
+ }else if(k==='SEQ'||k==='LFO'){
+  for(let i=0;i<8;i++){
+   const y=k==='SEQ'?163+(i%2)*4:162+Math.sin(i-t*6)*8
+   rect(122+i*9,y,6,5,i<=t*7?green:pane)
+  }
+ }else drawIcon(keyIcon(k),k==='W1'?154-15*t:145,151,23,green)
+}
+function drawMap(){
+ const elapsed=performance.now()-started
+ const progress=Math.min(1,elapsed/650)
+ for(let i=0;i<12;i++){
+  const k=sections[i],x=1+i%6*40,y=i<6?26:77,hot=blinkKey===k,active=k==='HOME'||pageKeys.includes(k)
+  const c=hot?bg:active?ink:muted
+  rect(x,y,38,49,hot?green:active?pane:'#132027')
+  drawIcon(functions[i],x+8,y+3,22,hot?bg:active?green:muted)
+  if(!blind)txt(k,x+19,y+36,11,c)
+  if(!active)drawIcon('Lock',x+26,y+1,10,muted)
+ }
+ const ready=pinned||bMode&&progress>=1
+ const width=pinned||!bMode?228:Math.round(228*progress)
+ rect(6,131,228,4,pane);rect(120-width/2,131,width,4,ready?green:blue)
+ if(!blind)txt(pinned?'TAP A KEY':ready?'RELEASE':bMode?'HOLD TO PIN':'HOLD + KEY',120,145,10,ready?green:ink)
+ for(const [i,k] of ['W1','W2','W3','W16'].entries()){
+  const x=[3,40,77,202][i],hot=k===blinkKey,enabled=k!=='W1'||path.length
+  rect(x,154,35,37,hot?green:pane)
+  drawIcon(keyIcon(k),x+8,155,20,hot?bg:enabled?green:muted)
+  if(!blind)txt(k,x+17,184,10,hot?bg:enabled?ink:muted)
+ }
+ if(blinkKey&&keyIcon(blinkKey)){
+  hintPicture(blinkKey)
+  if(!blind)txt(keyIcon(blinkKey),157,184,10,green)
+ }else if(pinned&&!blind)txt('SELECT ↻',157,174,11,green)
+ for(let i=0;i<16;i++){
+  const k='W'+(i+1),lit=i===1||i===2||i===15||(!i&&path.length)
+  rect(4+i*14.5,197,13,38,k===blinkKey?green:lit?ink:'#42545c')
+  if(lit)rect(8+i*14.5,226,5,5,bg)
+ }
+ blacks.forEach(w=>rect(w*14.5-1,197,9,20,bg))
+}
+function arrival(){
+ if(!feedback)return
+ rect(184,28,50,34,bg)
+ drawIcon(feedback,187,33,23,feedback==='Lock'?orange:green)
+ if(feedback!=='Lock')drawIcon('Done',210,36,16,green)
+}
+function draw(){
+ const map=pinned||(held&&!used&&performance.now()-started>=180)
+ const tool=pages[page],play=ear||!page
+ lcd.setAttribute('aria-label','T3 '+tool+(ear?' · Ear':'')+(map?' · HOME':''))
+ rect(0,0,240,240,bg);rect(0,0,240,24,pane)
+ txt('T3',20,13,15,blue);icon(map?'Home':tool,53,5)
+ if(!blind)txt(map?'HOME':tool,113,13,15)
+ if(ear)icon('Ear',168,5)
+ txt(loop?'▶  S1':'■  S1',211,13,12,loop?yellow:muted)
+ if(map){drawMap();return}
+ if(page>2){
+  drawIcon(tool,88,31,64,green)
+  if(ear){
+   for(let i=0;i<16;i++)rect(8+i*14,109,13,33,voices.has('W'+(i+1))?green:ink)
+   blacks.forEach((w,i)=>rect(3+w*14,109,9,20,voices.has('B'+(i+1))?green:bg))
+  }else if(!blind)txt('HOME + '+pageKeys[page],120,121,15,muted)
+  const labels=[['Set','Mode','On','Clear'],['Build','Space','Move','Fill'],[],[],['Key','Scale','Keys','Snap'],['Mode','Porta','Bend','Oct'],[],[]][page-3]
+  for(let i=0;i<4;i++){
+   rect(1+60*i,158,58,50,pane)
+   if(!blind)txt(labels[i]||'K'+(i+1),30+i*60,176,12,caps[i])
+   for(let j=0;j<=i;j++)rect(28+i*57+j*6,192,4,4,caps[i])
+  }
+  if(path.length)icon('Back',10,218)
+  if(!blind)txt('HOME + W1    '+pages[path.at(-1)],125,225,12,muted)
+  arrival()
+  return
+ }
+ if(!page){
+  for(let x=0;x<216;x++){
+   const y=43+Math.min(50,Math.max(0,(x-2*cut)*.83))
+   rect(12+x,y,1,2,blue)
+  }
+  rect(12+cut*2,36,2,63,blue)
+ }else{
+  const seq=jazz[move],w=224/seq.length
+  seq.forEach((s,i)=>{
+   const active=s===nowChord
+   rect(8+i*w,36,w-3,60,active?green:pane)
+   if(!blind)txt(s,6+(i+.5)*w,52,12,active?bg:ink)
+   for(const n of chords[s])rect(14+i*w,88-(n-43),w-16,2,active?bg:blue)
+  })
+ }
+ for(let i=0;i<16;i++)rect(8+i*14,109,13,33,voices.has('W'+(i+1))?green:play?ink:pane)
+ blacks.forEach((w,i)=>rect(3+w*14,109,9,20,voices.has('B'+(i+1))?green:bg))
+ if(ear)icon('Ear',9,143,green)
+ if(!blind)txt(ear?'EAR  ·  T3':play?'PLAY  ·  T3':'W16  ·  HEAR',120,151,11,green)
+ const values=[[cut,14,0,32],['Jazz',moves[move],'Orig','1/4'],[bass?'T2':'Off','Auto','S1','Keep']][page]
+ caps.forEach((c,i)=>{
+  const x=i*60,active=i===(page===1?1:0)
+  rect(x+1,158,58,50,active?c:pane)
+  if(!blind)txt(rows[page][i],x+30,169,11,active?bg:c)
+  txt(values[i],x+30,187,14,active?bg:ink)
+  for(let j=0;j<=i;j++)rect(x+28-i*3+j*6,200,4,4,active?bg:c)
+ })
+ if(path.length)icon('Back',10,218)
+ if(!blind)txt(path.length?'HOME + W1    '+pages[path.at(-1)]:'HOME + W2    Harmony',125,225,12,muted)
+ arrival()
+}
+const exercises=[
+ ['W5','Hör dir T3 an.','Spiele C4 auf der fünften weißen Taste. K1 verändert den Filter hörbar.'],
+ ['W2','Spring zu Harmony.',''],
+ ['W16','Schalte das Ohr ein.',''],
+ ['W5','Spiel wieder C4.','Auf dem Display bleibt Harmony. Mit PLAY kannst du die Begleitung starten.'],
+ ['K2','Verändere die Akkordfolge.','Tippe auf den mintgrünen K2. T3 bleibt spielbar.'],
+ ['W3','Wechsle zu Band.',''],
+ ['K1','Gib der Band einen Bass.','Tippe K1 für T2. Spiel weiter auf T3, wenn du magst.'],
+ ['W1','Zurück zu Harmony.',''],
+ ['W1','Zurück zum Filter.','']
+]
+// Never ask for a control the active page cannot use. After a detour, walk
+// back to the last common page and reconstruct the missing part of the path.
+function task(){
+ if(explore){
+  if(pinned&&!goal)return ['','Drehe SELECT und folge dem Licht.','Der linke Regler oben rechts zeigt dir die Ziele. Tippen, Mausrad oder Pfeiltasten. HOME schließt die Karte.']
+  if(goal)return [goal,labels[goal]+'  ·  HOME + '+goal,'']
+  const action=page>2?'Hier übst du den Weg zur Seite. HOME + W16 lässt T3 erklingen.':'Probier den Klang oder wähle das nächste Symbol.'
+  return ['',pages[page]+(ear?'   ·   Ear T3':''),action]
+ }
+ if(stage===exercises.length)return ['','Wieder beim Filter.',ear?'Schalte das Ohr mit HOME + W16 aus. Probiere danach den anderen Griff.':'Probiere den anderen Griff oder blende die Texthilfe aus.']
+ const route=stage<=1?[0]:stage===6||stage===7?[0,1,2]:[0,1]
+ const actual=path.concat(page)
+ if(actual.length>route.length||actual.some((p,i)=>p!==route[i])){
+  if(path.length)return ['W1','Zurück zur letzten Abzweigung.','']
+  return ['','Der Rückweg ist voll.','Mit Neu kannst du die Probe wieder beim Filter beginnen.']
+ }
+ if(actual.length<route.length){
+  const next=route[actual.length]
+  return [next===1?'W2':'W3','Weiter zu '+pages[next]+'.','']
+ }
+ if((stage===3||stage===4)&&!ear)return ['W16','Schalte das Ohr wieder ein.','']
+ if(stage===2&&ear)return ['W16','Schalte das Ohr zum Vergleich kurz aus.','']
+ if(stage===6&&bass)return ['K1','Tippe K1 zweimal für den Vergleich.','Hör einmal ohne Bass und dann wieder mit T2.']
+ return exercises[stage]
+}
+function guide(){
+ document.querySelectorAll('.target,.lit').forEach(el=>el.classList.remove('lit','target'))
+ $('browse').disabled=!pinned
+ $('HOME').classList.toggle('on',held||pinned)
+ $('PLAY').classList.toggle('on',!!loop)
+ $('ENV').classList.toggle('on',page===0)
+ document.body.classList.toggle('finding',explore)
+ $('goals').hidden=!explore
+ $('find').setAttribute('aria-pressed',explore);$('route').setAttribute('aria-pressed',!explore)
+ document.querySelector('h1').textContent=explore?'Was möchtest du machen?':'Vom Filter zur Band und zurück'
+ document.querySelector('.intro').textContent=explore?'Wähle ein Bild und folge dem Licht. Mit B kannst du die Karte einrasten lassen und mit SELECT durch die Ziele gehen.':'Spiel T3, ändere die Begleitung und finde blind zurück. Vergleiche beide Griffe mit derselben Aufgabe.'
+ for(const k of Object.keys(labels)){
+  $('goal-'+k).setAttribute('aria-pressed',goal===k)
+  $('goal-'+k).disabled=k==='W1'&&!path.length
+ }
+ for(const k of pageKeys.slice(3)){
+  $(k).disabled=!(pinned||held)
+  $(k).classList.toggle('lit',pinned||held&&!used)
+  $(k).classList.toggle('on',pageKeys[page]===k||(!page&&k==='ENV'))
+ }
+ $('K1').disabled=page===1||page>2;$('K2').disabled=page!==1
+ $('K1').style.setProperty('--angle',(page===0?cut*2.7-135:bass?45:-100)+'deg')
+ $('K2').style.setProperty('--angle',(page===1?move*88-88:0)+'deg')
+ if(held&&!used||pinned){
+  for(const key of ['W2','W3','W16'])$(key).classList.add('lit')
+  if(path.length)$('W1').classList.add('lit')
+ }
+ $('steps').innerHTML=exercises.map((_,i)=>'<i class="'+(i<stage?'done':i===stage?'now':'')+'"></i>').join('')
+ const complete=stage===exercises.length
+ let [target,title,help]=task()
+ if(pinned&&target&&!pageKeys.includes(target)&&!['W1','W16'].includes(target)){
+  target='HOME';title='Schließe die Karte.';help='Tippe noch einmal auf HOME.'
+ }
+ $('count').textContent=complete?'FERTIG':(stage+1)+' / '+exercises.length
+ $('task').textContent=title
+ const hint=explore&&goal?symbols[keyIcon(goal)]:null
+ document.querySelector('#focus svg').innerHTML=hint?'<path d="'+hint+'"/>':''
+ const shortcut=!!target&&(pageKeys.includes(target)||target==='W1'||target==='W16')
+ blinkKey=shortcut?target:''
+ $('how').textContent=shortcut?(pinned?'Tippe jetzt '+target+'.':bMode?'HOME halten, bis der Balken voll ist. Loslassen, dann '+target+' antippen.':'HOME halten und '+target+' drücken. Mit der Maus von HOME auf '+target+' ziehen.'):help
+ if(target&&(!blind||explore))$(shortcut&&(!held||used)&&!pinned?'HOME':target).classList.add('target')
+ draw()
+}
+function advance(key){
+ if(explore)return
+ const want=[0,1,1,1,1,2,2,1,0][stage]
+ const rightPath=stage===5||stage===6?'0,1':stage===0||stage===8?'':'0'
+ if(path.join(',')===rightPath&&exercises[stage]?.[0]===key&&page===want&&(!(stage>=2&&stage<=4)||ear)&&(stage!==6||bass))stage++
+}
+function jump(key){
+ if(key==='W1'){
+  if(!path.length){signal('Lock');return say('Du bist am Ausgangspunkt.')}
+  page=path.pop()
+ }else if(pageKeys.indexOf(key)>0){
+  const dest=pageKeys.indexOf(key)
+  if(dest===page){if(path.length)page=path.pop()}
+  else{if(path.length===4)path.splice(1,1);path.push(page);page=dest}
+ }else if(key==='W16'){ear=!ear;if(!ear)silence()}
+ else {signal('Lock');return say('Dieses Ziel ist in der Bedienprobe gesperrt.')}
+ signal(keyIcon(key))
+ if(goal===key||keyIcon(goal)===pages[page])goal=''
+ if(goal==='W1'&&!path.length)goal=''
+ advance(key)
+ say('T3   ·   '+pages[page]+'   ·   '+(ear?'Ohr an':'Ohr aus')+'   ·   Bass '+(bass?'T2':'aus')+'   ·   '+moves[move])
+}
+function animate(){
+ if(!held||used)return
+ draw()
+ if(performance.now()-started<650)requestAnimationFrame(animate)
+}
+function down(key){
+ if(held&&used)return
+ startAudio()
+ if(key==='HOME'){
+  if(held)return
+  demoTime=0
+  used=pinned;pinned=false;held=true;started=performance.now()
+  if(!used)requestAnimationFrame(animate)
+ }else if(pinned&&/^K/.test(key)){
+  pinned=false
+  say('Karte geschlossen. Der Regler behält seinen Wert.')
+ }else if(/^K/.test(key)){
+  if(held)used=true
+  pinned=false
+  if(!page&&key==='K1'){cut=(cut+15)%105;startAudio()}
+  else if(page===1&&key==='K2'){move=(move+1)%3;beat=0}
+  else if(page===2&&key==='K1')bass=!bass
+  else return
+  advance(key);say(rows[page][+key[1]-1]+'   ·   '+[cut,moves[move],bass?'T2':'Off'][page])
+ }else if((pinned&&key!=='PLAY')||held){
+  used=true;pinned=false
+  if(key!=='PLAY')jump(key)
+  else say('HOME + PLAY gehört zu Redo und ist in der Probe gesperrt.')
+ }else if(key==='PLAY'){
+  pinned=false
+  if(loop){stop();say('Stopp   ·   Ohr aus')}
+  else{hear();loop=setInterval(hear,1000);say('Die Begleitung läuft. PLAY stoppt sie und schließt das Ohr.')}
+ }else if(sections.includes(key)){
+  signal('Lock');say('Zuerst HOME halten.')
+ }else if(!page||ear){
+  const n=key[0]==='W'?[53,55,57,59,60,62,64,65,67,69,71,72,74,76,77,79][+key.slice(1)-1]:
+                          [54,56,58,61,63,66,68,70,73,75,78][+key.slice(1)-1]
+  if(!n||voices.has(key))return
+  voices.set(key,note(n,true));$(key).classList.add('on');advance(key)
+  say('T3   ·   '+['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][n%12]+(Math.floor(n/12)-1)+'   ·   '+pages[page])
+ }else if(key==='W16'&&!loop&&page<3){
+  hear();say('Hear   ·   '+nowChord+'   ·   HOME + W16 schaltet zum Spielen auf T3 um.')
+ }else say('Die Klaviatur gehört gerade zu '+pages[page]+'. Mit HOME + W16 hörst du T3.')
+ guide()
+}
+function up(key,cancel=false){
+ if(key==='HOME'){
+  if(!held)return
+  pinned=!cancel&&!used&&bMode&&performance.now()-started>=650
+  held=false
+  if(pinned)demo()
+  if(pinned)say('Eingerastet. SELECT dreht durch die Ziele. Antippen, Mausrad oder Pfeiltasten. HOME schließt die Karte.')
+  else if(!used)say('Karte geschlossen. Der kurze HOME-Tipp zu Arrange ist in dieser Probe ausgespart.')
+ }else off(key)
+ guide()
+}
+function button(group,key,label,enabled=true){
+ const b=document.createElement('button');b.id=key;b.textContent=label;b.disabled=!enabled
+ b.setAttribute('aria-label',key);document.querySelector('.'+group).append(b)
+ let pointer=null
+ b.onpointerdown=e=>{
+  if(pointer!==null||e.button!==0)return
+  e.preventDefault();pointer=e.pointerId;b.setPointerCapture(pointer);down(key)
+ }
+ b.onpointerup=e=>{
+  if(pointer!==e.pointerId)return
+  const to=document.elementFromPoint(e.clientX,e.clientY)
+  if(key==='HOME'&&held&&!used&&to!==b&&(to?.parentElement?.classList.contains('keys')||pageKeys.includes(to?.id)))down(to.id)
+  pointer=null;up(key)
+ }
+ b.onlostpointercapture=()=>{if(pointer!==null){pointer=null;up(key,true)}}
+ let enter=false
+ b.onkeydown=e=>{if(e.code==='Enter'&&!e.repeat){enter=true;down(key)}}
+ b.onkeyup=e=>{if(e.code==='Enter'){enter=false;up(key)}}
+ b.onblur=()=>{if(enter){enter=false;up(key,true)}}
+ return b
+}
+caps.forEach((v,i)=>button('knobs','K'+(i+1),'K'+(i+1),i===0).style.setProperty('--cap',v))
+sections.forEach(s=>button('sections',s,s==='PLAY'?'▶ ■':s,s==='HOME'||s==='PLAY'))
+for(let i=1;i<=16;i++)button('keys','W'+i,'W'+i)
+blacks.forEach((n,i)=>{const b=button('keys','B'+(i+1),'B'+(i+1));b.className='black';b.style.left=(n*6.25-2.075)+'%'})
+const keyboard={Space:'HOME',Digit1:'W1',Digit2:'W2',Digit3:'W3',Digit0:'W16',KeyA:'W5',KeyS:'W6',KeyD:'W7',KeyF:'W8'}
+for(const event of ['keydown','keyup'])window.addEventListener(event,e=>{
+ const k=keyboard[e.code]
+ if(!k||e.altKey||e.ctrlKey||e.metaKey)return
+ e.preventDefault()
+ if(event==='keyup')up(k)
+ else if(!e.repeat)down(k)
+})
+function reset(b){
+ clearTimeout(feedbackTimer);feedback='';goal='';stop();bMode=b;stage=page=move=0;cut=60;held=pinned=ear=bass=used=false;path=[]
+ $('gripA').setAttribute('aria-pressed',!b);$('gripB').setAttribute('aria-pressed',b)
+ say('T3   ·   Filter   ·   C4 liegt auf W5. Zum Spielen am Rechner gehen auch A S D F.')
+ guide()
+}
+$('gripA').onclick=()=>reset(false);$('gripB').onclick=()=>reset(true);$('restart').onclick=()=>reset(bMode)
+$('blind').onclick=()=>{blind=!blind;document.body.classList.toggle('blind',blind);$('blind').setAttribute('aria-pressed',blind);guide()}
+window.addEventListener('blur',()=>{held=pinned=false;stop();guide()})
+$('find').onclick=()=>{explore=true;goal='';guide()}
+$('route').onclick=()=>{explore=false;reset(bMode)}
+explore=location.hash==='#finden'
+reset(true)
+</script>
+</html>

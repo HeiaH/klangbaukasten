@@ -1,0 +1,71 @@
+# The fifth jump discards the oldest intermediate stop, not the instrument.
+wait 380
+projnew
+turn ALGO 2
+tap ENV
+turn SELECT 1
+expect page Filter
+press HOME
+tap FX
+release HOME
+expect page Throws
+press HOME
+tap LFO
+release HOME
+expect page LFO
+press HOME
+tap SEQ
+release HOME
+expect page Feel
+press HOME
+tapkey w1
+release HOME
+expect page Harmony
+expect homedepth 4
+press HOME
+tapkey w2
+release HOME
+expect page Band
+expect homedepth 4
+press HOME
+tapkey w0
+release HOME
+expect page Harmony
+press HOME
+tapkey w0
+release HOME
+expect page Feel
+press HOME
+tapkey w0
+release HOME
+expect page LFO
+press HOME
+tapkey w0
+release HOME
+expect page Filter
+expect trk 3
+expect homedepth 0
+press HOME
+tapkey w0
+release HOME
+expect page Filter
+expect wireons 0
+
+# A rejected shortcut during REC must not change the destination, issue
+# a key press, or leave any navigation behind.
+tap SEQ
+tap PLAY
+tap REC
+expect rec 1
+press HOME
+tapkey w1
+release HOME
+expect trk 3
+expect page Steps
+expect homedepth 0
+expect rec 1
+tap PLAY
+wait 100
+expect nsteps 3 0
+expect wireons 0
+expect tkmiss 0

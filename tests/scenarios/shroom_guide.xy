@@ -1,0 +1,34 @@
+wait 350
+projnew
+tap HOME
+tap SEL
+row SWITCH SCENES AT
+turn ALGO 3
+wait 350
+shot quant.png
+tap HOME
+tap SEQ
+turn ALGO 2
+tap EDIT
+turn K1 2
+press EDIT
+turn PRESET 1
+release EDIT
+wait 90
+shot guard.png
+expect soundedit 1
+wait 400
+press EDIT
+turn PRESET 1
+release EDIT
+expect soundedit 0
+tap GLO
+tap SEL
+row Settings
+tap SEL
+row Screen
+tap SEL
+row KEY GLOW
+turn ALGO 1
+wait 350
+shot glow.png

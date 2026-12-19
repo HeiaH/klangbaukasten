@@ -1,0 +1,215 @@
+wait 380
+projnew
+track 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+knob 3 brain 1
+tap ARP
+turn K1 2
+expect par3.player 2
+expect grip 3
+wait 400
+shot auto.png
+track 7
+tap ARP
+turn K1 1
+turn SELECT 3
+expect page Hold
+turn K2 1
+expect grip 3
+wait 300
+shot hold.png
+projsave 1 Auto
+projload 1
+wait 500
+expect grip 3
+press HOME
+tapkey w1
+release HOME
+tapkey w1
+expect hheard 0
+expect hdraft 0
+expect gripref 1
+expect grippcs 548
+expect tartanpcs 548
+track 7
+tap EDIT
+expect grip 3
+key 7 down
+wait 40
+expect griparp 62
+wait 250
+expect griparp 69
+key 7 up
+wait 250
+expect keysheld 0
+track 3
+tap ARP
+key 7 down
+wait 320
+expect held3 3
+expect gripkeys 70144
+shot dminor.png
+key 7 up
+wait 300
+expect keysheld 0
+press HOME
+tapkey w1
+release HOME
+turn K3 2
+tapkey w4
+expect hheard 0
+expect grippcs 2212
+expect tartanpcs 2212
+track 7
+tap ENV
+key 7 down
+wait 40
+expect griparp 62
+wait 250
+expect griparp 67
+key 7 up
+wait 300
+expect keysheld 0
+expect dirty 0
+expect gripundo 0
+expect saveled 0
+tap PLAY
+expect gripref 0
+tap PLAY
+# Player Off keeps the one-note keyboard until a source is explicitly chosen.
+projnew
+wait 400
+track 3
+tap ARP
+expect grip 0
+turn K4 2
+expect grip 4
+key 9 down
+wait 120
+expect gripkeys 70144
+key 9 up
+wait 180
+turn K4 1
+expect grip 5
+key 9 down
+wait 120
+expect gripkeys 74240
+key 9 up
+wait 180
+projsave 1 Fixed
+projload 1
+expect grip 5
+tap EDIT
+tap SEL
+row COPY SOUND
+tap SEL
+turn ALGO 1
+tap SEL
+row PASTE SOUND
+tap SEL
+wait 100
+expect trk 4
+expect grip 0
+undo
+expect grip 0
+redo
+expect grip 0
+track 3
+expect grip 5
+# HOME DUP duplicates notes only, never the source or grip.
+tap SEQ
+wait 550
+pat 3 1 32
+step 3 1 1 62 100
+step 3 1 17 70 95
+press HOME
+tapkey b10
+release HOME
+expect ask 1
+tap SEL
+expect note 3 1 17 62
+expect grip 5
+undo
+expect note 3 1 17 70
+expect grip 5
+
+# Reference is temporary. Check a running scene and a manual COND fallback
+# with the same two players. A new scene copies the first, then gets its own Am.
+projload 1
+wait 400
+projnew
+wait 380
+track 3
+preset 3 dusty_pad knit
+knob 3 vmode poly
+knob 3 brain 1
+tap ARP
+turn K1 2
+expect grip 3
+track 7
+knob 7 brain 1
+tap ARP
+turn K1 1
+turn SELECT 3
+turn K2 1
+expect grip 3
+notes 9 1 1 1 100 A4 C5 E5
+press HOME
+tapkey w1
+release HOME
+key w1 down
+tapkey w8
+key w1 up
+tap HOME
+tapkey w1
+wait 200
+expect scene 2
+press HOME
+tapkey w1
+release HOME
+key w5 down
+tapkey w8
+key w5 up
+expect hdraft 6
+undo
+expect hdraft 2
+redo
+expect hdraft 6
+tap HOME
+tapkey w0
+wait 200
+tap PLAY
+wait 100
+expect grippcs 548
+expect tartanpcs 548
+track 3
+tap EDIT
+key 7 down
+wait 290
+expect gripkeys 70144
+key 7 up
+track 7
+key 7 down
+wait 100
+expect griparp 62
+wait 125
+expect griparp 65
+wait 125
+expect griparp 69
+key 7 up
+tap HOME
+tapkey w1
+wait 1340
+expect scene 2
+expect grippcs 529
+expect tartanpcs 529
+track 3
+tap EDIT
+key 7 down
+wait 290
+expect gripkeys 67712
+key 7 up
+tap PLAY
+wait 350
+expect keysheld 0

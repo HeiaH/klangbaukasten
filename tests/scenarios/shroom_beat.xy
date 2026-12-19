@@ -1,0 +1,55 @@
+# The PLAY button follows the global beat, including on Throws.
+wait 300
+bpm 120
+pat 1 1 5
+press PLAY
+wait 60
+expect playpulse 1
+expect playcolor 3
+expect playdim 0
+release PLAY
+wait 260
+expect playpulse 0
+expect playcolor 0
+expect playdim 3
+wait 230
+expect playpulse 1
+wait 260
+expect playpulse 0
+expect playcolor 0
+expect playdim 3
+tap SEQ
+tap SEQ
+expect padmode 1
+wait 80
+expect playpulse 1
+wait 250
+expect playpulse 0
+expect playcolor 0
+expect playdim 3
+tap PLAY
+tap FX
+turn SELECT 3
+expect page Throws
+press PLAY
+wait 60
+expect playpulse 1
+release PLAY
+wait 250
+expect playpulse 0
+expect playcolor 0
+expect playdim 3
+wait 250
+expect playpulse 1
+tap PLAY
+expect playing 0
+wait 40
+expect playpulse 1
+expect playcolor 3
+expect playdim 0
+wait 250
+expect playpulse 0
+expect playcolor 0
+expect playdim 3
+wait 250
+expect playpulse 1

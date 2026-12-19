@@ -1,0 +1,61 @@
+wait 300
+press SEQ
+wait 200
+expect seqhelp 0
+wait 100
+expect seqhelp 1
+shot help-drum.png
+release SEQ
+expect seqhelp 0
+expect seqlive 0
+tap SEQ
+tap SEQ
+expect padmode 1
+press SEQ
+wait 1100
+expect seqhelp 1
+shot help-pad.png
+release SEQ
+expect padmode 1
+turn ALGO 1
+expect keysmode 1
+press SEQ
+wait 300
+expect seqhelp 1
+shot help-keys.png
+release SEQ
+expect keysmode 1
+spin ALGO 7
+expect trk 9
+expect keysmode 1
+press SEQ
+wait 300
+expect seqhelp 1
+shot help-conductor.png
+release SEQ
+expect seqhelp 0
+tap SEQ
+expect keysmode 0
+tap SEQ
+tap SEQ
+expect keysmode 1
+key 0 down
+key 4 down
+key 7 down
+wait 35
+expect noteleds 145
+key 0 up
+key 4 up
+key 7 up
+wait 140
+expect noteleds 0
+bpm 120
+notes 9 1 1 1 100 65 69 76
+tap OCT+
+press PLAY
+wait 25
+expect noteleds 2065
+release PLAY
+wait 140
+expect noteleds 0
+tap PLAY
