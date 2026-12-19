@@ -1,4 +1,14 @@
-# SHROOM Next · M-VAVE FM-1
+# KlangBaukasten OS · M-VAVE FM-1
+
+**Textfreies, kindgerechtes Zero-Text-Musikinstrument & Groovebox-Firmware für den M-VAVE FM-1** — abgezweigt vom `shroom-next`-Stand von [`HeiaH/HeiaH-Shroom`](https://github.com/HeiaH/HeiaH-Shroom) (auf Basis von [LOOM-8](https://github.com/charlesvestal/fm1-loom)).
+
+- **UX-, Symbolik-, LED-Grammatik- & Firmware-Spezifikation:** [docs/ux/KLANGBAUKASTEN-UX.md](docs/ux/KLANGBAUKASTEN-UX.md)
+- **Interaktiver Zero-Text FM-1 Browser-Prototyp (Web Audio):** [docs/klangbaukasten-lab.html](docs/klangbaukasten-lab.html)
+- **Leitprinzip:** Ein Kind, das nicht lesen kann, erschließt sich rein über Farben, Formen (240×240 TFT), 5-stufige LED-Lichtsprache und die 27-Tasten-Klaviatur alle 9 Stufen — von Rhythmus, Bass, Grooves, 1-Finger-Akkorden & Arpeggios über Tonarten und Genre-Planeten bis zu Akkordprogressionen, Formteilen (Verse, Build, Drop, Chorus, Interlude, Break), Makro-Übergängen und Live-Performance.
+
+---
+
+## Ausgangsbasis: SHROOM Next · M-VAVE FM-1
 
 **SHROOM Standard 0.4.31** · [Chrome-Installer](https://heiah.github.io/HeiaH-Shroom/install/0.4.31/) · [Emulator](https://heiah.github.io/HeiaH-Shroom/install/0.4.31/shroom-emulator.html) · [Interaktive Anleitung](https://heiah.github.io/HeiaH-Shroom/install/0.4.31/wegweiser.html) · [Handbuch](docs/SHROOM-HANDBUCH.md)
 
