@@ -1,10 +1,12 @@
 # KlangBaukasten OS · M-VAVE FM-1
 
-**Textfreies, kindgerechtes Zero-Text-Musikinstrument & Groovebox-Firmware für den M-VAVE FM-1** — abgezweigt vom `shroom-next`-Stand von [`HeiaH/HeiaH-Shroom`](https://github.com/HeiaH/HeiaH-Shroom) (auf Basis von [LOOM-8](https://github.com/charlesvestal/fm1-loom)).
+**Textfreies, kindgerechtes Zero-Text-Musikinstrument & Groovebox-Firmware für den M-VAVE FM-1** — eigenständige C-Firmware auf Basis von [`fm1-base`](https://github.com/charlesvestal/fm1-base) & [`felucca-bsp`](https://github.com/hugelton/felucca-bsp), inspiriert von [`HeiaH/HeiaH-Shroom`](https://github.com/HeiaH/HeiaH-Shroom).
 
-- **UX-, Symbolik-, LED-Grammatik- & Firmware-Spezifikation:** [docs/ux/KLANGBAUKASTEN-UX.md](docs/ux/KLANGBAUKASTEN-UX.md)
-- **Interaktiver Zero-Text FM-1 Browser-Prototyp (Web Audio):** [docs/klangbaukasten-lab.html](docs/klangbaukasten-lab.html)
-- **Leitprinzip:** Ein Kind, das nicht lesen kann, erschließt sich rein über Farben, Formen (240×240 TFT), 5-stufige LED-Lichtsprache und die 27-Tasten-Klaviatur alle 9 Stufen — von Rhythmus, Bass, Grooves, 1-Finger-Akkorden & Arpeggios über Tonarten und Genre-Planeten bis zu Akkordprogressionen, Formteilen (Verse, Build, Drop, Chorus, Interlude, Break), Makro-Übergängen und Live-Performance.
+- **🔌 Im Chrome/Edge direkt auf den FM-1 flashen (WebMIDI-Installer):** <https://heiah.github.io/klangbaukasten/install/>
+- **🎹 Echte Firmware im Browser testen (WASM-Emulator):** <https://heiah.github.io/klangbaukasten/emu/>
+- **🧪 Interaktives Zero-Text UX-Lab (Web Audio + Monochrom-LED-Test):** <https://heiah.github.io/klangbaukasten/klangbaukasten-lab.html>
+- **📐 UX-, Symbolik-, LED-Grammatik- & Firmware-Spezifikation:** [docs/ux/KLANGBAUKASTEN-UX.md](docs/ux/KLANGBAUKASTEN-UX.md)
+- **⚙️ Firmware-Quellcode:** [`kb/`](kb/) (`kb/app.c`, `kb/dsp.c`, `kb/gfx_kb.c`, `kb/fm1.toml`)
 
 ---
 

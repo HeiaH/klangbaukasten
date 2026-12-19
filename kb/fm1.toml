@@ -1,0 +1,27 @@
+# KlangBaukasten OS build configuration for fm1-base (base/tools/build.py)
+name = "klangbaukasten"
+id_prefix = "FM-1_77"
+usb_manufacturer = "KlangBaukasten"
+usb_product = "KlangBaukasten FM-1"
+usb_serial = true
+usb_audio_in = true
+usb_audio_out = false
+ble = true
+ble_stack = "own"
+ble_pairing = true
+o2 = ["dsp.c"]
+words = "words.tsv"
+
+# Site & Chrome WebMIDI installer (base/tools/make_site.py)
+tagline = "textfreies Musikinstrument & Groovebox fuer den M-VAVE FM-1"
+repo = "https://github.com/HeiaH/klangbaukasten"
+licence = "MPL-2.0"
+credits = "Built on fm1-base (Charles Vestal) and felucca-bsp (Leo Kuroshita, Huegelton Instruments)."
+
+# Firmware Hub metadata (base/tools/firmware_json.py)
+author = "HeiaH"
+description = "KlangBaukasten OS turns the M-VAVE FM-1 into a zero-text, symbol- and light-driven pocket groovebox designed so even a pre-literate child can build beats, bass grooves, one-finger chords, arpeggios, genre worlds, song sections, automated macro transitions and live performances."
+tags = ["groovebox", "synth", "sequencer", "chords", "arranger"]
+install = "https://heiah.github.io/klangbaukasten/install/"
+site = "https://heiah.github.io/klangbaukasten/"
+screenshot = "docs/img/screen-home.png"

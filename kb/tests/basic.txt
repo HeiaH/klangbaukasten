@@ -1,0 +1,58 @@
+# KlangBaukasten OS host simulator verification & screenshot capture
+wait 600
+expect mode 0
+expect playing 0
+# Start playback on HOME and verify real audio output + screenshot
+tap PLAY
+wait 350
+expect playing 1
+wav home_play.wav
+wait 600
+wavstop
+expect peak_db_min -28
+shot screen-home.png
+# Switch to SEQ and toggle a kick step
+tap SEQ
+wait 120
+expect mode 1
+key 2 down
+wait 50
+key 2 up
+wait 120
+shot screen-seq.png
+# Switch to ARP and play a 1-finger chord
+tap ARP
+wait 120
+expect mode 2
+key 0 down
+wait 150
+shot screen-arp.png
+key 0 up
+wait 80
+# Switch to EDIT (song sections) and stamp a Drop onto slot 9 (white key 8 -> key 14)
+tap EDIT
+wait 120
+expect mode 3
+key 14 down
+wait 120
+key 14 up
+expect slot 8
+shot screen-edit.png
+# Switch to GLO, change Genre Planet via PRESET encoder and check BPM/genre change
+tap GLO
+wait 120
+expect mode 5
+turn PRESET 1
+wait 150
+expect genre 1
+expect bpm 88
+shot screen-glo.png
+# Save to flash, reboot, and verify persistence!
+tap SAVE
+wait 150
+expect dirty 0
+expect store_writes 1
+reboot
+wait 600
+expect genre 1
+expect bpm 88
